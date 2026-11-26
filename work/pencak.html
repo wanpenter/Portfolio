@@ -3,10 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10130d">
+
 <title>PENCAK — A Living Archive of Silat | Ikhwanuddin</title>
 <meta name="description" content="Explore PENCAK, IMMERSA Studio’s VR introduction to Silat Seni Gayong and the first-place Interactive Media (AR/VR) project at DICE 4.0.">
 <link rel="canonical" href="https://ikhwanuddin.online/work/pencak.html">
+
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ikhwanuddin">
 <meta property="og:url" content="https://ikhwanuddin.online/work/pencak.html">
@@ -17,520 +21,22 @@
 <meta name="twitter:title" content="PENCAK — A Living Archive of Silat">
 <meta name="twitter:description" content="An interactive VR introduction to Silat Seni Gayong and its cultural heritage.">
 <meta name="twitter:image" content="https://ikhwanuddin.online/assets/img/projects/pencak/pencak-poster.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<style>
-:root{
-  /* ---- specified palette ---- */
-  --mist:     #F2F4F7;
-  --card:     #FFFFFF;
-  --signal:   #00A8B5;
-  --depth:    #5B3EE8;
-  --ink:      #0E1116;
-  --ink-soft: #4A5260;
-  --on-dark:  #E6E9EE;
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
 
-  /* ---- accessible accent variants (ratios documented in index.html) ---- */
-  --signal-text:   #00747D;
-  --depth-on-dark: #9B8AF2;
-
-  /* ---- derived neutrals ---- */
-  --line-light:  #D8DDE5;
-  --line-dark:   #262B33;
-  --muted-dark:  #9BA3B0;
-  --card-dark:   #171B22;
-  --line-graphic:#AFB8C4;
-  --img-ph:      #E4E7EC;
-
-  --display: 'Archivo', system-ui, sans-serif;
-  --body:    'IBM Plex Sans', system-ui, sans-serif;
-  --mono:    'IBM Plex Mono', ui-monospace, monospace;
-
-  --pad: clamp(20px, 5vw, 72px);
-}
-
-*{ box-sizing:border-box; margin:0; padding:0; }
-html{ scroll-behavior:smooth; }
-body{
-  background:var(--mist);
-  color:var(--ink);
-  font-family:var(--body);
-  font-size:16px;
-  line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-a{ color:inherit; }
-:focus-visible{ outline:2px solid var(--signal); outline-offset:3px; }
-
-body::before{
-  content:'';
-  position:fixed; inset:0; z-index:2; pointer-events:none;
-  opacity:.035; mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-
-.caption{
-  font-family:var(--body); font-size:11px; font-weight:500;
-  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);
-}
-
-/* topbar */
-.topbar{
-  position:fixed; top:0; left:0; right:0; z-index:50;
-  display:flex; align-items:center; gap:20px;
-  padding:14px var(--pad);
-  background:color-mix(in srgb, var(--mist) 85%, transparent);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line-light);
-}
-.topbar .mark{ font-family:var(--display); font-weight:800; letter-spacing:-.02em; font-size:15px; }
-.navlinks{ margin-left:auto; display:flex; gap:26px; }
-.navlinks a{
-  position:relative;
-  font-family:var(--body); font-size:12.5px; font-weight:500; letter-spacing:.04em;
-  text-decoration:none; color:var(--ink-soft);
-  transition:color .2s; padding-bottom:3px;
-}
-.navlinks a::after{
-  content:''; position:absolute; left:0; bottom:0; height:1px; width:100%;
-  background:var(--signal); transform:scaleX(0); transform-origin:left;
-  transition:transform .25s ease;
-}
-.navlinks a:hover{ color:var(--signal-text); }
-.navlinks a:hover::after{ transform:scaleX(1); }
-@media(max-width:640px){ .navlinks{ display:none; } }
-
-/* back link */
-.backbar{ padding:130px var(--pad) 0; max-width:1240px; margin:0 auto; }
-.back-link{
-  display:inline-flex; align-items:center; gap:8px;
-  font-family:var(--mono); font-size:12.5px; color:var(--ink-soft);
-  text-decoration:none; transition:color .2s, transform .2s;
-}
-.back-link:hover{ color:var(--signal-text); transform:translateX(-3px); }
-
-/* detail hero */
-.dhero{ max-width:1240px; margin:0 auto; padding:28px var(--pad) 60px; }
-.dhero-top{
-  display:flex; justify-content:space-between; align-items:flex-start;
-  flex-wrap:wrap; gap:16px; margin-bottom:28px;
-}
-.dhero-role{
-  font-family:var(--body); font-size:11.5px; font-weight:600; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--signal-text);
-}
-.dstatus{
-  display:flex; align-items:center; gap:7px; color:var(--ink-soft);
-}
-.dstatus .dot{ width:6px; height:6px; border-radius:50%; background:var(--signal); box-shadow:0 0 0 3px color-mix(in srgb, var(--signal) 20%, transparent); }
-.dhero h1{
-  font-family:var(--display); font-weight:800;
-  font-size:clamp(38px, 6vw, 68px); letter-spacing:-.03em; line-height:1.02;
-  margin-bottom:16px;
-}
-.dpitch{ max-width:60ch; color:var(--ink-soft); font-size:18px; margin-bottom:24px; }
-.dtags{ display:flex; flex-wrap:wrap; gap:10px; }
-/* tech tag pills — one of --depth's two jobs */
-.dtags span{
-  font-family:var(--mono); font-size:12.5px; color:var(--depth);
-  border:1px solid color-mix(in srgb, var(--depth) 35%, transparent); padding:7px 14px; border-radius:20px;
-  background:color-mix(in srgb, var(--depth) 8%, transparent);
-}
-
-/* lead project evidence */
-.video-slot{
-  max-width:1240px; margin:0 auto; padding:0 var(--pad) 60px;
-}
-.video-slot-inner{
-  position:relative; overflow:hidden;
-  border-radius:8px; border:1px solid var(--line-light);
-  background:#090B0F;
-  display:flex; align-items:center; justify-content:center;
-  padding:clamp(18px, 4vw, 48px);
-}
-.video-slot-badge{
-  position:absolute; top:14px; left:14px; z-index:1;
-  font-family:var(--mono); font-size:9px; letter-spacing:.08em; text-transform:uppercase;
-  padding:3px 8px; border-radius:2px;
-  border:1px solid rgba(255,255,255,.26); color:var(--on-dark);
-  background:rgba(9,11,15,.82);
-}
-.video-slot-inner img{ width:100%; height:auto; object-fit:contain; display:block; }
-
-/* sections */
-.sec{ max-width:1240px; margin:0 auto; padding:72px var(--pad); border-top:1px solid var(--line-light); }
-.sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:36px; }
-.sec-head .idx{ font-family:var(--mono); font-size:13px; color:var(--depth); }
-.sec-head h2{ font-family:var(--display); font-weight:800; font-size:clamp(26px,3.6vw,38px); letter-spacing:-.03em; }
-.sec p{ color:var(--ink-soft); font-size:17px; max-width:70ch; margin-bottom:16px; }
-.sec p:last-child{ margin-bottom:0; }
-.sec p strong{ color:var(--ink); font-weight:500; }
-
-.fact-strip{
-  display:grid; grid-template-columns:repeat(3, 1fr);
-  margin-top:34px; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light);
-}
-.fact{ padding:22px 22px 22px 0; }
-.fact + .fact{ padding-left:22px; border-left:1px solid var(--line-light); }
-.fact strong{
-  display:block; font-family:var(--display); font-size:28px; line-height:1;
-  letter-spacing:-.03em; margin-bottom:7px;
-}
-.fact span{ font-family:var(--mono); font-size:11px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; }
-
-.objective-list{ display:grid; gap:0; counter-reset:objectives; }
-.objective{
-  display:grid; grid-template-columns:44px 1fr; gap:16px;
-  padding:22px 0; border-top:1px solid var(--line-light); counter-increment:objectives;
-}
-.objective::before{
-  content:'0' counter(objectives); font-family:var(--mono); font-size:12px; color:var(--depth);
-}
-.objective h3{ font-family:var(--display); font-size:18px; margin-bottom:6px; }
-.objective p{ margin:0; }
-
-.role-grid{ display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid var(--line-light); }
-.role{
-  padding:24px 24px 0 0;
-}
-.role + .role{ padding-left:24px; border-left:1px solid var(--line-light); }
-.role h3{ font-family:var(--display); font-size:20px; margin-bottom:10px; }
-.role ul{ list-style:none; display:grid; gap:8px; }
-.role li{ color:var(--ink-soft); font-size:15px; padding-left:15px; position:relative; }
-.role li::before{ content:''; position:absolute; left:0; top:.72em; width:5px; height:1px; background:var(--signal); }
-
-.media-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px; }
-.media-card{ min-width:0; }
-.media-card.wide{ grid-column:1 / -1; }
-.media-frame{
-  display:flex; align-items:center; justify-content:center;
-  min-height:220px; padding:18px; overflow:hidden;
-  border:1px solid var(--line-light); border-radius:8px; background:#090B0F;
-}
-.media-frame.diagram{ background:#fff; }
-.media-frame img{ display:block; max-width:100%; width:100%; height:auto; max-height:620px; object-fit:contain; }
-.media-card figcaption{ padding-top:12px; }
-.media-card figcaption strong{ display:block; font-family:var(--display); font-size:16px; margin-bottom:3px; }
-.media-card figcaption span{ color:var(--ink-soft); font-size:14px; }
-
-.schema-list{ border-top:1px solid var(--line-light); }
-.schema-row{
-  display:grid; grid-template-columns:minmax(150px,.35fr) 1fr; gap:30px;
-  padding:20px 0; border-bottom:1px solid var(--line-light);
-}
-.schema-row strong{ font-family:var(--display); font-size:17px; }
-.schema-row span{ color:var(--ink-soft); }
-
-.code-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
-.code-grid .media-frame{ min-height:180px; padding:12px; }
-.code-grid .media-card.wide{ grid-column:span 2; }
-
-.note-band{
-  margin-top:34px; padding:26px 28px; border:1px solid var(--line-light); border-radius:8px;
-  background:var(--card);
-}
-.note-band h3{ font-family:var(--display); font-size:18px; margin-bottom:8px; }
-.note-band p{ margin:0; font-size:16px; }
-
-.breakdown{ display:flex; flex-direction:column; gap:28px; }
-.breakdown-item h3{
-  font-family:var(--display); font-weight:700; font-size:18px; letter-spacing:-.01em;
-  margin-bottom:8px; color:var(--ink);
-}
-.breakdown-item p{ margin-bottom:0; }
-
-.challenges{ display:flex; flex-direction:column; }
-.challenge{
-  display:flex; gap:20px;
-  padding:24px 0; border-top:1px solid var(--line-light);
-}
-.challenges .challenge:first-child{ border-top:none; padding-top:0; }
-.challenge-num{ font-family:var(--mono); font-size:13px; color:var(--depth); flex:0 0 28px; }
-.challenge h3{
-  font-family:var(--display); font-weight:700; font-size:17px; letter-spacing:-.01em;
-  margin-bottom:6px; color:var(--ink);
-}
-.challenge p{ margin-bottom:0; }
-
-.link-rows{ display:flex; flex-direction:column; gap:16px; }
-.link-rows a{
-  display:flex; align-items:center; gap:12px;
-  font-family:var(--mono); font-size:15px; color:var(--ink);
-  text-decoration:none; transition:color .2s, transform .2s;
-  width:fit-content;
-}
-.link-rows a:hover{ color:var(--signal-text); transform:translateX(4px); }
-.link-rows svg{ width:17px; height:17px; flex-shrink:0; stroke:var(--signal); }
-.link-note{ font-family:var(--mono); font-size:13px; color:var(--ink-soft); }
-
-footer{
-  padding:26px var(--pad); border-top:1px solid var(--line-light);
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  max-width:1240px; margin:0 auto;
-}
-
-@media(max-width:820px){
-  .role-grid{ grid-template-columns:1fr; }
-  .role{ padding:22px 0; border-bottom:1px solid var(--line-light); }
-  .role + .role{ padding-left:0; border-left:0; }
-  .code-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media(max-width:640px){
-  .fact-strip, .media-grid, .code-grid{ grid-template-columns:1fr; }
-  .fact{ padding:18px 0; }
-  .fact + .fact{ padding-left:0; border-left:0; border-top:1px solid var(--line-light); }
-  .media-card.wide, .code-grid .media-card.wide{ grid-column:auto; }
-  .media-frame{ min-height:160px; padding:10px; }
-  .schema-row{ grid-template-columns:1fr; gap:6px; }
-}
-
-@media(prefers-reduced-motion:reduce){
-  *{ animation:none !important; transition:none !important; }
-  html{ scroll-behavior:auto; }
-}
-.pencak-page{
-  --mist:#f7f4ed;
-  --card:#fffdf8;
-  --line-light:#ded6c8;
-  --ink:#211d16;
-  --ink-soft:#564c40;
-  --pencak-editorial:Georgia,'Times New Roman',serif;
-}
-.pencak-opening{
-  position:relative; isolation:isolate; display:grid; align-content:end;
-  min-height:100svh; padding:clamp(110px,18svh,170px) var(--pad) clamp(38px,7svh,80px);
-  background:#141710; color:#fffaf0; overflow:clip;
-}
-.pencak-page .topbar{ background:#13170f; color:#fffaf0; border-color:#3a3c31; }
-.pencak-page .topbar a{ color:#e9e4d8; }
-.pencak-page .topbar a:hover{ color:#ffe0a1; }
-.pencak-page .dhero{ min-width:0; max-width:690px; margin:0; padding:0; }
-.pencak-page .dhero h1{ margin-bottom:18px; }
-.pencak-title-brand{
-  display:block; font-size:clamp(3.1rem,13.5vw,12rem);
-  font-weight:900; letter-spacing:-.04em; line-height:.82;
-}
-.pencak-title-subtitle{
-  display:block; margin-top:10px; font-family:var(--pencak-editorial);
-  font-size:clamp(1.55rem,3.3vw,3.5rem); font-weight:400;
-  font-style:italic; letter-spacing:-.03em; line-height:1.12;
-}
-.pencak-page .dpitch{ color:#f3eee1; max-width:42ch; margin-bottom:18px; }
-.pencak-return{
-  position:absolute; top:calc(var(--project-header) + 12px); left:var(--pad);
-  color:#f3eee1; min-height:44px;
-}
-.pencak-return:hover{ color:#ffe0a1; }
-.pencak-page :focus-visible{ outline-color:#83601f; }
-.pencak-page .pencak-opening :focus-visible,
-.pencak-page .pencak-gallery-stage :focus-visible,
-.pencak-page .topbar :focus-visible{ outline-color:#f8d698; }
-.pencak-opening-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; }
-.pencak-award-link{
-  display:inline-flex; align-items:center; gap:10px; min-height:44px;
-  color:#fffaf0; text-decoration:none;
-}
-.pencak-award-link svg{ width:22px; height:22px; flex:none; color:#f8d698; }
-.pencak-award-link span{ display:grid; gap:2px; line-height:1.2; }
-.pencak-award-link small{ color:#f8d698; font-size:.875rem; }
-.pencak-award-link:hover small{ text-decoration:underline; text-underline-offset:3px; }
-.pencak-page .sec-head h2{
-  font-family:var(--pencak-editorial); font-weight:400;
-  line-height:1.15; text-wrap:balance;
-}
-.pencak-page .sec-head .idx{ color:#83601f; }
-.pencak-showcase{
-  position:absolute; inset:0; z-index:-1;
-}
-.pencak-showcase figure,.pencak-arena-window{ height:100%; }
-.pencak-arena-window{ overflow:hidden; }
-.pencak-showcase img{
-  display:block; width:100%; height:113%; object-fit:cover; object-position:55% center;
-}
-.pencak-showcase::after{
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(90deg,rgba(15,18,12,.94),rgba(15,18,12,.67) 40%,transparent 82%),
-             linear-gradient(0deg,rgba(15,18,12,.86),transparent 55%);
-}
-.pencak-showcase figcaption{
-  position:absolute; z-index:1; right:var(--pad); bottom:28px;
-  color:#fffaf0; background:#141710; padding:4px 10px; font-size:.875rem;
-}
-.pencak-opening .pencak-world-link{
-  --project-accent:#f8d698;
-  background:#f8d698; border-color:#f8d698; color:#201a10;
-}
-.pencak-opening .pencak-world-link::before{ background:#fff4dc; }
-.pencak-opening .pencak-world-link:is(:hover,:focus-visible){ color:#201a10; }
-.pencak-award{
-  max-width:1440px; margin-inline:auto; padding:clamp(56px,9vw,135px) var(--pad);
-  display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(22px,4vw,64px);
-  scroll-margin-top:var(--project-header);
-}
-.pencak-award h2{
-  font-family:var(--pencak-editorial); font-size:clamp(2.65rem,5.4vw,6rem);
-  font-weight:400; letter-spacing:-.04em; line-height:1; margin-bottom:22px;
-}
-.pencak-award-meta{ color:var(--project-accent); font-weight:700; margin-bottom:14px; }
-.pencak-award-copy p + p{ margin-top:14px; }
-.pencak-award-copy a{ text-underline-offset:4px; }
-.pencak-award .pencak-media{ margin:0; align-self:center; }
-@media(min-width:940px){
-  .pencak-award{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
-}
-@media(max-width:740px){
-  .pencak-opening{ min-height:100svh; padding-top:clamp(140px,32svh,270px); }
-  .pencak-title-brand{ font-size:clamp(3.1rem,16vw,7rem); }
-  .pencak-showcase img{ object-position:54% top; }
-  .pencak-showcase::after{
-    background:linear-gradient(0deg,#141710 5%,rgba(20,23,16,.86) 46%,rgba(20,23,16,.12) 84%);
-  }
-  .pencak-showcase figcaption{ top:calc(var(--project-header) + 66px); bottom:auto; }
-}
-.pencak-viewer{
-  width:min(1100px,calc(100% - 24px)); height:calc(100% - 24px);
-  max-width:none; max-height:none; margin:auto; padding:0;
-  border:1px solid #424248; border-radius:8px; background:#15161c; color:#f4f4f6;
-}
-.pencak-viewer[open]{ display:grid; grid-template-rows:auto minmax(0,1fr); }
-.pencak-viewer::backdrop{ background:rgba(11,11,16,.82); }
-.pencak-viewer-toolbar{
-  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
-  gap:4px 16px; padding:8px 16px; border-bottom:1px solid #424248;
-}
-.pencak-viewer-toolbar button{
-  min-height:44px; padding:0 12px; font:inherit; color:inherit;
-  background:#24252c; border:1px solid #666772; border-radius:4px; cursor:pointer;
-}
-.pencak-viewer-toolbar button:hover{ background:#383943; }
-.pencak-viewer-stage{ overflow:auto; padding:12px; }
-.pencak-viewer-stage img{ display:block; width:100%; height:100%; object-fit:contain; }
-.pencak-viewer-stage.is-zoomed img{ width:auto; height:auto; max-width:none; margin-inline:auto; }
-html:has(.pencak-viewer[open]){ overflow:hidden; }
-.pencak-source{ font-size:13px !important; margin-top:22px; }
-.pencak-credit{ margin-bottom:20px; color:#e8dec9; font-size:.9375rem; }
-.pencak-world-link{
-  position:relative; isolation:isolate; display:inline-flex; align-items:center;
-  min-height:44px; max-width:100%; padding:10px 40px;
-  overflow:hidden; border:1.5px solid var(--project-accent); border-radius:100px;
-  color:var(--project-accent); font-weight:400; text-decoration:none;
-  transition:border-radius .6s cubic-bezier(.23,1,.32,1), color .25s;
-}
-.pencak-world-link::before{
-  content:''; position:absolute; inset:0; z-index:-1;
-  background:var(--project-accent); clip-path:circle(0 at center);
-  transition:clip-path .65s cubic-bezier(.19,1,.22,1);
-}
-.pencak-world-label{ transition:transform .6s ease-out; }
-.pencak-world-arrow{
-  position:absolute; width:16px; height:16px;
-  transition:transform .65s cubic-bezier(.34,1.56,.64,1);
-}
-.pencak-world-arrow-in{ left:16px; transform:translateX(-48px); }
-.pencak-world-arrow-out{ right:16px; }
-.pencak-world-link:is(:hover,:focus-visible){ color:white; border-radius:12px; }
-.pencak-world-link:is(:hover,:focus-visible)::before{ clip-path:circle(75% at center); }
-.pencak-world-link:is(:hover,:focus-visible) .pencak-world-label{ transform:translateX(4px); }
-.pencak-world-link:is(:hover,:focus-visible) .pencak-world-arrow-in{ transform:translateX(0); }
-.pencak-world-link:is(:hover,:focus-visible) .pencak-world-arrow-out{ transform:translateX(48px); }
-.pencak-world-link:focus-visible{ outline-color:var(--project-accent); }
-@media(prefers-reduced-motion:reduce){
-  .pencak-world-link,.pencak-world-link::before,.pencak-world-label,.pencak-world-arrow{ transition:none; }
-  .pencak-arena-window img{ transform:none !important; }
-  #competition-entry .pencak-media img{ clip-path:none !important; }
-  #inside-pencak .pencak-media img{ opacity:1 !important; }
-}
-.pencak-gallery-stage{
-  padding:clamp(12px,2vw,26px); background:#171b13; border-radius:6px;
-}
-.pencak-tour.is-scroll-tour::after{
-  content:''; display:block;
-  height:clamp(320px,calc(30svh * var(--scene-count)),1320px);
-}
-.is-scroll-tour .pencak-gallery-stage{
-  position:sticky; top:calc(var(--project-header) + 56px);
-}
-@media(min-width:961px){
-  .is-scroll-tour .pencak-gallery-stage{ top:calc(var(--project-header) + 20px); }
-}
-.pencak-tour-meter{ display:none; height:2px; margin-bottom:12px; background:#4c4b3b; }
-.is-scroll-tour .pencak-tour-meter{ display:block; }
-.pencak-tour-meter span{ display:block; height:100%; background:#f8d698; transform:scaleX(0); transform-origin:left; }
-.pencak-scenes{ position:relative; isolation:isolate; overflow:hidden; }
-.pencak-scenes .pencak-media img,
-.pencak-scenes .project-tour-previous{
-  display:block; width:100%; aspect-ratio:16/9; height:auto; object-fit:cover;
-}
-.is-scroll-tour .pencak-scenes img{ max-height:40svh; }
-.pencak-scenes .project-tour-previous{
-  position:absolute; inset:0 auto auto 0; pointer-events:none; border-radius:8px;
-}
-.pencak-scenes .pencak-media img{ position:relative; }
-.pencak-scenes figure > [data-pencak-viewer]{ display:block; }
-.pencak-scenes [data-pencak-viewer]:focus-visible{ outline-offset:-4px; }
-.pencak-concepts .pencak-media figcaption{ min-height:5.75em; }
-.pencak-concepts figcaption strong{ display:block; color:#fffaf0; }
-.pencak-concepts .pencak-scenes img,
-.pencak-artwork .pencak-scenes img{ object-fit:contain; background:#090b0f; }
-.pencak-artwork .pencak-scenes :is(.pencak-media img,.project-tour-previous){
-  aspect-ratio:5/3; padding:8px;
-}
-.pencak-artwork .pencak-scene-controls img{
-  height:clamp(70px,10vw,100px); object-fit:contain; background:#090b0f;
-}
-.pencak-gallery-stage figure{ margin:0; min-width:0; }
-.pencak-gallery-stage figure:not([hidden]) + figure:not([hidden]){ margin-top:20px; }
-.pencak-gallery-stage .pencak-media figcaption{ color:#f3e8ce; }
-.is-scroll-tour .pencak-media figcaption{ min-height:3.3em; }
-.is-scroll-tour.pencak-artwork .pencak-media figcaption{ min-height:1.65em; }
-.pencak-gallery-stage img{ border-color:#4a4c3b; }
-.pencak-media{ margin:22px 0; }
-.pencak-media:last-child{ margin-bottom:0; }
-.pencak-media :is(img,video){
-  display:block; width:100%; height:auto; background:#090B0F;
-  border-radius:8px; border:1px solid var(--line-light);
-}
-.pencak-media video{ aspect-ratio:16 / 9; }
-.pencak-media figcaption{
-  color:var(--ink-soft); margin-top:10px; font-family:var(--pencak-editorial);
-  font-size:1rem;
-}
-.pencak-scene-controls:not([hidden]){
-  display:grid; grid-template-columns:repeat(var(--scene-count),minmax(0,1fr));
-  gap:clamp(4px,1.1vw,12px); margin-top:12px;
-}
-.pencak-scene-controls button{
-  display:grid; align-content:start; gap:7px; min-width:0; min-height:44px;
-  padding:0; border:0; background:transparent; color:#ded6c6;
-  font:600 clamp(.72rem,1.35vw,.875rem)/1.2 var(--body); text-align:left; cursor:pointer;
-  transition:color .2s ease;
-}
-.pencak-scene-controls img{
-  display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
-  border:1px solid #656250; border-radius:4px;
-  opacity:.72; transition:opacity .2s ease,border-color .2s ease;
-}
-.pencak-scene-controls button:is(:hover,:focus-visible,[aria-pressed="true"]){ color:#ffde9e; }
-.pencak-scene-controls button:is(:hover,:focus-visible,[aria-pressed="true"]) img{
-  opacity:1; border-color:#f8d698;
-}
-.pencak-scene-controls button[aria-pressed="true"] img{
-  outline:1px solid #f8d698; outline-offset:-2px;
-}
-</style>
-<link rel="stylesheet" href="../assets/css/project-detail.css">
-<script src="../assets/js/project-detail.js" defer></script>
+<link rel="stylesheet" href="../assets/css/pencak-story.css">
 <script src="../assets/js/motion.vendor.js" defer></script>
-<script src="../assets/js/project-tour.js" defer></script>
 <script src="../assets/js/pencak-motion.js" defer></script>
 </head>
-<body class="pencak-page project-detail">
+
+<body>
 <a class="project-skip" href="#project-main">Skip to project content</a>
+
 <header class="topbar">
-  <span class="mark">IKHWANUDDIN</span>
-  <nav class="navlinks">
+  <a class="mark" href="../index.html">IKHWANUDDIN</a>
+  <nav class="navlinks" aria-label="Portfolio navigation">
     <a href="../index.html#about">About</a>
     <a href="../index.html#projects">Projects</a>
     <a href="../index.html#skills">Skills</a>
@@ -538,227 +44,467 @@ html:has(.pencak-viewer[open]){ overflow:hidden; }
     <a href="../index.html#contact">Contact</a>
   </nav>
 </header>
+
 <main id="project-main" tabindex="-1">
-<div class="pencak-opening">
-<section class="dhero" aria-labelledby="pencak-title" data-project-actions>
-  <a class="back-link pencak-return" href="../index.html#projects">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-    Back to portfolio
-  </a>
-  <h1 id="pencak-title"><span class="pencak-title-brand">PENCAK</span> <span class="pencak-title-subtitle">A Living Archive of Silat</span></h1>
-  <p class="dpitch">Explore the heritage of Silat Seni Gayong and meet a Virtual Guru in VR.</p>
-  <p class="pencak-credit">UI/UX design · Sound design · VFX</p>
-  <div class="pencak-opening-actions">
-  <a class="pencak-world-link" href="https://pencak.immersa.my/jalan" target="_blank" rel="noopener" aria-label="Explore the PENCAK world (opens in new tab)">
-    <svg class="pencak-world-arrow pencak-world-arrow-in" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-    <span class="pencak-world-label">Explore the PENCAK world</span>
-    <svg class="pencak-world-arrow pencak-world-arrow-out" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-  </a>
-  <a class="pencak-award-link" href="#competition-entry">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a3 3 0 0 0 3 3h1m8-5h4v2a3 3 0 0 1-3 3h-1m-4 2v5m-4 2h8m-6 0v-2h4v2"/>
-    </svg>
-    <span>DICE 4.0 <small>First place</small></span>
-  </a>
+
+<!-- ===== ACT 01: TORCHLIT GELANGGANG MALAM HERO ===== -->
+<div class="pk-opening band" id="overview" tabindex="-1">
+  <div class="pk-opening-scene" aria-hidden="true">
+    <img src="../assets/img/projects/pencak/night-arena.png" width="1280" height="720" alt="" fetchpriority="high">
   </div>
-</section>
-<div class="pencak-showcase project-demo" id="project-demo">
-  <figure>
-    <div class="pencak-arena-window">
-      <img src="../assets/img/projects/pencak/night-arena.png" width="1280" height="720" decoding="async" alt="Night-time training arena in PENCAK">
-    </div>
-    <figcaption>Gelanggang Malam · The training arena at night</figcaption>
-  </figure>
-</div>
-</div>
-<section class="pencak-award" id="competition-entry" tabindex="-1" aria-labelledby="pencak-award-title">
-  <div class="pencak-award-copy">
-    <h2 id="pencak-award-title">First place at DICE 4.0</h2>
-    <p class="pencak-award-meta">Interactive Media (AR/VR)</p>
-    <p>IMMERSA Studio represented Universiti Teknikal Malaysia Melaka (UTeM) with PENCAK at Digital Innovation Creativepreneur (DICE) 4.0, an international student programme and competition for market-ready digital and AI-driven innovation.</p>
-    <p>17–19 November 2026 · Putrajaya International Convention Centre · Festival Idea Putrajaya</p>
-    <p><a href="https://www.mohe.gov.my/hebahan/sorotan-aktiviti/putrajaya-foi-2026-dice-lahirkan-226-syarikat-pemula-mahasiswa-kpt-sasar-ekosistem-usahawan-digital-di-ipt">Read the Ministry of Higher Education event recap</a></p>
+
+  <div class="pk-opening-bar">
+    <a class="back-link" href="../index.html#projects">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to portfolio
+    </a>
+    <span class="studio-chip">
+      <img src="../assets/img/projects/pencak/immersa-mark-gold.png" width="732" height="527" alt="IMMERSA Studio emblem">
+      IMMERSA Studio · UTeM
+    </span>
   </div>
-  <figure class="pencak-media" data-pencak-reveal>
-    <img src="../assets/img/projects/pencak/dice-award.jpg" width="1280" height="853" loading="lazy" decoding="async" alt="The IMMERSA Studio team on stage with the DICE 4.0 first-place award for Interactive Media (AR/VR)">
-    <figcaption>IMMERSA Studio receives the first-place award at PICC.</figcaption>
-  </figure>
-</section>
-<div class="project-layout">
-<div class="project-sections">
-<section class="sec" id="inside-pencak" tabindex="-1">
-  <div class="sec-head"><h2>Inside PENCAK</h2></div>
-  <div class="pencak-tour" data-project-tour>
-  <div class="pencak-gallery-stage" data-tour-stage>
-  <div class="pencak-tour-meter" data-tour-meter aria-hidden="true"><span></span></div>
-  <div class="pencak-scenes" data-tour-scenes>
-  <figure class="pencak-media" id="pencak-museum">
-    <img src="../assets/img/projects/pencak/museum.png" width="1280" height="720" loading="lazy" decoding="async" alt="The museum zone inside the PENCAK gallery">
-    <figcaption>Zon Muzium · The museum zone introduces the heritage behind the practice.</figcaption>
-  </figure>
-  <figure class="pencak-media" id="pencak-hands-on">
-    <img src="../assets/img/projects/pencak/hands-on.png" width="1280" height="720" loading="lazy" decoding="async" alt="The hands-on area of the PENCAK gallery">
-    <figcaption>Hands-on gallery · A space for interactive exhibits.</figcaption>
-  </figure>
-  <figure class="pencak-media" id="pencak-wayang">
-    <img src="../assets/img/projects/pencak/shadow-theatre.png" width="1280" height="720" loading="lazy" decoding="async" alt="The shadow theatre inside PENCAK">
-    <figcaption>Panggung Wayang · The gallery’s shadow theatre.</figcaption>
-  </figure>
-  <figure class="pencak-media" id="pencak-arena">
-    <img src="../assets/img/projects/pencak/night-arena.png" width="1280" height="720" loading="lazy" decoding="async" alt="The PENCAK training arena at night">
-    <figcaption>Gelanggang Malam · The training arena after dark.</figcaption>
-  </figure>
-  <figure class="pencak-media" id="pencak-challenge">
-    <img src="../assets/img/projects/pencak/knowledge-challenge.png" width="1280" height="720" loading="lazy" decoding="async" alt="The Uji Ilmu stage inside the PENCAK arena">
-    <figcaption>Uji Ilmu · The arena’s knowledge challenge.</figcaption>
-  </figure>
-  </div>
-  <div class="pencak-scene-controls" data-tour-controls role="group" aria-label="Choose a PENCAK scene" hidden>
-    <button type="button" aria-controls="pencak-museum" aria-pressed="true">Museum</button>
-    <button type="button" aria-controls="pencak-hands-on" aria-pressed="false">Hands-on</button>
-    <button type="button" aria-controls="pencak-wayang" aria-pressed="false">Wayang</button>
-    <button type="button" aria-controls="pencak-arena" aria-pressed="false">Arena</button>
-    <button type="button" aria-controls="pencak-challenge" aria-pressed="false">Uji Ilmu</button>
-  </div>
-  </div>
-  </div>
-  <figure class="pencak-media project-demo" id="pencak-guru-video" tabindex="-1">
-    <video controls playsinline preload="none" poster="../assets/img/projects/pencak/museum.png" aria-labelledby="pencak-guru-caption">
-      <source src="../assets/video/pencak-ask-the-guru.mp4" type="video/mp4">
-    </video>
-    <figcaption id="pencak-guru-caption">Tour clip · Ask the Virtual Guru. <a href="../assets/video/pencak-ask-the-guru.mp4">Open the MP4</a></figcaption>
-  </figure>
-</section>
-<section class="sec" id="the-idea" tabindex="-1">
-  <div class="sec-head"><span class="idx">01</span><h2>The idea</h2></div>
-  <p>PENCAK is a virtual reality introduction to Silat Seni Gayong, developed by the IMMERSA team. It invites newcomers to learn through movement: watch a demonstration, try it themselves, and build confidence through practice.</p>
-  <p>Silat is a living tradition shaped by people, places, and repeated practice. PENCAK uses a virtual setting to make that first encounter more approachable and to encourage interest in the heritage behind the movements.</p>
-</section>
-<section class="sec" id="how-the-experience-unfolds" tabindex="-1">
-  <div class="sec-head"><span class="idx">02</span><h2>How the experience unfolds</h2></div>
-  <p>The pitch deck presents a simple learning journey, from exploring the setting to putting new movements into practice.</p>
-  <div class="pencak-tour pencak-concepts" data-project-tour>
-    <div class="pencak-gallery-stage" data-tour-stage>
-      <div class="pencak-tour-meter" data-tour-meter aria-hidden="true"><span></span></div>
-      <div class="pencak-scenes" data-tour-scenes>
-        <figure class="pencak-media" id="pencak-concept-explore">
-          <a href="../assets/img/projects/pencak/slide-13.jpg" data-pencak-viewer aria-label="View full size: Enter the world of silat">
-            <img src="../assets/img/projects/pencak/slide-13.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Concept slide showing a player exploring silat attire in a preparation area">
-          </a>
-          <figcaption><strong>Enter the world of silat</strong>The player starts in a preparation area and discovers the clothing and setting connected to the practice of silat.</figcaption>
-        </figure>
-        <figure class="pencak-media" id="pencak-concept-guru">
-          <a href="../assets/img/projects/pencak/slide-14.jpg" data-pencak-viewer aria-label="View full size: Learn with a Virtual Guru">
-            <img src="../assets/img/projects/pencak/slide-14.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Concept slide showing the Virtual Guru welcoming a player">
-          </a>
-          <figcaption><strong>Learn with a Virtual Guru</strong>In the training pavilion, a Virtual Guru welcomes the player and introduces the lesson through conversation and demonstration.</figcaption>
-        </figure>
-        <figure class="pencak-media" id="pencak-concept-movements">
-          <a href="../assets/img/projects/pencak/slide-15.jpg" data-pencak-viewer aria-label="View full size: Follow the movements">
-            <img src="../assets/img/projects/pencak/slide-15.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Concept slide showing guided basic silat movement practice">
-          </a>
-          <figcaption><strong>Follow the movements</strong>The player observes basic hand movements and footwork, then repeats them with guidance step by step.</figcaption>
-        </figure>
-        <figure class="pencak-media" id="pencak-concept-practise">
-          <a href="../assets/img/projects/pencak/slide-16.jpg" data-pencak-viewer aria-label="View full size: Put learning into action">
-            <img src="../assets/img/projects/pencak/slide-16.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Concept slide showing the PENCAK practice stage">
-          </a>
-          <figcaption><strong>Put learning into action</strong>A practice stage gives the player a chance to use what they have learned. Feedback helps them see where to improve.</figcaption>
-        </figure>
+
+  <section class="pk-hero-inner" aria-labelledby="pencak-title">
+    <div class="pk-hero-copy">
+      <div class="pk-title-lockup">
+        <img class="pk-wordmark" src="../assets/img/projects/pencak/pencak-wordmark.png" width="2140" height="735" alt="PENCAK carved gold emblem">
+        <h1 id="pencak-title"><span class="sr-only">PENCAK — </span>A Living Archive of Silat</h1>
+        <div class="pk-ornament" aria-hidden="true">
+          <span class="pk-orn-line is-left"></span>
+          <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L12 6L6 12L0 6Z"/></svg>
+          <span class="pk-orn-line is-right"></span>
+        </div>
       </div>
-      <div class="pencak-scene-controls" data-tour-controls role="group" aria-label="Choose a learning stage" hidden>
-        <button type="button" aria-controls="pencak-concept-explore" aria-pressed="true">Explore</button>
-        <button type="button" aria-controls="pencak-concept-guru" aria-pressed="false">Meet the Guru</button>
-        <button type="button" aria-controls="pencak-concept-movements" aria-pressed="false">Learn</button>
-        <button type="button" aria-controls="pencak-concept-practise" aria-pressed="false">Practise</button>
+
+      <div class="pk-status-row">
+        <a class="award-pill" href="#award">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a3 3 0 0 0 3 3h1m8-5h4v2a3 3 0 0 1-3 3h-1m-4 2v5m-4 2h8m-6 0v-2h4v2"/>
+          </svg>
+          DICE 4.0 · First Place (AR/VR)
+        </a>
+      </div>
+
+      <p class="pk-pitch">An interactive VR introduction to Silat Seni Gayong — inviting newcomers to step into a living Malay heritage gallery and train with a Virtual Guru.</p>
+
+      <div class="hero-actions">
+        <a class="hero-action-btn" href="https://pencak.immersa.my/jalan" target="_blank" rel="noopener noreferrer">
+          <span class="hero-action-label">Explore the PENCAK world</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
       </div>
     </div>
+  </section>
+</div>
+
+<!-- ===== STICKY DUAL-TONE CHAPTER RAIL ===== -->
+<nav class="chapter-rail" aria-label="PENCAK case study sections">
+  <div class="chapter-rail-inner">
+    <a class="chapter-link" href="#overview"><span class="ch-num tabular">01</span>Overview</a>
+    <a class="chapter-link" href="#award"><span class="ch-num tabular">02</span>DICE 4.0</a>
+    <a class="chapter-link" href="#gallery"><span class="ch-num tabular">03</span>VR Gallery</a>
+    <a class="chapter-link" href="#journey"><span class="ch-num tabular">04</span>Learning Flow</a>
+    <a class="chapter-link" href="#artwork"><span class="ch-num tabular">05</span>Artwork</a>
   </div>
-  <p class="pencak-source">Images above are concepts from the IMMERSA pitch deck. PENCAK is still in development.</p>
-</section>
-<section class="sec" id="why-it-matters" tabindex="-1">
-  <div class="sec-head"><span class="idx">03</span><h2>Why it matters</h2></div>
-  <p>PENCAK is designed to introduce the foundations of Silat Seni Gayong in a way that feels active and welcoming. The Virtual Guru gives the experience a human teaching presence, while the setting places each lesson in its cultural context.</p>
-  <p>The project hopes to spark curiosity about silat and support the preservation of its heritage through a new way to encounter it.</p>
-</section>
-<section class="sec" id="project-artwork" tabindex="-1">
-  <div class="sec-head"><span class="idx">05</span><h2>Project artwork</h2></div>
-  <p>The poster and bunting bring the PENCAK identity together: silat movement, traditional visual motifs, and a virtual reality setting.</p>
-  <div class="pencak-tour pencak-artwork" data-project-tour>
-    <div class="pencak-gallery-stage" data-tour-stage>
-      <div class="pencak-tour-meter" data-tour-meter aria-hidden="true"><span></span></div>
-      <div class="pencak-scenes" data-tour-scenes>
-        <figure class="pencak-media" id="pencak-poster">
-          <a href="../assets/img/projects/pencak/pencak-poster.jpg" data-pencak-viewer aria-label="View full size: Project poster">
-            <img src="../assets/img/projects/pencak/pencak-poster.jpg" width="1600" height="2296" loading="lazy" decoding="async" alt="PENCAK project poster featuring a silat practitioner in a VR headset">
-          </a>
-          <figcaption><span>Project poster</span> · <a href="../assets/img/projects/pencak/pencak-poster.jpg" data-pencak-viewer aria-label="View full size: Project poster">View full size</a></figcaption>
-        </figure>
-        <figure class="pencak-media" id="pencak-bunting">
-          <a href="../assets/img/projects/pencak/pencak-standee.jpg" data-pencak-viewer aria-label="View full size: Project bunting">
-            <img src="../assets/img/projects/pencak/pencak-standee.jpg" width="1200" height="3600" loading="lazy" decoding="async" alt="PENCAK bunting featuring a silat practitioner in a VR headset">
-          </a>
-          <figcaption><span>Project bunting</span> · <a href="../assets/img/projects/pencak/pencak-standee.jpg" data-pencak-viewer aria-label="View full size: Project bunting">View full size</a></figcaption>
-        </figure>
+  <div class="chapter-progress" aria-hidden="true"><span class="chapter-progress-bar"></span></div>
+</nav>
+
+<!-- ===== ACT 02: DICE 4.0 CHAMPIONSHIP & VISION (WARM PARCHMENT) ===== -->
+<section class="band band-light" id="award" tabindex="-1" aria-labelledby="pencak-award-title">
+  <div class="band-inner">
+    <div class="award-grid">
+      <div class="award-copy">
+        <h2 id="pencak-award-title">First place at DICE 4.0</h2>
+        <div class="award-meta">Interactive Media (AR/VR) · PICC Putrajaya · 17–19 Nov 2026</div>
+        <p>IMMERSA Studio represented Universiti Teknikal Malaysia Melaka (UTeM) with PENCAK at Digital Innovation Creativepreneur (DICE) 4.0 — an international student programme and competition for market-ready digital and AI-driven innovation at Festival Idea Putrajaya.</p>
+        <a class="award-recap-link" href="https://www.mohe.gov.my/hebahan/sorotan-aktiviti/putrajaya-foi-2026-dice-lahirkan-226-syarikat-pemula-mahasiswa-kpt-sasar-ekosistem-usahawan-digital-di-ipt" target="_blank" rel="noopener noreferrer">
+          Read the Ministry of Higher Education recap ↗
+        </a>
+        <div class="award-studio-stamp">
+          <img src="../assets/img/projects/pencak/immersa-logo-dark.png" width="1213" height="742" loading="lazy" decoding="async" alt="IMMERSA Studio logo">
+          <span>Developed by IMMERSA Studio · FTMK, Universiti Teknikal Malaysia Melaka</span>
+        </div>
       </div>
-      <div class="pencak-scene-controls" data-tour-controls role="group" aria-label="Choose a project artwork" hidden>
-        <button type="button" aria-controls="pencak-poster" aria-pressed="true">Poster</button>
-        <button type="button" aria-controls="pencak-bunting" aria-pressed="false">Bunting</button>
+
+      <figure class="award-figure" data-pencak-reveal>
+        <button class="award-photo-btn" type="button"
+          data-lightbox-src="../assets/img/projects/pencak/dice-award.jpg"
+          data-lightbox-title="DICE 4.0 First Place — IMMERSA Studio (UTeM)"
+          data-lightbox-caption="IMMERSA Studio receiving First Place in Interactive Media (AR/VR) alongside the RM 7,000 DICE 4.0 prize and RM 5,300 SIGGRAPH Asia 2026 MDEC award at PICC Putrajaya.">
+          <img src="../assets/img/projects/pencak/dice-award.jpg" width="1280" height="853" loading="lazy" decoding="async"
+               alt="The IMMERSA Studio team on stage at PICC with the DICE 4.0 First Place RM 7,000 award and SIGGRAPH Asia 2026 RM 5,300 MDEC award">
+        </button>
+        <figcaption>IMMERSA Studio on stage at PICC Putrajaya with the DICE 4.0 First Place &amp; SIGGRAPH Asia 2026 awards.</figcaption>
+      </figure>
+    </div>
+
+    <div class="fact-strip" aria-label="Competition recognition and role">
+      <div class="fact-card">
+        <span class="fact-accent" aria-hidden="true"></span>
+        <strong class="tabular">1st Place · AR/VR</strong>
+        <span>Interactive Media champion at DICE 4.0 Putrajaya</span>
+      </div>
+      <div class="fact-card is-gold">
+        <span class="fact-accent" aria-hidden="true"></span>
+        <strong class="tabular">RM 7,000 + RM 5,300</strong>
+        <span>DICE 4.0 grand prize &amp; SIGGRAPH Asia 2026 (MDEC)</span>
+      </div>
+      <div class="fact-card is-jade">
+        <span class="fact-accent" aria-hidden="true"></span>
+        <strong>UI/UX · Audio · VFX</strong>
+        <span>Spatial interface, soundscape, and visual effects inside IMMERSA</span>
+      </div>
+    </div>
+
+    <div class="idea-strip">
+      <div class="idea-col">
+        <h3>The idea</h3>
+        <p>Silat is a living tradition shaped by people, places, and repeated practice. PENCAK uses virtual reality to make that first encounter approachable — inviting newcomers to watch a demonstration, try it themselves, and build confidence through movement.</p>
+      </div>
+      <div class="idea-col">
+        <h3>Why it matters</h3>
+        <p>The Virtual Guru brings a human teaching presence to Silat Seni Gayong, while the gallery setting grounds every lesson in its cultural context — sparking curiosity and preserving heritage for a new generation.</p>
       </div>
     </div>
   </div>
 </section>
-</div>
-</div>
+
+<!-- ===== ACT 03: SEAMLESS 14-CLIP SCROLLABLE VR CINEMA (DARK NIGHT STAGE) ===== -->
+<section class="band night-band" id="gallery" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>Scroll through the living VR archive</h2>
+      <p>Keep scrolling to walk chronologically through all 14 six-second VR gameplay moments — from arriving at the Malay compound gate to training under torchlight and Uji Ilmu.</p>
+    </div>
+
+    <div class="vr-cinema-stage" id="vr-cinema-stage" data-act="galeri">
+      <div class="vr-timeline" id="vr-timeline">
+        <div class="vr-act-divider">
+          <span>Act I · Gerbang &amp; Galeri Warisan</span>
+          <span class="tabular">01 – 08</span>
+        </div>
+
+        <article class="vr-beat is-active" data-clip="0" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">01</span>
+            <h3>Gerbang · Guru &amp; Pesilat</h3>
+          </div>
+          <p>Arrival at the traditional compound gate where the Virtual Guru and pesilat welcome newcomers into PENCAK.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="1" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">02</span>
+            <h3>Zon Muzium</h3>
+          </div>
+          <p>Heritage hall honoring Mahaguru Dato’ Meor Abdul Rahman (1915–1991), founder of Silat Seni Gayong.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="2" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">03</span>
+            <h3>Wayang Kisah Pesilat</h3>
+          </div>
+          <p>Animated storytelling wall tracing the discipline, lineage, and ethos of traditional silat warriors.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="3" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">04</span>
+            <h3>Hands-on Gallery</h3>
+          </div>
+          <p>Interactive weapon wall where players hold Keris, Staff (Seni Simbat), and Cindai up close in VR.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="4" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">05</span>
+            <h3>Bilik Keris</h3>
+          </div>
+          <p>Dedicated chamber spotlighting traditional Malay Keris blade craftsmanship and martial etiquette.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="5" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">06</span>
+            <h3>Panggung Wayang</h3>
+          </div>
+          <p>Backlit Wayang Kulit pavilion illuminated by a swinging pelita oil lamp and drifting night fireflies.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="6" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">07</span>
+            <h3>Ruang Persalinan</h3>
+          </div>
+          <p>Preparation room introducing Baju Silat, Bengkong, and Tanjak attire before entering the training floor.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="7" data-act="galeri" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">08</span>
+            <h3>Tour · Tanya Guru</h3>
+          </div>
+          <p>Voice-guided Q&amp;A session conversing directly with the Virtual Guru inside the heritage gallery.</p>
+        </article>
+
+        <div class="vr-act-divider is-arena">
+          <span>Act II · Gelanggang Malam &amp; Latihan</span>
+          <span class="tabular">09 – 14</span>
+        </div>
+
+        <article class="vr-beat" data-clip="8" data-act="gelanggang" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">09</span>
+            <h3>Adab Basuh Kaki</h3>
+          </div>
+          <p>Traditional cleansing etiquette observed before stepping respectfully onto the training gelanggang.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="9" data-act="gelanggang" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">10</span>
+            <h3>Gelanggang Malam</h3>
+          </div>
+          <p>Torchlit open-air timber pavilion surrounded by palms where evening Silat Seni Gayong sessions begin.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="10" data-act="gelanggang" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">11</span>
+            <h3>Demo Guru</h3>
+          </div>
+          <p>The Virtual Guru demonstrates foundational strikes, blocks, and stance transitions live in the arena.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="11" data-act="gelanggang" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">12</span>
+            <h3>Sesi Latihan</h3>
+          </div>
+          <p>Guided movement practice inviting players to mirror the Guru’s footwork and hand techniques step by step.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="12" data-act="gelanggang" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">13</span>
+            <h3>Keputusan &amp; Join Gayong</h3>
+          </div>
+          <p>Session summary and pathway encouraging newcomers to continue learning with real-world Gayong academies.</p>
+        </article>
+
+        <article class="vr-beat" data-clip="13" data-act="gelanggang" tabindex="0">
+          <div class="vr-beat-head">
+            <span class="beat-num tabular">14</span>
+            <h3>Uji Ilmu</h3>
+          </div>
+          <p>Arena knowledge showdown under the Virtual Guru’s watch beside the carved golden scoreboard (YOU : AMIR).</p>
+        </article>
+      </div>
+
+      <div class="vr-screen-sticky">
+        <div class="vr-cinema-monitor" aria-live="polite">
+          <div class="cinema-hud-top">
+            <div class="cinema-hud-act">
+              <span class="monitor-dot" aria-hidden="true"></span>
+              <span id="cinema-act-label">Act I · Gerbang &amp; Galeri</span>
+            </div>
+            <span class="cinema-hud-counter tabular" id="cinema-counter">01 / 14</span>
+          </div>
+
+          <div class="cinema-segments" id="cinema-segments" aria-hidden="true"></div>
+
+          <div class="cinema-viewport">
+            <video id="vr-scroll-video" autoplay muted loop playsinline preload="metadata"
+              poster="../assets/img/projects/pencak/night-arena.png"
+              aria-label="Continuous 6-second VR gameplay clip synced to scroll">
+              <source id="vr-scroll-source" src="../assets/video/pencak/01-gerbang-guru-pesilat.mp4" type="video/mp4">
+            </video>
+            <span class="cinema-scroll-hint" id="cinema-scroll-hint">Scroll to advance scene ↓</span>
+          </div>
+
+          <div class="cinema-caption">
+            <strong id="cinema-title">Gerbang · Guru &amp; Pesilat</strong>
+            <p id="cinema-desc">Arrival at the traditional compound gate where the Virtual Guru and pesilat welcome newcomers into PENCAK.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Climactic Finale: Mini Uji Ilmu Scoreboard Challenge right after Scene 14 -->
+    <div class="uji-finale">
+      <div class="quiz-panel" id="quiz-panel">
+        <div class="panel-head">
+          <div>
+            <strong>Uji Ilmu · Test yourself after the tour</strong>
+            <span>Answer 3 quick Silat Seni Gayong questions on the arena scoreboard</span>
+          </div>
+          <span class="scoreboard-pill tabular" id="quiz-scoreboard">YOU 0 : 0 AMIR</span>
+        </div>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-foot">
+          <span class="quiz-feedback" id="quiz-feedback" aria-live="polite">Select an answer to score on the Uji Ilmu board.</span>
+          <button class="quiz-next-btn" id="quiz-next-btn" type="button">Next question</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACT 04: 4-STEP LEARNING JOURNEY & CRAFT OWNERSHIP ===== -->
+<section class="band band-light" id="journey" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>How the learning journey unfolds</h2>
+      <p>From discovering traditional silat attire with a conversational AI shopkeeper to rhythm-guided sparring — click through the four concept stages from the IMMERSA pitch deck.</p>
+    </div>
+
+    <div class="journey-tabs" role="group" aria-label="Select learning journey stage">
+      <button class="journey-tab" type="button" data-journey="0" aria-pressed="true">
+        <span class="tabular">Stage 01</span>
+        <strong>Explore Attire</strong>
+      </button>
+      <button class="journey-tab" type="button" data-journey="1" aria-pressed="false">
+        <span class="tabular">Stage 02</span>
+        <strong>Meet the Guru</strong>
+      </button>
+      <button class="journey-tab" type="button" data-journey="2" aria-pressed="false">
+        <span class="tabular">Stage 03</span>
+        <strong>Basic Modules</strong>
+      </button>
+      <button class="journey-tab" type="button" data-journey="3" aria-pressed="false">
+        <span class="tabular">Stage 04</span>
+        <strong>Flow Challenge</strong>
+      </button>
+    </div>
+
+    <div class="journey-frame">
+      <button class="journey-screen-btn" id="journey-screen-btn" type="button"
+        data-lightbox-group="journey"
+        data-lightbox-index="0"
+        data-lightbox-src="../assets/img/projects/pencak/slide-13.jpg"
+        data-lightbox-title="01 · Explore the Silat Preparation Area"
+        data-lightbox-caption="Players discover Baju Silat, Bengkong, Tanjak, and silat etiquette while speaking naturally with a conversational AI shopkeeper.">
+        <img id="journey-img" src="../assets/img/projects/pencak/slide-13.jpg" width="1600" height="900" loading="lazy" decoding="async"
+             alt="Concept slide showing a player exploring silat attire and speaking with a conversational AI shopkeeper">
+      </button>
+      <div class="journey-caption">
+        <div>
+          <strong id="journey-title">01 · Explore the Silat Preparation Area</strong>
+          <p id="journey-desc">Players discover Baju Silat, Bengkong, Tanjak, and silat etiquette while speaking naturally with a conversational AI shopkeeper.</p>
+        </div>
+      </div>
+    </div>
+    <p class="journey-note">Concept slides from the IMMERSA Studio pitch deck. PENCAK continues active development.</p>
+
+    <div class="craft-grid" aria-label="My design and technical contributions">
+      <article class="craft-card">
+        <span class="craft-tag">UI / UX Design</span>
+        <h3>Diegetic Spatial Interface</h3>
+        <p>Designed heritage plaques, crimson HOLD grip prompts, the carved gold Uji Ilmu scoreboard, and voice-first onboarding cues tailored for VR readability.</p>
+      </article>
+      <article class="craft-card is-gold">
+        <span class="craft-tag">Sound Design</span>
+        <h3>Night Gelanggang Audio</h3>
+        <p>Crafted atmospheric night pavilion ambience, shadow-theatre audio beds, and tactile sound feedback for weapon inspections and guided movement steps.</p>
+      </article>
+      <article class="craft-card">
+        <span class="craft-tag">Visual Effects</span>
+        <h3>Torchlight &amp; Combat Cues</h3>
+        <p>Built warm pelita oil-lamp lighting, drifting fireflies across Panggung Wayang, and clear visual cues for strike, block, and counterattack flows.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACT 05: EXHIBITION ARTWORK & CLOSING ===== -->
+<section class="band band-light" id="artwork" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>Exhibition poster &amp; bunting</h2>
+      <p>Visual identity crafted for DICE 4.0 at PICC Putrajaya — uniting Silat Seni Gayong posture, songket gold geometry, and virtual reality hardware.</p>
+    </div>
+
+    <div class="artwork-grid">
+      <article class="art-card">
+        <button class="art-btn" type="button"
+          data-lightbox-group="artwork"
+          data-lightbox-index="0"
+          data-lightbox-src="../assets/img/projects/pencak/pencak-poster.jpg"
+          data-lightbox-title="PENCAK Exhibition Poster"
+          data-lightbox-caption="Official DICE 4.0 exhibition poster uniting traditional Malay silat movement with VR immersion.">
+          <img src="../assets/img/projects/pencak/pencak-poster.jpg" width="1600" height="2296" loading="lazy" decoding="async"
+               alt="PENCAK project poster featuring a silat practitioner wearing a VR headset">
+        </button>
+        <div class="art-meta">
+          <strong>Exhibition Poster</strong>
+          <span>Click to inspect 100%</span>
+        </div>
+      </article>
+
+      <article class="art-card">
+        <button class="art-btn" type="button"
+          data-lightbox-group="artwork"
+          data-lightbox-index="1"
+          data-lightbox-src="../assets/img/projects/pencak/pencak-standee.jpg"
+          data-lightbox-title="PENCAK Exhibition Bunting"
+          data-lightbox-caption="Vertical exhibition bunting displayed at PICC Putrajaya during DICE 4.0.">
+          <img src="../assets/img/projects/pencak/pencak-standee.jpg" width="1200" height="3600" loading="lazy" decoding="async"
+               alt="PENCAK bunting featuring a silat practitioner wearing a VR headset">
+        </button>
+        <div class="art-meta">
+          <strong>Exhibition Bunting</strong>
+          <span>Click to inspect 100%</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="close-banner">
+      <div class="close-brand-block">
+        <img class="close-studio-logo" src="../assets/img/projects/pencak/immersa-logo-gold.png" width="1213" height="742" loading="lazy" decoding="async" alt="IMMERSA Studio gold logo">
+        <div>
+          <h3>Step into the PENCAK web portal</h3>
+          <p>Visit IMMERSA Studio’s companion portal to explore more of the PENCAK universe and Silat Seni Gayong heritage archive.</p>
+        </div>
+      </div>
+      <div class="hero-actions" style="margin-top:0">
+        <a class="hero-action-btn" href="https://pencak.immersa.my/jalan" target="_blank" rel="noopener noreferrer">
+          <span class="hero-action-label">Explore the PENCAK world</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="hero-action-btn is-crimson" href="../index.html#projects">
+          <span class="hero-action-label">All portfolio projects</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<dialog class="pencak-viewer" aria-labelledby="pencak-viewer-title">
-  <div class="pencak-viewer-toolbar">
-    <strong id="pencak-viewer-title"></strong>
-    <div>
-      <button type="button" id="pencak-viewer-zoom">Zoom in</button>
-      <button type="button" id="pencak-viewer-close" autofocus>Close</button>
+
+<footer class="site-footer">
+  <span>© 2026 Ikhwanuddin</span>
+  <span>PENCAK · IMMERSA Studio (DICE 4.0 First Place)</span>
+</footer>
+
+<dialog class="pk-lightbox" id="pk-lightbox" aria-labelledby="lb-title">
+  <div class="lightbox-bar">
+    <div class="lightbox-title-wrap">
+      <strong id="lb-title">Exhibition preview</strong>
+      <span class="lightbox-counter tabular" id="lb-counter">Full resolution</span>
+    </div>
+    <div class="lightbox-controls">
+      <button class="lightbox-btn" id="lb-prev" type="button" aria-label="Previous image" hidden>Prev</button>
+      <button class="lightbox-btn" id="lb-next" type="button" aria-label="Next image" hidden>Next</button>
+      <button class="lightbox-btn" id="lb-zoom" type="button">100% zoom</button>
+      <button class="lightbox-btn" id="lb-close" type="button" autofocus>Close</button>
     </div>
   </div>
-  <div class="pencak-viewer-stage" role="region" aria-label="Image preview" tabindex="0">
-    <img alt="">
-  </div>
+  <div class="lightbox-stage" id="lb-stage" tabindex="0"></div>
+  <div class="lightbox-foot" id="lb-caption"></div>
 </dialog>
-<footer>
-  <span class="caption">© 2026 Ikhwanuddin</span>
-  <a class="caption" href="../index.html#projects">Back to projects</a>
-</footer>
-<script>
-  const artworkViewer = document.querySelector('.pencak-viewer');
-  const artworkStage = artworkViewer.querySelector('.pencak-viewer-stage');
-  const artworkImage = artworkStage.querySelector('img');
-  const artworkTitle = document.querySelector('#pencak-viewer-title');
-  const artworkZoom = document.querySelector('#pencak-viewer-zoom');
 
-  if (typeof artworkViewer.showModal === 'function') {
-    document.querySelector('#project-main').addEventListener('click', (event) => {
-        const link = event.target.closest('a[data-pencak-viewer]');
-        if (!link) return;
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-
-        const figure = link.closest('figure');
-        artworkTitle.textContent = figure.querySelector('figcaption :is(strong, span)').textContent;
-        artworkImage.alt = figure.querySelector('img').alt;
-        artworkImage.src = link.href;
-        artworkStage.classList.remove('is-zoomed');
-        artworkZoom.textContent = 'Zoom in';
-        artworkViewer.showModal();
-        artworkStage.scrollTo(0, 0);
-    });
-
-    artworkZoom.addEventListener('click', () => {
-      const zoomed = artworkStage.classList.toggle('is-zoomed');
-      artworkZoom.textContent = zoomed ? 'Fit to screen' : 'Zoom in';
-      artworkStage.scrollTo(0, 0);
-    });
-
-    document.querySelector('#pencak-viewer-close').addEventListener('click', () => artworkViewer.close());
-  }
-</script>
 </body>
 </html>
