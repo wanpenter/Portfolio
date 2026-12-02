@@ -232,11 +232,6 @@ button {
   transition: color 180ms ease, background-color 180ms ease;
 }
 
-.chapter-link .ch-num {
-  font-family: var(--mono);
-  font-size: 12px;
-}
-
 .chapter-link:hover {
   color: var(--crimson-dark);
   background: var(--crimson-soft);

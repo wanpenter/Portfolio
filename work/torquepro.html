@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0c1118">
+<meta name="theme-color" content="#0d0f13">
 
-<title>TorquePro — Full-Stack Car Workshop Platform | Ikhwanuddin</title>
-<meta name="description" content="TorquePro V2 is a full-stack car workshop operations platform and customer self-booking portal built with ASP.NET Core 9, React 19, Tailwind CSS 4, EF Core 9, MySQL 8, Docker Compose, and GitHub Actions CI.">
+<title>TorquePro V2 — Live Car Workshop Platform | Ikhwanuddin</title>
+<meta name="description" content="TorquePro V2 is a live full-stack car workshop operations platform and customer self-booking portal deployed at torquepro.software, built with ASP.NET Core 9, React 19, EF Core 9, MySQL 8, Docker Compose, and GitHub Actions CI.">
 <link rel="canonical" href="https://ikhwanuddin.online/work/torquepro.html">
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -14,29 +14,29 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ikhwanuddin">
 <meta property="og:url" content="https://ikhwanuddin.online/work/torquepro.html">
-<meta property="og:title" content="TorquePro — Full-Stack Car Workshop Platform | Ikhwanuddin">
-<meta property="og:description" content="Enterprise-style car workshop operations platform and customer portal built with ASP.NET Core 9, React 19, MySQL 8, Clean Architecture, and Docker.">
+<meta property="og:title" content="TorquePro V2 — Live Car Workshop Platform | Ikhwanuddin">
+<meta property="og:description" content="Full-stack car workshop operations platform and customer portal live at torquepro.software — built with ASP.NET Core 9, React 19, MySQL 8, Clean Architecture, and Docker.">
 <meta property="og:image" content="https://ikhwanuddin.online/assets/img/projects/torquepro/staff-dashboard.png">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TorquePro — Full-Stack Car Workshop Platform | Ikhwanuddin">
-<meta name="twitter:description" content="Full-stack ASP.NET Core 9 + React 19 workshop platform with dual portals, concurrency-safe scheduling, inventory, invoicing, and audit logging.">
+<meta name="twitter:title" content="TorquePro V2 — Live Car Workshop Platform | Ikhwanuddin">
+<meta name="twitter:description" content="Live at torquepro.software: ASP.NET Core 9 + React 19 workshop platform with dual portals, concurrency-safe MySQL scheduling, inventory, invoicing, and audit logging.">
 <meta name="twitter:image" content="https://ikhwanuddin.online/assets/img/projects/torquepro/staff-dashboard.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="../assets/css/torquepro-v2.css">
 <script src="../assets/js/motion.vendor.js" defer></script>
 <script src="../assets/js/torquepro-v2.js" defer></script>
 </head>
 
-<body>
+<body class="tp-page">
 <a class="project-skip" href="#project-main">Skip to project content</a>
 
-<header class="topbar">
+<header class="topbar is-on-dark">
   <a class="mark" href="../index.html">IKHWANUDDIN</a>
   <nav class="navlinks" aria-label="Portfolio navigation">
     <a href="../index.html#about">About</a>
@@ -49,228 +49,305 @@
 
 <main id="project-main" tabindex="-1">
 
-<!-- ===== ACT 01: ENHANCED BOLD MODERN WORKSHOP HERO ===== -->
-<div class="tp-opening band" id="overview" tabindex="-1">
-  <div class="tp-opening-scene" aria-hidden="true">
-    <img src="../assets/img/projects/torquepro/modern-workshop-hero.jpg" width="1024" height="576" alt="" fetchpriority="high">
+<!-- ===== ACT 01: MOODY EDITORIAL SERVICE BAY HERO ===== -->
+<div class="tp-opening is-dark-zone">
+  <div class="tp-scene" aria-hidden="true">
+    <img src="../assets/img/projects/torquepro/editorial-bay-hero.jpg" width="1376" height="768" alt="" fetchpriority="high">
   </div>
-
-  <div class="tp-opening-bar">
+  <div class="backbar">
     <a class="back-link" href="../index.html#projects">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       Back to portfolio
     </a>
-    <span class="brand-mark-chip">
-      <img src="../assets/img/projects/torquepro/tp-logo-white.png" width="1024" height="682" alt="TorquePro emblem">
-      TorquePro V2 · Production Build
-    </span>
   </div>
+  <section class="dhero" aria-labelledby="project-title">
+    <div class="dhero-inner">
+      <h1 id="project-title">TorquePro <em>Live Workshop Platform</em></h1>
 
-  <section class="tp-hero-inner" aria-labelledby="tp-title">
-    <div class="hero-header">
-      <h1 id="tp-title">TorquePro <span>Workshop Platform</span></h1>
-
-      <div class="hero-status-row">
-        <span class="ready-pill"><span class="ready-dot" aria-hidden="true"></span>Ready for Cloud Deploy</span>
-        <span>Full-Stack · Melaka, MYT</span>
+      <div class="hero-meta-strip">
+        <a class="live-indicator" href="https://torquepro.software" target="_blank" rel="noopener noreferrer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Live at torquepro.software</span>
+        </a>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>Production HTTPS</span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span>Melaka, MYT</span>
       </div>
 
-      <p class="hero-pitch">Workshop operations and customer self-booking platform built with <strong>ASP.NET Core 9</strong>, <strong>React 19</strong>, <strong>MySQL 8</strong>, and <strong>Docker</strong>.</p>
+      <p class="dpitch">Full-stack workshop operations and customer self-booking platform rebuilt from C++ into a live containerized system with dual portals, MySQL 8 locks, and automated invoicing.</p>
+
+      <p class="tp-stack">ASP.NET Core 9 · React 19 · EF Core 9 · MySQL 8 · Docker · CI</p>
 
       <div class="hero-actions">
-        <a class="hero-action-btn" href="https://github.com/wanpenter/CarWorkshopManagementSystem" target="_blank" rel="noopener noreferrer">
-          <span class="hero-action-label">View GitHub repository</span>
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        <a class="btn-primary" href="https://torquepro.software" target="_blank" rel="noopener noreferrer">
+          Visit torquepro.software
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
-        <a class="hero-action-btn is-gold" href="#architecture">
-          <span class="hero-action-label">Explore architecture</span>
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        <a class="btn-secondary" href="https://github.com/wanpenter/CarWorkshopManagementSystem" target="_blank" rel="noopener noreferrer">
+          GitHub source
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="btn-quiet" href="#workflow-story">
+          Explore interactive flow
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
         </a>
       </div>
     </div>
   </section>
 </div>
 
-<!-- ===== STICKY CHAPTER RAIL ===== -->
-<nav class="chapter-rail" aria-label="TorquePro case study sections">
+<!-- ===== STICKY CHAPTER NAVIGATION RAIL ===== -->
+<nav class="chapter-rail is-on-dark" aria-label="TorquePro V2 case study sections">
   <div class="chapter-rail-inner">
-    <a class="chapter-link" href="#overview"><span class="ch-num tabular">01</span>Overview</a>
-    <a class="chapter-link" href="#portals"><span class="ch-num tabular">02</span>Dual Portals</a>
-    <a class="chapter-link" href="#architecture"><span class="ch-num tabular">03</span>Architecture</a>
-    <a class="chapter-link" href="#evolution"><span class="ch-num tabular">04</span>v1 → v2 &amp; Links</a>
+    <a class="chapter-link" href="#overview">Overview</a>
+    <a class="chapter-link" href="#workflow-story">Dual Portals</a>
+    <a class="chapter-link" href="#architecture-map">Architecture</a>
+    <a class="chapter-link" href="#live-telemetry">Live Telemetry</a>
+    <a class="chapter-link" href="#engineering-dive">Engineering</a>
+    <a class="chapter-link" href="#evolution-v1">v1 → v2</a>
+    <a class="chapter-link" href="#links">Links</a>
   </div>
   <div class="chapter-progress" aria-hidden="true"><span class="chapter-progress-bar"></span></div>
 </nav>
 
-<!-- ===== DASHBOARD PREVIEW & INTERACTIVE PORTAL SWITCHER (LIGHT PAPER) ===== -->
-<section class="hero-dashboard-band" id="hero-dashboard" aria-label="Live workshop dashboard preview">
-  <div class="hero-preview-wrap">
-    <div class="hero-preview-frame">
-      <div class="browser-chrome">
-        <div class="chrome-left">
-          <span class="chrome-dot" aria-hidden="true"></span>
-          <span class="chrome-url" id="hero-chrome-url">torquepro.app/staff/dashboard</span>
+<!-- ===== LIVE PLATFORM EMERGENCE BRIDGE (DARK-TO-LIGHT SPLIT) ===== -->
+<div class="platform-emergence" id="project-demo" tabindex="-1">
+  <div class="emergence-inner">
+    <div class="emergence-shell">
+      <div class="emergence-bar">
+        <div class="emergence-bar-left">
+          <span class="led-dot" aria-hidden="true"></span>
+          <a class="emergence-bar-title" id="hero-chrome-url" href="https://torquepro.software/staff" target="_blank" rel="noopener noreferrer">torquepro.software/staff/dashboard</a>
         </div>
-        <div class="chrome-switch" role="group" aria-label="Switch live interface preview">
-          <button class="chrome-tab" type="button" data-hero-view="staff" aria-pressed="true">Staff Dashboard</button>
-          <button class="chrome-tab" type="button" data-hero-view="customer" aria-pressed="false">Customer Portal</button>
+        <div class="emergence-switch" role="group" aria-label="Switch live interface preview">
+          <button class="emerge-tab" type="button" data-hero-view="staff" aria-pressed="true">Staff Dashboard</button>
+          <button class="emerge-tab" type="button" data-hero-view="customer" aria-pressed="false">Customer Portal</button>
         </div>
       </div>
-      <button class="hero-preview-btn" id="hero-preview-btn" type="button"
-        data-lightbox-src="../assets/img/projects/torquepro/staff-dashboard.png"
-        data-lightbox-title="TorquePro Workshop Operations Dashboard"
-        data-lightbox-caption="Live staff operations dashboard tracking RM 520.00 collected revenue, RM 185.00 unpaid balance, 2 low-stock SKUs, 7-day MYT booking capacity, and Needs Attention action queues.">
-        <img id="hero-preview-img" src="../assets/img/projects/torquepro/staff-dashboard.png" width="1024" height="640"
-             alt="TorquePro Workshop Dashboard showing today appointments, RM 520 collected this month, RM 185 outstanding balance, 7-day MYT booking chart, and Needs Attention sidebar">
-      </button>
+      <div class="emergence-media">
+        <button id="hero-preview-btn" type="button"
+          data-lightbox-src="../assets/img/projects/torquepro/staff-dashboard.png"
+          data-lightbox-title="TorquePro Workshop Operations Dashboard"
+          data-lightbox-caption="Live staff operations dashboard at torquepro.software tracking RM 520.00 collected revenue, RM 185.00 unpaid balance, 2 low-stock SKUs, 7-day MYT booking capacity, and Needs Attention queues.">
+          <img id="hero-preview-img" src="../assets/img/projects/torquepro/staff-dashboard.png" width="1024" height="640"
+               alt="TorquePro Workshop Dashboard showing today appointments, RM 520 collected this month, RM 185 outstanding balance, 7-day MYT booking chart, and Needs Attention sidebar">
+        </button>
+      </div>
+      <div class="emergence-foot">
+        <span id="hero-foot-copy"><strong>Live production platform:</strong> Deployed at torquepro.software with HTTPS reverse proxy, dual portals, and MySQL 8 persistence.</span>
+        <span class="zoom-hint">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
+          Click screenshot to inspect
+        </span>
+      </div>
     </div>
   </div>
+</div>
 
-  <div class="fact-strip" aria-label="Key architectural highlights">
-    <div class="fact">
-      <span class="fact-dot" aria-hidden="true"></span>
-      <strong class="tabular">2 Portals · 3 Roles</strong>
-      <span>Customer (/) isolated from Staff &amp; Admin (/staff)</span>
+<!-- ===== ACT 02: OVERVIEW & CORE OBJECTIVES ===== -->
+<section class="band band-light" id="overview" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>Rebuilding a C++ console app into a <em>live web platform</em></h2>
     </div>
-    <div class="fact is-rust">
-      <span class="fact-dot" aria-hidden="true"></span>
-      <strong class="tabular">5 Clean Layers</strong>
-      <span>Domain, Application, Infrastructure, Api, and Web</span>
+
+    <div class="overview-grid">
+      <div class="overview-copy">
+        <p>The first version of TorquePro proved the workshop data model in a single-machine C++ console app, but real automotive workshops need customers booking from their own phones while service advisors, mechanics, and admins coordinate bays, spare parts, and invoicing concurrently.</p>
+        <p><strong>TorquePro V2</strong> is a ground-up rebuild deployed live at <a class="inline-accent-link" href="https://torquepro.software" target="_blank" rel="noopener noreferrer">torquepro.software</a>. Customers reserve 30-minute MYT slots and track 4-stage repair progress at <code class="tabular">/</code>, while staff operate scheduling, SKU inventory, payment settlements, and audit logs behind hardened session auth at <code class="tabular">/staff</code>.</p>
+      </div>
+
+      <aside class="scope-panel" aria-label="Production deployment scope">
+        <h3>Production scope</h3>
+        <p>Containerized 4-service stack behind a same-origin HTTPS reverse proxy, backed by automated xUnit, real MySQL 8 integration tests, and Playwright E2E gates.</p>
+        <ul class="scope-specs">
+          <li><span>Live URL</span><strong><a href="https://torquepro.software" target="_blank" rel="noopener noreferrer">torquepro.software</a></strong></li>
+          <li><span>Backend</span><strong>ASP.NET Core 9 · EF Core 9</strong></li>
+          <li><span>Frontend</span><strong>React 19 · Vite 8 · Tailwind 4</strong></li>
+          <li><span>Database</span><strong>MySQL 8.0 · Advisory Locks</strong></li>
+          <li><span>Infra &amp; CI</span><strong>Docker Compose · GitHub Actions</strong></li>
+        </ul>
+      </aside>
     </div>
-    <div class="fact is-teal">
-      <span class="fact-dot" aria-hidden="true"></span>
-      <strong class="tabular">MySQL 8 Locks</strong>
-      <span>Concurrency-safe 30-min MYT live slot availability</span>
+
+    <div class="fact-strip" aria-label="Key system metrics">
+      <div class="fact"><strong class="tabular">2</strong><span>Isolated portals (/ &amp; /staff)</span></div>
+      <div class="fact"><strong class="tabular">5</strong><span>Clean Architecture layers</span></div>
+      <div class="fact"><strong class="tabular">30m</strong><span>Locked MYT live slot intervals</span></div>
+      <div class="fact"><strong class="tabular">4</strong><span>Docker services + CI quality gates</span></div>
     </div>
-    <div class="fact is-green">
-      <span class="fact-dot" aria-hidden="true"></span>
-      <strong class="tabular">Docker + CI</strong>
-      <span>4-container stack wired to xUnit, MySQL &amp; Playwright tests</span>
+
+    <div class="objectives-block">
+      <h3 class="sub-heading">Core engineering pillars</h3>
+      <div class="objective-list">
+        <div class="objective">
+          <h3>Concurrency-safe scheduling</h3>
+          <p>Shared MySQL <code class="tabular">GET_LOCK</code> advisory locks serialize slot bookings, mechanic assignments, and stock mutations so concurrent requests cannot double-book bays.</p>
+        </div>
+        <div class="objective">
+          <h3>Defense-in-depth &amp; Anti-IDOR</h3>
+          <p>Server-revokable <code class="tabular">HttpOnly SameSite=Strict</code> session cookies, CSRF validation, 5-attempt <code class="tabular">FOR UPDATE</code> lockout, and server-side ownership checks.</p>
+        </div>
+        <div class="objective">
+          <h3>Atomic parts &amp; auto-invoicing</h3>
+          <p>Completing a job commits SKU inventory deductions, generates itemized <code class="tabular">INV-YYYY-00001</code> invoices, records DuitNow/Card/Cash payments, and logs JSON diffs.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== ACT 02: DUAL-PORTAL SHOWCASE + INTERACTIVE PLAYGROUND ===== -->
-<section class="band stage-band" id="portals" tabindex="-1">
+<!-- ===== ACT 03: PINNED DUAL-PORTAL STORY STAGE (FULL-BLEED DARK) ===== -->
+<section class="band band-dark is-dark-zone story-band" id="workflow-story" tabindex="-1">
   <div class="band-inner">
     <div class="section-header">
-      <h2>Two portals, one concurrency-safe workshop engine</h2>
-      <p>Click any portal screen to inspect the interface, or switch modes inside the monitor to test live 30-minute MYT slot locks and the end-to-end job &amp; invoicing workflow.</p>
+      <h2>One live booking, <em>from portal to invoice</em></h2>
+      <p>Scroll through all four operational stages to trace how a service booking travels across both portals on <code class="tabular">torquepro.software</code> — or toggle either interactive simulator inside the console monitor.</p>
     </div>
 
-    <div class="portal-mobile-tabs" role="group" aria-label="Select portal screen">
-      <button class="portal-mobile-tab" type="button" aria-pressed="true">01 Customer Login</button>
-      <button class="portal-mobile-tab" type="button" aria-pressed="false">02 Customer Portal</button>
-      <button class="portal-mobile-tab" type="button" aria-pressed="false">03 Staff Login</button>
-      <button class="portal-mobile-tab" type="button" aria-pressed="false">04 Ops Dashboard</button>
+    <div class="story-mobile-tabs" role="group" aria-label="Select workflow stage">
+      <button class="story-mobile-tab" type="button" aria-pressed="true">01 Customer Auth</button>
+      <button class="story-mobile-tab" type="button" aria-pressed="false">02 Self-Booking</button>
+      <button class="story-mobile-tab" type="button" aria-pressed="false">03 Staff Auth</button>
+      <button class="story-mobile-tab" type="button" aria-pressed="false">04 Ops Dashboard</button>
     </div>
 
-    <div class="portal-stage">
-      <div class="portal-steps">
-        <article class="portal-step is-active" data-step="0" data-tone="gold" tabindex="0">
-          <div class="portal-step-head">
-            <h3><span class="step-idx tabular">01</span>Customer Portal Sign In</h3>
-            <span class="portal-badge">Public · /</span>
+    <div class="story-stage">
+      <div class="story-steps">
+        <article class="story-step is-active" data-step="0" tabindex="0">
+          <div class="story-step-head">
+            <h3><span class="step-num tabular">01</span>Isolated customer portal gateway</h3>
+            <span class="step-role-tag">Public · /</span>
           </div>
-          <p>Public self-registration and login gateway isolated from staff routes, with server-side ownership checks against IDOR.</p>
+          <p>Drivers enter through a dedicated customer portal separated cleanly from internal workshop routes, with self-registration and zero <code class="tabular">localStorage</code> token exposure.</p>
+          <ul class="story-step-points">
+            <li>Routes public self-service cleanly at <code class="tabular">torquepro.software/</code></li>
+            <li>Server-side ownership validation blocks cross-customer IDOR probes</li>
+            <li>Constant-time dummy password verification prevents account enumeration</li>
+          </ul>
         </article>
 
-        <article class="portal-step" data-step="1" data-tone="gold" tabindex="0">
-          <div class="portal-step-head">
-            <h3><span class="step-idx tabular">02</span>Customer Self-Booking</h3>
-            <span class="portal-badge">Self-Service</span>
+        <article class="story-step" data-step="1" tabindex="0">
+          <div class="story-step-head">
+            <h3><span class="step-num tabular">02</span>Live 30-min MYT booking &amp; tracking</h3>
+            <span class="step-role-tag">Customer · /portal</span>
           </div>
-          <p>Live 30-minute MYT slot picker, 4-stage repair tracker, itemized parts breakdown, and printable PDF receipts.</p>
+          <p>Customers pick available 30-minute MYT service slots, follow live 4-stage repair progress, see their assigned mechanic, inspect itemized parts, and print PDF receipts.</p>
+          <ul class="story-step-points">
+            <li>Real-time bay availability queried from <code class="tabular">GET /api/portal/availability</code></li>
+            <li>4-stage progress bar: Needs Review → Confirmed → In Progress → Completed</li>
+            <li>Transparent labour + spare parts breakdown with printable PDF receipts</li>
+          </ul>
         </article>
 
-        <article class="portal-step" data-step="2" data-tone="rust" tabindex="0">
-          <div class="portal-step-head">
-            <h3><span class="step-idx tabular">03</span>Staff &amp; Admin Operations</h3>
-            <span class="portal-badge">Internal · /staff</span>
+        <article class="story-step" data-step="2" tabindex="0">
+          <div class="story-step-head">
+            <h3><span class="step-num tabular">03</span>Hardened internal staff gateway</h3>
+            <span class="step-role-tag">Internal · /staff</span>
           </div>
-          <p>Hardened internal login protected by HttpOnly SameSite=Strict cookies, CSRF validation, 5-attempt lockout, and rate limiting.</p>
+          <p>Staff and administrators sign in on a separate hardened route protected by revokable <code class="tabular">WorkshopSessions</code> cookies, CSRF protection, and database-locked brute-force limits.</p>
+          <ul class="story-step-points">
+            <li><code class="tabular">HttpOnly</code> + <code class="tabular">SameSite=Strict</code> cookies with server-side revocation</li>
+            <li><code class="tabular">SELECT ... FOR UPDATE</code> 5-attempt lockout + 60 req/min rate limiting</li>
+            <li>3-role RBAC cleanly separates Customer, Mechanic/Staff, and Admin capabilities</li>
+          </ul>
         </article>
 
-        <article class="portal-step" data-step="3" data-tone="rust" tabindex="0">
-          <div class="portal-step-head">
-            <h3><span class="step-idx tabular">04</span>Workshop Operations Dashboard</h3>
-            <span class="portal-badge">Operations</span>
+        <article class="story-step" data-step="3" tabindex="0">
+          <div class="story-step-head">
+            <h3><span class="step-num tabular">04</span>Operations command center &amp; audit</h3>
+            <span class="step-role-tag">Ops · /staff/dashboard</span>
           </div>
-          <p>Live revenue metrics, 7-day MYT booking capacity, spare parts stock alerts, automatic invoicing, and append-only audit logs.</p>
+          <p>Workshop managers monitor monthly collected revenue, outstanding invoices, low-stock parts SKUs, 7-day booking load, Needs Attention queues, and append-only JSON-diff audit logs.</p>
+          <ul class="story-step-points">
+            <li>Tracks <strong class="tabular">RM 520.00</strong> collected, <strong class="tabular">RM 185.00</strong> unpaid, and <strong class="tabular">2</strong> low-stock SKUs</li>
+            <li>Completing jobs auto-issues <code class="tabular">INV-YYYY-00001</code> and commits SKU deductions</li>
+            <li>Captures DuitNow QR, Cash, Card, or Bank Transfer settlements with full audit trail</li>
+          </ul>
         </article>
       </div>
 
-      <div class="portal-monitor-wrap">
-        <div class="portal-monitor" aria-live="polite">
-          <div class="monitor-bar">
-            <div class="monitor-route">
-              <span class="monitor-route-dot" id="monitor-route-dot" aria-hidden="true"></span>
-              <span id="monitor-route-text">torquepro.app/</span>
+      <div class="story-monitor-wrap">
+        <div class="terminal-frame" aria-live="polite">
+          <div class="terminal-head">
+            <div class="terminal-ident">
+              <span class="led-dot" aria-hidden="true"></span>
+              <strong id="terminal-role">Customer Portal</strong>
+              <span class="terminal-counter tabular" id="terminal-counter">01 / 04</span>
             </div>
-            <div class="monitor-modes" role="group" aria-label="Monitor interactive mode">
-              <button class="mode-tab" type="button" data-monitor-mode="screens" aria-pressed="true">Screens</button>
-              <button class="mode-tab" type="button" data-monitor-mode="slots" aria-pressed="false">Slot Lock</button>
-              <button class="mode-tab" type="button" data-monitor-mode="invoice" aria-pressed="false">Job &amp; Invoice</button>
+            <div class="terminal-head-actions">
+              <button class="terminal-sim-toggle" id="toggle-slot-sim" type="button" aria-pressed="false">Try Slot Lock</button>
+              <button class="terminal-sim-toggle" id="toggle-job-sim" type="button" aria-pressed="false">Try Job &amp; Invoice</button>
             </div>
           </div>
-          <div class="monitor-progress" aria-hidden="true">
-            <span id="monitor-progress-fill"></span>
+          <div class="terminal-progress-track" aria-hidden="true">
+            <span class="terminal-progress-fill" id="terminal-progress-fill"></span>
           </div>
 
-          <div class="monitor-viewport" id="monitor-viewport">
-            <button class="monitor-screen-btn" id="monitor-screen-btn" type="button"
-              data-lightbox-group="portals"
-              data-lightbox-index="0"
+          <div class="terminal-viewport" id="terminal-viewport">
+            <button class="terminal-screen-btn" id="terminal-screen-btn" type="button"
               data-lightbox-src="../assets/img/projects/torquepro/customer-login.png"
               data-lightbox-title="Customer Portal Sign In (/)"
-              data-lightbox-caption="Dedicated public portal separated from internal operations, with self-registration and anti-IDOR ownership checks.">
-              <img id="monitor-img" src="../assets/img/projects/torquepro/customer-login.png" width="1024" height="640"
-                   alt="TorquePro Customer Portal sign-in interface with gold Sign in button over an automotive service bay">
-              <span class="monitor-zoom-tag">
+              data-lightbox-caption="Dedicated public gateway at torquepro.software/ separated from internal operations, with self-registration and anti-IDOR ownership checks."
+              data-lightbox-group="portals"
+              data-lightbox-index="0">
+              <img id="terminal-screen-img" src="../assets/img/projects/torquepro/customer-login.png" width="1024" height="640"
+                   alt="TorquePro Customer Portal sign-in interface over an automotive service bay">
+              <span class="terminal-zoom-pill">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>
                 Inspect full size
               </span>
             </button>
           </div>
 
-          <div class="monitor-caption" id="monitor-caption">
-            <div class="monitor-caption-row">
-              <strong id="monitor-caption-title">Customer Portal Sign In (/)</strong>
-              <span class="monitor-step-count tabular" id="monitor-step-count">01 / 04</span>
-            </div>
-            <p id="monitor-caption-desc">Dedicated public portal separated from internal operations, with self-registration and anti-IDOR ownership checks.</p>
+          <div class="terminal-caption-bar" id="terminal-caption-bar">
+            <strong id="terminal-caption-title">Customer Portal Sign In (/)</strong>
+            <p id="terminal-caption-desc">Dedicated public gateway at torquepro.software/ separated from internal operations, with self-registration and anti-IDOR ownership checks.</p>
           </div>
 
-          <!-- Interactive Mode 2: Live 30-Min MYT Slot Picker + Concurrent Race Test -->
-          <div class="slot-sim-panel" id="slot-sim-panel" hidden>
-            <div class="slot-sim-head">
+          <div class="terminal-subtabs" id="terminal-subtabs" role="group" aria-label="Jump directly to portal route">
+            <button class="subtab-btn" type="button" data-jump-beat="0" aria-pressed="true">/</button>
+            <button class="subtab-btn" type="button" data-jump-beat="1" aria-pressed="false">/portal</button>
+            <button class="subtab-btn" type="button" data-jump-beat="2" aria-pressed="false">/staff</button>
+            <button class="subtab-btn" type="button" data-jump-beat="3" aria-pressed="false">/staff/dashboard</button>
+          </div>
+
+          <!-- Interactive Simulator 1: Live 30-Min MYT Slot Lock -->
+          <div class="terminal-sim" id="slot-sim-panel" hidden>
+            <div class="sim-top-row">
               <div>
-                <strong>Live 30-min MYT slot availability</strong>
-                <span>GET /api/portal/availability · 08:30–17:30</span>
+                <p class="sim-heading">30-minute MYT slot availability</p>
+                <p class="sim-intro">GET /api/portal/availability · 08:30–17:30 MYT</p>
               </div>
-              <button class="sim-action-btn" id="slot-race-btn" type="button">Test 2-user race</button>
+              <button class="sim-race-btn" id="slot-race-btn" type="button">Simulate 2-user race</button>
             </div>
+
             <div class="slot-grid" role="group" aria-label="Interactive workshop time slots">
-              <button class="slot-btn" type="button" disabled><strong class="tabular">08:30</strong><span>Full</span></button>
+              <button class="slot-btn" type="button" disabled><strong class="tabular">08:30</strong><span>Bay full</span></button>
               <button class="slot-btn" type="button" data-slot-time="09:00" data-bays="2"><strong class="tabular">09:00</strong><span>2 bays free</span></button>
               <button class="slot-btn" type="button" disabled><strong class="tabular">09:30</strong><span>Vehicle busy</span></button>
               <button class="slot-btn" type="button" data-slot-time="10:00" data-bays="1"><strong class="tabular">10:00</strong><span>1 bay free</span></button>
               <button class="slot-btn" type="button" data-slot-time="11:00" data-bays="2"><strong class="tabular">11:00</strong><span>2 bays free</span></button>
               <button class="slot-btn" type="button" data-slot-time="14:00" data-bays="2"><strong class="tabular">14:00</strong><span>2 bays free</span></button>
               <button class="slot-btn" type="button" data-slot-time="15:30" data-bays="1"><strong class="tabular">15:30</strong><span>1 bay free</span></button>
-              <button class="slot-btn" type="button" disabled><strong class="tabular">17:30</strong><span>Past 5:30 PM</span></button>
+              <button class="slot-btn" type="button" disabled><strong class="tabular">17:30</strong><span>Past cutoff</span></button>
             </div>
-            <div class="slot-log" id="slot-log" aria-live="polite">Click any free slot to reserve a bay, or hit "Test 2-user race" to watch MySQL GET_LOCK prevent double-booking.</div>
+
+            <div class="sim-receipt-box" aria-live="polite">
+              <div class="sim-receipt-title">--- MYSQL GET_LOCK SERIALIZATION LOG ---</div>
+              <p id="slot-log">Click any free slot to reserve a bay, or hit "Simulate 2-user race" to watch MySQL GET_LOCK prevent double-booking.</p>
+            </div>
           </div>
 
-          <!-- Interactive Mode 3: 4-Stage Job Lifecycle, Parts SKU & Auto-Invoice -->
-          <div class="job-sim-panel" id="job-sim-panel" hidden>
-            <div class="job-sim-head">
+          <!-- Interactive Simulator 2: 4-Stage Job Lifecycle, SKU Stock & Auto-Invoice -->
+          <div class="terminal-sim" id="job-sim-panel" hidden>
+            <div class="sim-top-row">
               <div>
-                <strong>Job #BK-1042 · Perodua Myvi (MCB 4821)</strong>
-                <span>Click stages, toggle spare parts, and record payment</span>
+                <p class="sim-heading">Job #BK-1042 · Perodua Myvi (MCB 4821)</p>
+                <p class="sim-intro">Step stages, toggle SKU parts, and settle invoice.</p>
               </div>
-              <span class="job-invoice-pill tabular" id="job-invoice-pill">Draft · Pending completion</span>
+              <span class="sim-invoice-badge tabular" id="job-invoice-pill">Stage: Needs Review</span>
             </div>
 
             <div class="job-stages" role="group" aria-label="Workshop job status">
@@ -295,7 +372,7 @@
               </button>
             </div>
 
-            <div class="job-summary-row">
+            <div class="job-settlement-row">
               <div class="job-total-box">
                 <span>Labour (RM 100) + Parts</span>
                 <strong class="tabular" id="job-total-amount">RM 280.00</strong>
@@ -307,7 +384,10 @@
               </div>
             </div>
 
-            <div class="slot-log" id="job-audit-log" aria-live="polite">Audit log ready — advance job to "4. Completed" to auto-generate INV-2026-00018, then record payment.</div>
+            <div class="sim-receipt-box" aria-live="polite">
+              <div class="sim-receipt-title">--- ATOMIC AUDIT &amp; INVOICE LOG ---</div>
+              <p id="job-audit-log">Advance job to "4. Completed" to auto-generate INV-2026-00018, then record payment to unlock the PDF receipt.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -315,98 +395,324 @@
   </div>
 </section>
 
-<!-- ===== ACT 03: CLEAN ARCHITECTURE & ENGINEERING PILLARS ===== -->
-<section class="band band-light" id="architecture" tabindex="-1">
+<!-- ===== ACT 04: LIVE 5-NODE CLEAN ARCHITECTURE EXPLORER (DARK) ===== -->
+<section class="band band-dark is-dark-zone erd-band" id="architecture-map" tabindex="-1">
   <div class="band-inner">
     <div class="section-header">
-      <h2>Clean Architecture built for real workshop operations</h2>
-      <p>Four decoupled layers separate public customer requests from internal operations, business invariants, and MySQL 8 concurrency locks.</p>
+      <h2>Five decoupled layers, <em>one domain core</em></h2>
+      <p>Every request from <code class="tabular">torquepro.software</code> crosses strict Clean Architecture boundaries before reaching MySQL 8 locks. Select any node below to trace live dependencies and inspect its runtime guarantees.</p>
     </div>
 
-    <ol class="arch-flow" aria-label="Four-layer Clean Architecture flow">
-      <li class="arch-card">
-        <div class="arch-card-head">
-          <span class="arch-bar" aria-hidden="true"></span>
-          <span class="arch-step tabular">01</span>
-        </div>
-        <h3>Web Client</h3>
-        <div class="arch-tech">React 19 · Vite 8 · Tailwind 4 · Nginx</div>
-        <p>Dual-portal SPA served behind a same-origin reverse proxy with zero localStorage credential exposure.</p>
-      </li>
+    <div class="erd-stage">
+      <svg class="erd-svg" aria-hidden="true"></svg>
+      <div class="erd-grid">
+        <button class="erd-node" type="button" data-node="web-client" aria-pressed="false">
+          <div class="erd-node-head">
+            <span class="erd-node-name">web-client</span>
+            <span class="erd-node-role">SPA · Nginx</span>
+          </div>
+          <ul class="erd-fields">
+            <li><span>React 19 · Vite 8</span><span class="erd-key">UI</span></li>
+            <li><span>Tailwind CSS 4</span><span>dual portals</span></li>
+            <li><span>Same-origin HTTPS</span><span>0 localStorage</span></li>
+          </ul>
+        </button>
 
-      <li class="arch-card is-rust">
-        <div class="arch-card-head">
-          <span class="arch-bar" aria-hidden="true"></span>
-          <span class="arch-step tabular">02</span>
-        </div>
-        <h3>HTTP API &amp; Security</h3>
-        <div class="arch-tech">ASP.NET Core 9 · OpenAPI · Rate Limiter</div>
-        <p>HttpOnly SameSite=Strict cookie sessions, CSRF validation, 60 req/min rate limits, and health probes.</p>
-      </li>
+        <button class="erd-node" type="button" data-node="http-api" aria-pressed="false">
+          <div class="erd-node-head">
+            <span class="erd-node-name">http-api</span>
+            <span class="erd-node-role">ASP.NET 9</span>
+          </div>
+          <ul class="erd-fields">
+            <li><span>WorkshopSessions</span><span class="erd-key is-pk">Cookie</span></li>
+            <li><span>CSRF + Anti-IDOR</span><span>RBAC (3)</span></li>
+            <li><span>Rate Limiter</span><span>60 req/min</span></li>
+          </ul>
+        </button>
 
-      <li class="arch-card is-ink">
-        <div class="arch-card-head">
-          <span class="arch-bar" aria-hidden="true"></span>
-          <span class="arch-step tabular">03</span>
-        </div>
-        <h3>Application &amp; Domain</h3>
-        <div class="arch-tech">Use-Case Services · DTOs · Invariants</div>
-        <p>Decoupled business rules for job lifecycles, spare parts snapshotting, and automated invoice totals.</p>
-      </li>
+        <button class="erd-node" type="button" data-node="domain-core" aria-pressed="true">
+          <div class="erd-node-head">
+            <span class="erd-node-name">domain-core</span>
+            <span class="erd-node-role">Central Core</span>
+          </div>
+          <ul class="erd-fields">
+            <li><span>Use-Case Services</span><span class="erd-key is-pk">DTOs</span></li>
+            <li><span>4-Stage Job Rules</span><span class="erd-key">Invariants</span></li>
+            <li><span>SKU Snapshots</span><span>Auto-Invoice</span></li>
+            <li><span>Unit of Work</span><span>Contracts</span></li>
+          </ul>
+        </button>
 
-      <li class="arch-card is-teal">
-        <div class="arch-card-head">
-          <span class="arch-bar" aria-hidden="true"></span>
-          <span class="arch-step tabular">04</span>
-        </div>
-        <h3>Persistence &amp; Locks</h3>
-        <div class="arch-tech">EF Core 9 · Unit of Work · MySQL 8.0</div>
-        <p>Shared advisory locks serialize bookings, stock edits, and FOR UPDATE lockouts alongside append-only audit logs.</p>
-      </li>
-    </ol>
+        <button class="erd-node" type="button" data-node="mysql-locks" aria-pressed="false">
+          <div class="erd-node-head">
+            <span class="erd-node-name">mysql-locks</span>
+            <span class="erd-node-role">EF Core 9</span>
+          </div>
+          <ul class="erd-fields">
+            <li><span>MySQL 8.0</span><span class="erd-key is-pk">ACID</span></li>
+            <li><span>GET_LOCK</span><span>30m slots</span></li>
+            <li><span>FOR UPDATE</span><span>AuditLog</span></li>
+          </ul>
+        </button>
 
-    <div class="pillars-grid">
-      <article class="pillar">
-        <div class="pillar-head">
-          <h3>Defense-in-Depth Auth &amp; Anti-IDOR</h3>
-          <span class="pillar-tag is-rust">Security</span>
-        </div>
-        <p>Server-revokable <code class="tabular">WorkshopSessions</code> cookies (<code class="tabular">HttpOnly</code>, <code class="tabular">SameSite=Strict</code>), constant-time dummy password verification, <code class="tabular">SELECT ... FOR UPDATE</code> account lockout, and ownership-checked customer endpoints.</p>
-      </article>
+        <button class="erd-node" type="button" data-node="docker-ci" aria-pressed="false">
+          <div class="erd-node-head">
+            <span class="erd-node-name">docker-ci</span>
+            <span class="erd-node-role">Production</span>
+          </div>
+          <ul class="erd-fields">
+            <li><span>4 Containers</span><span class="erd-key">Compose</span></li>
+            <li><span>xUnit + MySQL</span><span>WebAppFactory</span></li>
+            <li><span>Playwright E2E</span><span>GitHub CI</span></li>
+          </ul>
+        </button>
+      </div>
 
-      <article class="pillar">
-        <div class="pillar-head">
-          <h3>Concurrency-Safe Live Scheduling</h3>
-          <span class="pillar-tag">MySQL Locks</span>
+      <div class="erd-inspector" aria-live="polite">
+        <div>
+          <h3 id="erd-inspector-title">domain-core (Application &amp; Domain Core)</h3>
+          <p id="erd-inspector-desc">Framework-independent business rules enforcing 30-minute MYT slot eligibility, 4-stage job transitions, spare parts price snapshotting, and automated invoice totals.</p>
         </div>
-        <p>Shared MySQL advisory locks serialize booking creation, rescheduling, mechanic assignments, and stock mutations — eliminating double-booked mechanics, vehicle overlaps, and capacity breaches.</p>
-      </article>
-
-      <article class="pillar">
-        <div class="pillar-head">
-          <h3>Parts Inventory, Invoicing &amp; Audit</h3>
-          <span class="pillar-tag is-rust">Operations</span>
-        </div>
-        <p>Atomic SKU stock adjustments, automatic itemized <code class="tabular">INV-YYYY-00001</code> invoicing (Labour + Parts), partial/full payment recording (<code class="tabular">DuitNow QR</code>, Cash, Card, Transfer), PDF receipts, and JSON-diff admin audit logs.</p>
-      </article>
-
-      <article class="pillar">
-        <div class="pillar-head">
-          <h3>Docker Stack &amp; Automated CI</h3>
-          <span class="pillar-tag">Quality Gates</span>
-        </div>
-        <p>4-service Docker Compose (<code class="tabular">db</code>, one-shot <code class="tabular">--migrate</code>, <code class="tabular">api</code>, <code class="tabular">web</code>) verified by <code class="tabular">xUnit</code> unit tests, real MySQL 8 <code class="tabular">WebApplicationFactory</code> integration tests, Playwright E2E scripts, and GitHub Actions.</p>
-      </article>
+        <ul class="erd-inspector-cols" id="erd-inspector-cols">
+          <li>BookingService · AvailabilitySlotRules</li>
+          <li>JobLifecycle (Review -&gt; Confirmed -&gt; InProgress -&gt; Completed)</li>
+          <li>PartsInventory · Atomic SKU Deductions</li>
+          <li>InvoiceGenerator (INV-YYYY-00001)</li>
+          <li>PaymentCapture (DuitNow QR | Card | Cash | Transfer)</li>
+          <li>AuditDiffBuilder (Append-Only JSON Diff)</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== ACT 04: EVOLUTION (v1 -> v2) & LINKS ===== -->
-<section class="band band-light" id="evolution" tabindex="-1">
+<!-- ===== ACT 05: LIVE WORKSHOP TELEMETRY ===== -->
+<section class="band band-light" id="live-telemetry" tabindex="-1">
   <div class="band-inner">
     <div class="section-header">
-      <h2>How TorquePro evolved from C++ prototype to real platform</h2>
-      <p>TorquePro started as a solo Workshop I C++ console assignment. I rebuilt it from the ground up into a multi-tier web platform engineered for production cloud deployment.</p>
+      <h2>Live workshop telemetry <em>at a glance</em></h2>
+      <p>The staff dashboard at <code class="tabular">torquepro.software/staff</code> aggregates real-time Malaysian Time (MYT) bay load, monthly collected revenue, unpaid invoice balances, and low-stock SKU alerts. Inspect the interactive 7-day chart below — or flip to the live production dashboard capture.</p>
+    </div>
+
+    <div class="telemetry-card">
+      <div class="telemetry-top">
+        <div class="telemetry-top-title">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span>WORKSHOP OPERATIONS TELEMETRY · 7-DAY MYT</span>
+        </div>
+        <button class="terminal-sim-toggle" id="telemetry-raw-toggle" type="button" aria-pressed="false">View live dashboard screenshot</button>
+      </div>
+
+      <div class="telemetry-kpi-row">
+        <div class="telemetry-kpi is-accent">
+          <strong class="tabular" data-count-to="520" data-prefix="RM ">RM 520</strong>
+          <span>Collected this month</span>
+        </div>
+        <div class="telemetry-kpi">
+          <strong class="tabular" data-count-to="185" data-prefix="RM ">RM 185</strong>
+          <span>Outstanding balance</span>
+        </div>
+        <div class="telemetry-kpi">
+          <strong class="tabular" data-count-to="7">7</strong>
+          <span>Total tracked appointments</span>
+        </div>
+        <div class="telemetry-kpi">
+          <strong class="tabular" data-count-to="2">2</strong>
+          <span>Low-stock SKU alerts</span>
+        </div>
+      </div>
+
+      <div class="telemetry-body">
+        <div class="telemetry-chart-view" id="telemetry-chart-view">
+          <div class="sales-chart-scroll">
+            <div class="sales-chart" role="group" aria-label="7-day MYT booking load chart showing 2 bookings Today, 2 Thursday, 1 Friday, and open capacity Saturday through Tuesday">
+              <div class="sales-col is-peak"><span class="sales-val tabular">2</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 100%"></div></div><span class="sales-month">Today</span></div>
+              <div class="sales-col"><span class="sales-val tabular">2</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 100%"></div></div><span class="sales-month">Thu</span></div>
+              <div class="sales-col"><span class="sales-val tabular">1</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 50%"></div></div><span class="sales-month">Fri</span></div>
+              <div class="sales-col is-open"><span class="sales-val tabular">0</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 6%"></div></div><span class="sales-month">Sat</span></div>
+              <div class="sales-col is-open"><span class="sales-val tabular">0</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 6%"></div></div><span class="sales-month">Sun</span></div>
+              <div class="sales-col is-open"><span class="sales-val tabular">0</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 6%"></div></div><span class="sales-month">Mon</span></div>
+              <div class="sales-col is-open"><span class="sales-val tabular">0</span><div class="sales-bar-wrap"><div class="sales-bar" style="--bar-h: 6%"></div></div><span class="sales-month">Tue</span></div>
+            </div>
+          </div>
+          <div class="telemetry-note">
+            <span><strong>Needs Attention queue:</strong> 1 review request · 1 awaiting mechanic · 1 unpaid invoice · 2 low-stock SKUs</span>
+            <span><strong>Active roster:</strong> 3 mechanics · 5 active SKUs tracked · Malaysia Time (MYT)</span>
+          </div>
+        </div>
+
+        <div class="telemetry-raw-view" id="telemetry-raw-view" hidden>
+          <button type="button"
+            data-lightbox-src="../assets/img/projects/torquepro/staff-dashboard.png"
+            data-lightbox-title="TorquePro V2 — Live Staff Dashboard Capture"
+            data-lightbox-caption="Production operations dashboard displaying today's bookings, RM 520.00 collected, RM 185.00 unpaid balance, 7-day booking bar chart, and Needs Attention sidebar.">
+            <img src="../assets/img/projects/torquepro/staff-dashboard.png" width="1024" height="640" decoding="async"
+                 alt="Live TorquePro Workshop Operations Dashboard">
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACT 06: FULL-STACK ENGINEERING DEEP DIVE ===== -->
+<section class="band band-light" id="engineering-dive" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>Inside the <em>full-stack engine</em></h2>
+      <p>Inspect how security hardening, MySQL concurrency control, atomic inventory invoicing, and automated CI quality gates hold together in production.</p>
+    </div>
+
+    <div class="code-inspector" data-tablist>
+      <div class="code-tabs" role="tablist" aria-label="Full-stack engineering pillars">
+        <button class="code-tab" id="tab-auth" role="tab" type="button" aria-selected="true" aria-controls="panel-auth">Auth &amp; Anti-IDOR</button>
+        <button class="code-tab" id="tab-locks" role="tab" type="button" aria-selected="false" aria-controls="panel-locks" tabindex="-1">MySQL GET_LOCK</button>
+        <button class="code-tab" id="tab-invoice" role="tab" type="button" aria-selected="false" aria-controls="panel-invoice" tabindex="-1">Parts &amp; Auto-Invoicing</button>
+        <button class="code-tab" id="tab-docker" role="tab" type="button" aria-selected="false" aria-controls="panel-docker" tabindex="-1">Docker &amp; CI Gates</button>
+      </div>
+
+      <div class="code-panel" id="panel-auth" role="tabpanel" aria-labelledby="tab-auth">
+        <div class="code-panel-summary">
+          <h3>Defense-in-depth sessions &amp; ownership checks</h3>
+          <p>Instead of exposing JWTs in <code class="tabular">localStorage</code>, TorquePro issues server-revokable <code class="tabular">WorkshopSessions</code> cookies (<code class="tabular">HttpOnly</code>, <code class="tabular">SameSite=Strict</code>), performs constant-time dummy password hashing, locks brute-force attempts via <code class="tabular">SELECT ... FOR UPDATE</code>, and verifies customer record ownership on every endpoint.</p>
+        </div>
+        <div class="code-evidence-grid">
+          <figure class="code-shot">
+            <button class="code-shot-btn" type="button" data-lightbox-group="eng-auth"
+              data-lightbox-src="../assets/img/projects/torquepro/staff-login.png"
+              data-lightbox-title="Hardened Staff &amp; Admin Gateway (/staff)"
+              data-lightbox-caption="Dedicated internal sign-in route isolated from customer authentication, protected by HttpOnly cookies, CSRF checks, and 5-attempt lockout.">
+              <img src="../assets/img/projects/torquepro/staff-login.png" width="1024" height="640" decoding="async"
+                   alt="TorquePro Staff Sign In screen with internal audit warning">
+            </button>
+            <figcaption><strong>Isolated internal route (/staff)</strong><span>Separated from public customer sign-in with logged auth attempts and CSRF validation.</span></figcaption>
+          </figure>
+          <div class="code-spec-box">
+            <div class="code-spec-bar">SECURITY PIPELINE · ASP.NET CORE 9</div>
+            <pre><code>1. Reverse Proxy (Nginx same-origin HTTPS)
+   └─ Zero cross-origin credential leaks
+
+2. Rate Limiter (60 req/min per client)
+   └─ Protects /api/auth/* &amp; booking endpoints
+
+3. Auth Handler + SELECT ... FOR UPDATE
+   ├─ Constant-time dummy hash on unknown user
+   ├─ 5 failed attempts -&gt; temporary account lock
+   └─ Issues HttpOnly, SameSite=Strict cookie
+
+4. Anti-IDOR Ownership Guard
+   └─ Every /api/portal/* query scopes WHERE CustomerId = Session.UserId</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-panel" id="panel-locks" role="tabpanel" aria-labelledby="tab-locks" hidden>
+        <div class="code-panel-summary">
+          <h3>Concurrency-safe 30-minute MYT slot serialization</h3>
+          <p>Application-level slot checks race when two drivers click the final bay simultaneously. TorquePro acquires a shared MySQL <code class="tabular">GET_LOCK</code> advisory lock before checking bay capacity, vehicle overlap, and mechanic availability — ensuring only one transaction commits while the other receives a clean <code class="tabular">409 Conflict</code>.</p>
+        </div>
+        <div class="code-evidence-grid">
+          <div class="code-spec-box">
+            <div class="code-spec-bar">TRANSACTION FLOW · MYSQL 8 ADVISORY LOCK</div>
+            <pre><code>BEGIN TRANSACTION;
+  SELECT GET_LOCK('torquepro:booking:2026-11-25', 5);
+
+  -- 1. Verify MYT operating window (08:30–17:30)
+  -- 2. Verify bay capacity &lt; MaxConcurrentBays
+  -- 3. Verify vehicle has zero overlapping slots
+  -- 4. Verify assigned mechanic is free
+
+  INSERT INTO Appointments (...);
+  SELECT RELEASE_LOCK('torquepro:booking:2026-11-25');
+COMMIT;</code></pre>
+          </div>
+          <div class="code-spec-box">
+            <div class="code-spec-bar">VERIFIED RACE OUTCOMES · INTEGRATION SUITE</div>
+            <pre><code>Test: ConcurrentBooking_LastAvailableBay_ReturnsSingleSuccess
+
+  Request A (POST /api/portal/bookings · 10:00 MYT)
+    └─ Acquires lock first -&gt; 201 Created (BK-1042)
+
+  Request B (POST /api/portal/bookings · 10:00 MYT)
+    └─ Waits on lock, re-reads bay count (full)
+    └─ Rejects cleanly -&gt; 409 Conflict (Slot unavailable)
+
+Result: 0 double-booked mechanics · 0 vehicle overlaps</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-panel" id="panel-invoice" role="tabpanel" aria-labelledby="tab-invoice" hidden>
+        <div class="code-panel-summary">
+          <h3>Atomic spare parts deductions, auto-invoicing &amp; audit trail</h3>
+          <p>Moving a booking to <code class="tabular">Completed</code> atomically decrements attached SKU stock, snapshots unit prices into an itemized <code class="tabular">INV-YYYY-00001</code> invoice (Labour + Parts), accepts partial or full settlements (<code class="tabular">DuitNow QR</code>, Cash, Card, Transfer), unlocks printable PDF receipts, and appends a JSON diff to the admin audit log.</p>
+        </div>
+        <div class="code-evidence-grid">
+          <figure class="code-shot">
+            <button class="code-shot-btn" type="button" data-lightbox-group="eng-invoice"
+              data-lightbox-src="../assets/img/projects/torquepro/customer-portal.png"
+              data-lightbox-title="Customer Self-Booking &amp; Itemized Receipt Portal"
+              data-lightbox-caption="Live 4-stage job tracker, assigned mechanic details, itemized labour + spare parts breakdown, and instant Receipt button once settled.">
+              <img src="../assets/img/projects/torquepro/customer-portal.png" width="1024" height="640" decoding="async"
+                   alt="TorquePro Customer Portal displaying 4-stage repair progress and itemized spare parts">
+            </button>
+            <figcaption><strong>Live customer receipt view</strong><span>Shows assigned mechanic, labour subtotal, SKU parts used, and printable receipt access.</span></figcaption>
+          </figure>
+          <div class="code-spec-box">
+            <div class="code-spec-bar">ATOMIC COMPLETION &amp; AUDIT LEDGER</div>
+            <pre><code>On Job Status -&gt; Completed:
+  1. Reserve &amp; deduct SpareParts.StockQty atomically
+  2. Snapshot Labour + Parts line items (immutable prices)
+  3. Generate sequential InvoiceNumber: INV-2026-00018
+  4. Append AuditLog entry:
+     {
+       "actor": "Ahmad Faizal (Admin)",
+       "entity": "Appointment#101",
+       "diff": { "status": ["InProgress", "Completed"] }
+     }
+  5. Payment recorded (DuitNow QR / Card / Cash)
+     -&gt; Printable PDF receipt unlocked on /portal</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-panel" id="panel-docker" role="tabpanel" aria-labelledby="tab-docker" hidden>
+        <div class="code-panel-summary">
+          <h3>Four-container Docker Compose stack &amp; CI quality gates</h3>
+          <p>TorquePro deploys reproducibly as four isolated Docker services with readiness health probes and an automated GitHub Actions pipeline running unit tests, real MySQL 8 integration suites, and headless Playwright end-to-end checks.</p>
+        </div>
+        <div class="code-evidence-grid">
+          <div class="code-spec-box">
+            <div class="code-spec-bar">DOCKER COMPOSE TOPOLOGY · PRODUCTION</div>
+            <pre><code>services:
+  db:       MySQL 8.0 (persistent volume + healthcheck)
+  migrate:  One-shot EF Core 9 --migrate runner (exits 0)
+  api:      ASP.NET Core 9 HTTP API (/health/ready probe)
+  web:      React 19 static build behind Nginx reverse proxy
+
+Live Edge:  HTTPS reverse proxy -&gt; https://torquepro.software</code></pre>
+          </div>
+          <div class="code-spec-box">
+            <div class="code-spec-bar">AUTOMATED CI PIPELINE · GITHUB ACTIONS</div>
+            <pre><code>Gate 01  dotnet test (xUnit Domain &amp; Application unit tests)
+Gate 02  WebApplicationFactory against real MySQL 8 container
+         ├─ Advisory lock race &amp; conflict assertions
+         └─ Anti-IDOR &amp; session revocation assertions
+Gate 03  npm run build (Vite 8 + TypeScript + Tailwind 4)
+Gate 04  Playwright E2E across customer &amp; staff portals</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACT 07: EVOLUTION (v1 -> v2) & LIVE LINKS ===== -->
+<section class="band band-light" id="evolution-v1" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>From C++ console <em>to live platform</em></h2>
+      <p>Comparing the original Workshop I C++ console build against the live containerized platform now running at <a class="inline-accent-link" href="https://torquepro.software" target="_blank" rel="noopener noreferrer">torquepro.software</a>.</p>
     </div>
 
     <div class="evo-table-wrap">
@@ -415,39 +721,53 @@
           <tr>
             <th scope="col">Dimension</th>
             <th scope="col">TorquePro v1 (Workshop I)</th>
-            <th scope="col" class="is-v2">TorquePro V2 (Production System)</th>
+            <th scope="col" class="is-v2">TorquePro V2 (Live at torquepro.software)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Stack &amp; Architecture</th>
-            <td class="is-v1">Single C++ console app connected directly to local MySQL (XAMPP)</td>
-            <td class="is-v2">Clean Architecture across ASP.NET Core 9, React 19, EF Core 9, and MySQL 8</td>
+            <td class="is-v1" data-label="TorquePro v1 (Workshop I)">Single C++ console app connected directly to local MySQL (XAMPP)</td>
+            <td class="is-v2" data-label="TorquePro V2 (Live)">Clean Architecture across ASP.NET Core 9, React 19, EF Core 9, and MySQL 8</td>
           </tr>
           <tr>
             <th scope="row">Access &amp; Security</th>
-            <td class="is-v1">Shared console menu with basic credential queries</td>
-            <td class="is-v2">Dual portals (/ &amp; /staff), 3-role RBAC, HttpOnly cookies, CSRF, lockout, Anti-IDOR, Audit Log</td>
+            <td class="is-v1" data-label="TorquePro v1 (Workshop I)">Shared console menu with direct credential queries</td>
+            <td class="is-v2" data-label="TorquePro V2 (Live)">Dual portals (<code class="tabular">/</code> &amp; <code class="tabular">/staff</code>), 3-role RBAC, HttpOnly cookies, CSRF, lockout, Anti-IDOR, Audit Log</td>
           </tr>
           <tr>
             <th scope="row">Scheduling &amp; Billing</th>
-            <td class="is-v1">Manual date/time entry and 6% tax console receipt</td>
-            <td class="is-v2">Advisory-locked 30-min MYT live slots, spare parts SKU stock, auto-invoicing &amp; PDF receipts</td>
+            <td class="is-v1" data-label="TorquePro v1 (Workshop I)">Manual date/time entry and 6% tax console receipt</td>
+            <td class="is-v2" data-label="TorquePro V2 (Live)">Advisory-locked 30-min MYT live slots, SKU inventory tracking, auto-invoicing &amp; PDF receipts</td>
           </tr>
           <tr>
             <th scope="row">Testing &amp; Deployment</th>
-            <td class="is-v1">Manual local testing on XAMPP/phpMyAdmin</td>
-            <td class="is-v2">Docker Compose stack, readiness probes, xUnit + real MySQL tests &amp; GitHub Actions CI</td>
+            <td class="is-v1" data-label="TorquePro v1 (Workshop I)">Manual local testing on XAMPP / phpMyAdmin</td>
+            <td class="is-v2" data-label="TorquePro V2 (Live)">Live HTTPS production deployment at <code class="tabular">torquepro.software</code>, Docker Compose, xUnit + real MySQL tests &amp; GitHub Actions CI</td>
           </tr>
         </tbody>
       </table>
     </div>
+  </div>
+</section>
 
-    <div class="close-grid">
-      <div class="deploy-box">
-        <h3>Cloud deployment status &amp; source</h3>
-        <p>Core features, security hardening, containerisation, and CI test gates are complete. The final step remaining is provisioning the cloud host and production HTTPS reverse proxy.</p>
+<section class="band band-light" id="links" tabindex="-1">
+  <div class="band-inner">
+    <div class="section-header">
+      <h2>Live platform, <em>source &amp; origin</em></h2>
+    </div>
+
+    <div class="links-grid">
+      <div>
         <div class="link-rows">
+          <a class="is-live-link" href="https://torquepro.software" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            torquepro.software (Live Customer Portal)
+          </a>
+          <a href="https://torquepro.software/staff" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 12h6M9 8h6M9 16h4"/></svg>
+            torquepro.software/staff (Staff Operations)
+          </a>
           <a href="https://github.com/wanpenter/CarWorkshopManagementSystem" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
             github.com/wanpenter/CarWorkshopManagementSystem
@@ -456,20 +776,17 @@
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
             ikhwanuddinworks@gmail.com
           </a>
-          <a href="../index.html#projects">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to all portfolio projects
-          </a>
         </div>
+        <p class="link-note">Deployed live with production HTTPS, Docker Compose, and GitHub Actions CI.</p>
       </div>
 
-      <a class="v1-bridge" href="workshop-system.html">
-        <div class="v1-bridge-head">
+      <a class="next-project-link" href="workshop-system.html">
+        <div class="next-project-head">
           <h3>TorquePro v1 — C++ Console</h3>
-          <span class="v1-bridge-tag">Origin Case Study</span>
+          <span class="next-project-meta">Origin Case Study · Workshop I</span>
         </div>
-        <p>Inspect the original Workshop I C++ and MySQL console application — including the 5-table relational ERD, 6% receipt simulator, and 2024 ASCII summary report.</p>
-        <span class="v1-bridge-cta">
+        <p>Inspect the original standalone C++ and MySQL console application — including the interactive 5-table relational ERD, 6% receipt simulator, and 2024 ASCII summary report.</p>
+        <span class="next-project-cta">
           Read the v1 prototype story
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
         </span>
@@ -482,24 +799,25 @@
 
 <footer class="site-footer">
   <span>© 2026 Ikhwanuddin</span>
-  <span>TorquePro V2 · ASP.NET Core 9 + React 19</span>
+  <span>TorquePro V2 · Live at torquepro.software</span>
 </footer>
 
-<dialog class="tp-lightbox" id="tp-lightbox" aria-labelledby="lb-title">
+<!-- ===== FULL-RESOLUTION LIGHTBOX DIALOG ===== -->
+<dialog class="workshop-lightbox" id="tp-lightbox" aria-labelledby="lightbox-title">
   <div class="lightbox-bar">
     <div class="lightbox-title-wrap">
-      <strong id="lb-title">Screenshot preview</strong>
-      <span class="lightbox-counter tabular" id="lb-counter">Full resolution</span>
+      <strong id="lightbox-title">Screenshot preview</strong>
+      <span class="lightbox-counter tabular" id="lightbox-counter">Full resolution</span>
     </div>
     <div class="lightbox-controls">
-      <button class="lightbox-btn" id="lb-prev" type="button" aria-label="Previous screenshot" hidden>Prev</button>
-      <button class="lightbox-btn" id="lb-next" type="button" aria-label="Next screenshot" hidden>Next</button>
-      <button class="lightbox-btn" id="lb-zoom" type="button">100% zoom</button>
-      <button class="lightbox-btn" id="lb-close" type="button" autofocus>Close</button>
+      <button class="lightbox-btn" id="lightbox-prev" type="button" aria-label="Previous screenshot" hidden>Prev</button>
+      <button class="lightbox-btn" id="lightbox-next" type="button" aria-label="Next screenshot" hidden>Next</button>
+      <button class="lightbox-btn" id="lightbox-zoom" type="button">100% zoom</button>
+      <button class="lightbox-btn" id="lightbox-close" type="button" autofocus>Close</button>
     </div>
   </div>
-  <div class="lightbox-stage" id="lb-stage" tabindex="0"></div>
-  <div class="lightbox-foot" id="lb-caption"></div>
+  <div class="lightbox-stage" id="lightbox-stage" tabindex="0"></div>
+  <div class="lightbox-foot" id="lightbox-caption"></div>
 </dialog>
 
 </body>
