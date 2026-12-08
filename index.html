@@ -511,6 +511,7 @@ body::before{
   align-items:center;
   transition:background-color .2s ease, padding-left .22s cubic-bezier(.16,1,.3,1);
   cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
 .honors-ledger .arch-ledger__code{
   font-size:clamp(0.95rem, 1.4vw, 1.25rem);
@@ -923,7 +924,9 @@ html, body{ background:#000000; }
   width:100%;
   height:100svh;
   min-height:640px;
-  touch-action:pan-y;
+  touch-action:pan-y pinch-zoom;
+  overscroll-behavior-x:contain;
+  -webkit-tap-highlight-color:transparent;
   overflow:hidden;
   user-select:none;
   -webkit-user-select:none;
@@ -1814,7 +1817,11 @@ const journeyChapters = [
   // Preload alternate honor images quietly for instant swap
   rows.forEach(r => { const im = new Image(); im.src = r.dataset.honorImg; });
 
+  let activeRow = rows[0];
+  let lastPointerType = 'mouse';
+
   function activate(row){
+    activeRow = row;
     rows.forEach(r => r.classList.toggle('is-active', r === row));
     const nextSrc = row.dataset.honorImg;
     if (nextSrc && photo.getAttribute('src') !== nextSrc) {
@@ -1831,9 +1838,23 @@ const journeyChapters = [
     if (idxEl && row.dataset.honorIdx) idxEl.textContent = row.dataset.honorIdx;
   }
 
+  const touchLike = window.matchMedia('(hover: none), (pointer: coarse)');
   rows.forEach(row => {
-    row.addEventListener('mouseenter', () => activate(row));
-    row.addEventListener('focus', () => activate(row));
+    row.addEventListener('pointerdown', (e) => {
+      lastPointerType = e.pointerType || 'mouse';
+    });
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') activate(row);
+    });
+    row.addEventListener('focus', () => {
+      if (row.matches(':focus-visible')) activate(row);
+    });
+    row.addEventListener('click', (e) => {
+      if ((lastPointerType === 'touch' || touchLike.matches) && activeRow !== row) {
+        e.preventDefault();
+        activate(row);
+      }
+    });
   });
 })();
 </script>

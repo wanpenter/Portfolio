@@ -222,15 +222,26 @@ void main() {
     return img;
   });
 
-  const textures = ITEMS.map(() => gl.createTexture());
-  const photos = ITEMS.map(() => gl.createTexture());
+  const textures = ITEMS.map(() => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+    return t;
+  });
+  const photos = ITEMS.map(() => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([10, 13, 14, 255]));
+    return t;
+  });
   const photoAspects = ITEMS.map(() => ratio);
 
   const upload = (i) => {
     const img = pictures[i];
     const it = ITEMS[i];
-    const iw = img.naturalWidth || img.width;
-    const ih = img.naturalHeight || img.height;
+    const isSvg = /\.svg(\?|$)/i.test(it.image);
+    const iw = img.naturalWidth || img.width || (isSvg ? 512 : 0);
+    const ih = img.naturalHeight || img.height || (isSvg ? 512 : 0);
     if (!img.complete || !iw || !ih) return;
 
     // Compose onto a clean 1480x1000 (1.48:1) studio card canvas so logos stay 100% unclipped even during 1.38x WebGL parallax!
@@ -333,7 +344,7 @@ void main() {
     const phone = W < 640;
     const upright = !phone && W < 1024 && H > W;
     const w = phone
-      ? Math.min(W * 0.82, 360)
+      ? Math.min(W * 0.76, 350)
       : upright
         ? Math.min(W * 0.64, 540)
         : Math.min(W * 0.36, 580, (H * 0.72) / (0.056 * 1.45 + 1 / ratio + 0.032 * 4.8));
@@ -343,7 +354,7 @@ void main() {
     const top = name * 1.35;
     const img = w / ratio;
     size = { w, h: top + img + cap * (1.15 + 1.38 * 3), img, top, name, cap, wrap };
-    gap = phone ? 16 : upright ? 20 : 26;
+    gap = phone ? 14 : upright ? 20 : 26;
     paintAll();
   };
 
@@ -505,16 +516,25 @@ void main() {
     });
   });
 
+  const markReady = () => {
+    paintAll();
+    ITEMS.forEach((_, i) => upload(i));
+    if (!assetsReady) {
+      assetsReady = true;
+      tryStartReveal();
+    }
+    wake();
+  };
+
   Promise.all([
     document.fonts ? document.fonts.ready : Promise.resolve(),
     ...pictures.map((img) => (img.decode ? img.decode().catch(() => undefined) : Promise.resolve())),
-  ]).then(() => {
-    paintAll();
-    ITEMS.forEach((_, i) => upload(i));
-    assetsReady = true;
-    tryStartReveal();
-    wake();
-  });
+  ]).then(markReady);
+
+  // Never keep mobile users staring at a blank strip if an image/SVG decode is slow
+  window.setTimeout(() => {
+    if (!assetsReady) markReady();
+  }, 450);
 
   let resizeTimer = 0;
   new ResizeObserver(() => {
@@ -525,6 +545,21 @@ void main() {
     }, 80);
   }).observe(pane);
 
+  // Dedicated mobile touch state (declared before scroll listener)
+  const touch = {
+    active: false,
+    id: -1,
+    startX: 0,
+    startY: 0,
+    x: 0,
+    t: 0,
+    v: 0,
+    hasVel: false,
+    totalMove: 0,
+    axis: null,
+  };
+  let lastTouchEnd = 0;
+
   // Subtle vertical page-scroll parallax impulse (WITHOUT trapping vertical page scroll!)
   let lastPageY = window.scrollY;
   window.addEventListener(
@@ -532,7 +567,7 @@ void main() {
     () => {
       const dy = window.scrollY - lastPageY;
       lastPageY = window.scrollY;
-      if (!visible || reduced || drag.down || Math.abs(dy) > 360) return;
+      if (!visible || reduced || drag.down || touch.active || Math.abs(dy) > 360) return;
       drag.off += dy * 0.0014;
       wake();
     },
@@ -568,23 +603,143 @@ void main() {
     wake();
   });
 
-  pane.addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'touch') {
-      const b = pane.getBoundingClientRect();
-      ptr.tx = e.clientX - b.left - b.width / 2;
-      ptr.ty = e.clientY - b.top - b.height / 2;
-      if (!ptr.inside) {
-        ptr.x = ptr.tx;
-        ptr.y = ptr.ty;
-      }
-      ptr.inside = true;
-      wake();
+  // Hit-test across the entire card (title + visual + caption) so phone taps never miss
+  const hitTest = (clientX, clientY) => {
+    const b = pane.getBoundingClientRect();
+    const tx = clientX - b.left - b.width / 2;
+    const ty = clientY - b.top - b.height / 2;
+    const cy = H * 0.085;
+    const panelTop = cy - size.h / 2 - 8;
+    const panelBottom = cy + size.h / 2 + 8;
+    const hit = hits.find(
+      (h) => Math.abs(tx - h.x) <= size.w * 0.52 && ty >= panelTop && ty <= panelBottom
+    );
+    return hit ? hit.i : -1;
+  };
+
+  // Dedicated mobile touch engine with smart axis-lock:
+  // horizontal/diagonal thumb swipes control the WebGL arc smoothly while vertical swipes scroll the page naturally.
+  const findTouch = (list, id) => {
+    for (let i = 0; i < list.length; i++) {
+      if (list[i].identifier === id) return list[i];
     }
+    return null;
+  };
+
+  pane.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1 || e.target.closest('button, a')) return;
+      const pt = e.touches[0];
+      touch.active = true;
+      touch.id = pt.identifier;
+      touch.startX = pt.clientX;
+      touch.startY = pt.clientY;
+      touch.x = pt.clientX;
+      touch.t = performance.now();
+      touch.v = 0;
+      touch.hasVel = false;
+      touch.totalMove = 0;
+      touch.axis = null;
+      drag.vel = 0;
+      wake();
+    },
+    { passive: true }
+  );
+
+  pane.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!touch.active) return;
+      const pt = findTouch(e.touches, touch.id);
+      if (!pt) return;
+
+      const dxStart = pt.clientX - touch.startX;
+      const dyStart = pt.clientY - touch.startY;
+      const dist = Math.hypot(dxStart, dyStart);
+      if (dist > touch.totalMove) touch.totalMove = dist;
+
+      if (touch.axis === null && dist >= 6) {
+        if (Math.abs(dxStart) >= Math.abs(dyStart) * 0.72) {
+          touch.axis = 'x';
+          drag.down = true;
+          touch.x = pt.clientX;
+          touch.t = performance.now();
+        } else {
+          touch.axis = 'y';
+          drag.down = false;
+        }
+      }
+
+      if (touch.axis === 'x') {
+        if (e.cancelable) e.preventDefault();
+        const now = performance.now();
+        const dx = pt.clientX - touch.x;
+        const step = Math.max(1, size.w + gap);
+        const deltaCards = (-dx / step) * 1.15;
+        drag.off += deltaCards;
+        const v = deltaCards / Math.max(0.008, (now - touch.t) / 1000);
+        touch.v = touch.hasVel ? touch.v + (v - touch.v) * 0.52 : v;
+        touch.hasVel = true;
+        touch.x = pt.clientX;
+        touch.t = now;
+        wake();
+      }
+    },
+    { passive: false }
+  );
+
+  const finishTouch = (e) => {
+    if (!touch.active) return;
+    const pt = findTouch(e.changedTouches, touch.id);
+    if (!pt) return;
+    const now = performance.now();
+    lastTouchEnd = now;
+    const wasTap = e.type === 'touchend' && touch.axis === null && touch.totalMove < 14;
+    if (touch.axis === 'x') {
+      drag.down = false;
+      const stale = now - touch.t > 110;
+      drag.vel = stale ? 0 : clamp(touch.v, -7.5, 7.5);
+    } else {
+      drag.down = false;
+    }
+    touch.active = false;
+    touch.id = -1;
+    touch.axis = null;
+    wake();
+
+    if (wasTap) {
+      const at = hitTest(pt.clientX, pt.clientY);
+      const href = at >= 0 ? ITEMS[at].href : undefined;
+      if (href) window.location.assign(href);
+    }
+  };
+  pane.addEventListener('touchend', finishTouch, { passive: true });
+  pane.addEventListener('touchcancel', finishTouch, { passive: true });
+
+  // Desktop mouse / trackpad / pen pointer controls
+  pane.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const b = pane.getBoundingClientRect();
+    ptr.tx = e.clientX - b.left - b.width / 2;
+    ptr.ty = e.clientY - b.top - b.height / 2;
+    if (!ptr.inside) {
+      ptr.x = ptr.tx;
+      ptr.y = ptr.ty;
+    }
+    ptr.inside = true;
+    wake();
     if (!drag.down || e.pointerId !== drag.id) return;
     const now = performance.now();
     const dx = e.clientX - drag.x;
     drag.moved += Math.abs(dx);
-    if (drag.moved > 6 && !pane.hasPointerCapture(e.pointerId)) pane.setPointerCapture(e.pointerId);
+    if (drag.moved > 6 && !pane.hasPointerCapture(e.pointerId)) {
+      try {
+        pane.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore if pointer already released
+      }
+    }
     const step = Math.max(1, size.w + gap);
     drag.off -= dx / step;
     const v = -dx / step / Math.max(0.008, (now - drag.t) / 1000);
@@ -593,13 +748,14 @@ void main() {
     drag.t = now;
   });
 
-  pane.addEventListener('pointerleave', () => {
+  pane.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'touch') return;
     ptr.inside = false;
     wake();
   });
 
   pane.addEventListener('pointerdown', (e) => {
-    if (reduced || e.button !== 0 || e.target.closest('button, a')) return;
+    if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('button, a')) return;
     drag.down = true;
     drag.id = e.pointerId;
     drag.x = e.clientX;
@@ -611,7 +767,7 @@ void main() {
   });
 
   const endDrag = (e) => {
-    if (!drag.down || e.pointerId !== drag.id) return;
+    if (e.pointerType === 'touch' || !drag.down || e.pointerId !== drag.id) return;
     drag.down = false;
     drag.vel = clamp(drag.v, -6, 6);
     wake();
@@ -619,17 +775,10 @@ void main() {
   pane.addEventListener('pointerup', endDrag);
   pane.addEventListener('pointercancel', endDrag);
 
-  el.addEventListener('click', (e) => {
-    if (drag.moved > 6) return;
-    let at = hovered;
-    if (at < 0) {
-      const b = pane.getBoundingClientRect();
-      const tx = e.clientX - b.left - b.width / 2;
-      const ty = e.clientY - b.top - b.height / 2;
-      const top = H * 0.085 - size.h / 2 + size.top;
-      const hit = hits.find((h) => Math.abs(tx - h.x) < size.w / 2 && ty > top && ty < top + size.img);
-      if (hit) at = hit.i;
-    }
+  pane.addEventListener('click', (e) => {
+    if (performance.now() - lastTouchEnd < 500) return;
+    if (drag.moved > 6 || e.target.closest('button, a')) return;
+    const at = hovered >= 0 ? hovered : hitTest(e.clientX, e.clientY);
     const href = at >= 0 ? ITEMS[at].href : undefined;
     if (href) window.location.assign(href);
   });
