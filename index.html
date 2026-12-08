@@ -27,63 +27,50 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================
    1. COLOR & TYPE
    ============================================ */
 :root{
-  /* ---- specified palette ------------------------------------------------ */
-  --mist:     #F2F4F7;   /* light section background */
-  --card:     #FFFFFF;   /* card surfaces on light sections */
-  --signal:   #00A8B5;   /* primary accent — cyan */
-  --depth:    #5B3EE8;   /* secondary accent — violet */
-  --ink:      #0E1116;   /* text on light, background on dark */
-  --ink-soft: #4A5260;   /* secondary text on light */
-  --on-dark:  #E6E9EE;   /* text on dark sections — never pure white */
+  --mist:     #FFFFFF;
+  --card:     #FFFFFF;
+  --signal:   #00F0DF;
+  --turq:     #00F0DF;
+  --turq-teal:#007A71;
+  --depth:    #00F0DF;
+  --ink:      #000000;
+  --ink-soft: #333A3F;
+  --on-dark:  #FFFFFF;
 
-  /* ---- accessible accent variants ---------------------------------------
-     --signal at #00A8B5 is only 2.62:1 on --mist, so it cannot carry text on
-     a light section. --depth at #5B3EE8 is only 2.97:1 on --ink, so it cannot
-     carry text on a dark one. Each accent therefore gets one shifted variant
-     for the background it fails against; the originals stay untouched and
-     keep every non-text job (fills, borders, focus rings).                  */
-  --signal-text:   #00747D;  /* cyan as TEXT on light  — 5.02 mist / 5.53 card */
-  --depth-on-dark: #9B8AF2;  /* violet as TEXT on dark — 6.58 ink / 6.01 card  */
+  --signal-text:   #007A71;
+  --depth-on-dark: #00F0DF;
 
-  /* ---- derived neutrals -------------------------------------------------
-     Not in the brief, but required: the page needs hairlines, a raised card
-     surface on dark sections, and secondary text on dark.                   */
-  --line-light: #D8DDE5;   /* hairline on light */
-  --line-dark:  #262B33;   /* hairline on dark */
-  --muted-dark: #9BA3B0;   /* secondary text on dark — 7.44 on ink */
-  --card-dark:  #171B22;   /* card surface on dark */
-  --line-graphic:#AFB8C4;  /* line art on light — needs more weight than a hairline */
-  --img-ph:     #E4E7EC;   /* image placeholder, stops an empty flash */
+  --line-light: rgba(0, 0, 0, 0.16);
+  --line-dark:  rgba(0, 240, 223, 0.24);
+  --muted-dark: #B5C4C3;
+  --card-dark:  #080C0D;
+  --line-graphic:#667473;
+  --img-ph:     #080C0D;
 
   --display: 'Archivo', system-ui, sans-serif;
+  --ultra:   'Anton', 'Barlow Condensed', sans-serif;
+  --cond:    'Barlow Condensed', 'Archivo', sans-serif;
   --body:    'IBM Plex Sans', system-ui, sans-serif;
   --mono:    'IBM Plex Mono', ui-monospace, monospace;
 
   --pad: clamp(20px, 5vw, 72px);
 }
 
-/* ============================================
-   1b. SECTION UTILITIES
-   Each utility rebinds a small set of contextual variables, so every
-   component below can be written once against --fg / --hair / --surface
-   and adapt to whichever section it sits in. No component needs a
-   light-mode and a dark-mode rule.
-   ============================================ */
 .section-light{
   --bg:          var(--mist);
   --surface:     var(--card);
   --fg:          var(--ink);
   --fg-soft:     var(--ink-soft);
   --hair:        var(--line-light);
-  --accent-text: var(--signal-text);   /* cyan that has to be readable */
-  --eyebrow:     var(--depth);         /* violet: eyebrows + tech pills */
+  --accent-text: var(--signal-text);
+  --eyebrow:     var(--depth);
   --graphic:     var(--line-graphic);
   background:var(--bg);
   color:var(--fg);
@@ -94,16 +81,12 @@
   --fg:          var(--on-dark);
   --fg-soft:     var(--muted-dark);
   --hair:        var(--line-dark);
-  --accent-text: var(--signal);        /* 6.55 on ink — original works here */
+  --accent-text: var(--signal);
   --eyebrow:     var(--depth-on-dark);
   --graphic:     var(--muted-dark);
   background:var(--bg);
   color:var(--fg);
 }
-/* .sec is max-width:1240px, so its own background would stop short of the
-   viewport edge. The spread shadow carries the band edge to edge and the clip
-   keeps it from bleeding onto the sections above and below — paint only, so
-   every existing width, margin and padding stays exactly as it was. */
 .section-light,
 .section-dark{
   box-shadow:0 0 0 100vmax var(--bg);
@@ -123,6 +106,7 @@ body{
 }
 a{ color:inherit; }
 :focus-visible{ outline:2px solid var(--signal); outline-offset:3px; }
+::selection{ background:var(--turq); color:#000; }
 
 /* subtle grain over the whole page */
 body::before{
@@ -140,9 +124,7 @@ body::before{
   text-transform:uppercase;
   color:var(--fg-soft, var(--ink-soft));
 }
-.data{
-  font-family:var(--mono);
-}
+.data{ font-family:var(--mono); }
 
 /* ============================================
    2. TOPBAR
@@ -150,75 +132,35 @@ body::before{
 .topbar{
   position:fixed; top:0; left:0; right:0; z-index:50;
   display:flex; align-items:center; gap:20px;
-  padding:14px var(--pad);
-  background:color-mix(in srgb, var(--mist) 85%, transparent);
-  backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line-light);
-  color:var(--ink);
-}
-.topbar .mark{ font-family:var(--display); font-weight:800; letter-spacing:-.02em; font-size:15px; }
-.navlinks{ margin-left:auto; display:flex; gap:26px; }
-.navlinks a{
-  position:relative;
-  font-family:var(--body); font-size:12.5px; font-weight:500; letter-spacing:.04em;
-  text-decoration:none; color:var(--ink-soft);
-  transition:color .2s; padding-bottom:3px;
-}
-.navlinks a::after{
-  content:''; position:absolute; left:0; bottom:0; height:1px; width:100%;
-  background:var(--signal); transform:scaleX(0); transform-origin:left;
-  transition:transform .25s ease;
-}
-.navlinks a:hover,
-.navlinks a[aria-current="page"]{ color:var(--signal-text); }
-.navlinks a[aria-current="page"]::after{ transform:scaleX(1); }
-.navlinks a:hover::after{ transform:scaleX(1); }
-@media(max-width:900px){ .navlinks{ display:none; } }
-
-/* ============================================
-   3. HERO — 3D Spline hero, ported 1:1
-   ============================================
-   A faithful port of the 21st.dev "3d-hero-section-boxes" component. The values
-   are its Tailwind classes resolved: text-7xl = 4.5rem, gray-300 = #d1d5db,
-   cyan-400 = #22d3ee, rounded-2xl = 1rem, max-w-screen-xl = 1280px. The site's
-   own tokens are deliberately not used here — this block owns its colours,
-   exactly as the component did. */
-
-/* -- navbar ---------------------------------------------------------------
-   The component's fixed translucent bar. The links stay the site's real ones:
-   the component ships Home / Cases / Library / Resources pointing at "#", which
-   would break navigation to the sections that still exist further down. */
-.topbar{
-  z-index:20;
   padding:16px var(--pad);
-  background:rgba(13, 13, 24, .3);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  background:rgba(13, 13, 24, .42);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
   border-bottom:none;
   border-radius:0 0 .75rem .75rem;
   color:#fff;
 }
-.topbar .mark{ color:#fff; }
-.navlinks a{ color:#d1d5db; font-size:14px; transition:color .15s; }
-.navlinks a:hover{ color:#fff; }
-.navlinks a::after{ display:none; }
-.topbar-cta{
-  border:1px solid #fff; color:#fff;
-  padding:8px 20px; border-radius:9999px;
-  font-size:14px; text-decoration:none; white-space:nowrap;
-  transition:background .3s, color .3s;
+.topbar .mark{ font-family:var(--display); font-weight:800; letter-spacing:-.02em; font-size:15px; color:#fff; text-decoration:none; }
+.navlinks{ margin-left:auto; display:flex; gap:26px; }
+.navlinks a{
+  position:relative;
+  font-family:var(--body); font-size:14px; font-weight:500; letter-spacing:.04em;
+  text-decoration:none; color:#d1d5db;
+  transition:color .15s; padding-bottom:3px;
 }
-.topbar-cta:hover{ background:#fff; color:#000; }
+.navlinks a:hover,
+.navlinks a[aria-current="location"],
+.navlinks a[aria-current="page"]{ color:var(--turq); }
+@media(max-width:900px){ .navlinks{ display:none; } }
 
-/* -- hero ------------------------------------------------------------------ */
+/* ============================================
+   3. HERO — 3D Spline hero (preserved 1:1)
+   ============================================ */
 .hero{
   position:relative;
   min-height:100vh;
   overflow:hidden;
   background:#000;
 }
-/* Spline layer. Sits behind everything and stays interactive so the scene can be
-   orbited; the overlay above is pointer-events:none except on its buttons — the
-   same split the component made. */
 .hero-3d{
   position:absolute; inset:0; z-index:0;
   opacity:0; transition:opacity .8s ease;
@@ -229,35 +171,20 @@ body::before{
   position:absolute; inset:0;
   width:100%; height:100%; display:block;
 }
-
-/* The component's two crossed gradients, verbatim. */
 .hero-veil{
   position:absolute; inset:0; z-index:1; pointer-events:none;
   background:
     linear-gradient(to right, rgba(0,0,0,.8), transparent 30%, transparent 70%, rgba(0,0,0,.8)),
     linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.9));
 }
-
-/* Spline renders its attribution inside the viewer's own shadow DOM, so its
-   internal markup can change independently of this page. This cover sits above
-   the canvas at the badge's bottom-right anchor and blends back into the hero. */
 .hero-spline-cover{
-  position:absolute;
-  right:0;
-  bottom:0;
-  z-index:2;
-  width:min(430px, 52vw);
-  height:132px;
-  pointer-events:none;
+  position:absolute; right:0; bottom:0; z-index:2;
+  width:min(430px, 52vw); height:132px; pointer-events:none;
   background:linear-gradient(90deg, transparent 0, rgba(0,0,0,.94) 24%, #000 48%);
 }
 @media(max-width:640px){
-  .hero-spline-cover{
-    width:min(320px, 78vw);
-    height:112px;
-  }
+  .hero-spline-cover{ width:min(320px, 78vw); height:112px; }
 }
-
 .hero-overlay{
   position:absolute; inset:0; z-index:10;
   display:flex; align-items:center;
@@ -268,13 +195,6 @@ body::before{
   width:100%; max-width:1280px; margin:0 auto;
   padding:0 var(--pad);
 }
-
-/* Typography — the hero is one statement now, so the hierarchy is carried by
-   weight and scale rather than by layout. Archivo 900 gives the name its mass;
-   the line under it drops to 400 so the contrast reads as deliberate rather than
-   as two headings competing. Both track tighter as they grow, which is what keeps
-   large display type from falling apart, and the name clamps to 0.86 leading so
-   it sets as a single block rather than a row of words. */
 .hero-name{
   display:block;
   font-family:var(--display); font-weight:900;
@@ -302,12 +222,7 @@ body::before{
   line-height:1.1; letter-spacing:-.02em;
   margin-top:.34em; color:#fff;
 }
-/* The accent word steps up one weight as well as changing colour, so it still
-   reads as emphasis where the cyan is hard to see. */
-.hero-tagline .accent{ color:var(--signal); font-weight:600; }
-
-/* Mono, wide-tracked, under a hairline — the one small element, set against two
-   large ones. inline-block keeps the rule the width of the text, not the column. */
+.hero-tagline .accent{ color:#00A8B5; font-weight:600; }
 .hero-kicker{
   display:inline-block;
   font-family:var(--mono);
@@ -319,8 +234,6 @@ body::before{
 @media(max-width:640px){
   .hero-kicker{ font-size:.62rem; letter-spacing:.16em; margin-top:1.8rem; }
 }
-
-/* One authored entrance, staggered so the name lands before the line under it. */
 @keyframes heroRise{
   from{ opacity:0; transform:translateY(18px); }
   to{ opacity:1; transform:none; }
@@ -333,10 +246,8 @@ body::before{
 }
 
 /* ============================================
-   4. GENERAL SECTIONS
+   4. GENERAL SECTIONS & ABOUT
    ============================================ */
-/* .sec keeps its own max-width; the section-light / section-dark band that
-   paints the full-bleed background is the <section> wrapper around it. */
 .sec{ max-width:1240px; margin:0 auto; padding:104px var(--pad); border-top:1px solid var(--hair, var(--line-light)); }
 .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:48px; }
 .sec-head h2{ font-family:var(--display); font-weight:800; font-size:clamp(30px,4.4vw,46px); letter-spacing:-.03em; color:var(--fg, var(--ink)); }
@@ -360,57 +271,341 @@ body::before{
 .about-grid .about-focus h3{ margin-bottom:0; font-size:18px; letter-spacing:normal; }
 .about-focus h3{ font-family:var(--display); font-size:18px; color:var(--signal-text); }
 .about-focus p{ color:var(--fg-soft); max-width:60ch; font-size:17px; }
-@media(max-width:760px){ .about-grid{ grid-template-columns:1fr; gap:24px; } }
-@media(max-width:760px){ .about-portrait{ max-width:360px; margin:0 auto 8px; } }
-@media(max-width:760px){ .about-focus{ grid-template-columns:1fr; gap:12px; } }
+@media(max-width:760px){
+  .about-grid{ grid-template-columns:1fr; gap:24px; }
+  .about-portrait{ max-width:360px; margin:0 auto 8px; }
+  .about-focus{ grid-template-columns:1fr; gap:12px; }
+}
 
 /* ============================================
-   6. SKILLS — scroll-driven rows
+   5. NEW HYBRID SECTION — STARK WHITE 35MM FILMSTRIP (`BUILT FOR REAL WORLDS.`)
+   Replaces the old scrolling skill marquee with Swiss editorial clarity
    ============================================ */
-.skills-head{ justify-content:space-between; }
-.skill-motion-toggle{
-  margin-left:auto; display:inline-flex; align-items:center; gap:8px;
-  min-height:38px; padding:7px 12px; border:1px solid var(--hair); border-radius:20px;
-  background:transparent; color:var(--fg); font:600 12px/1 var(--body); cursor:pointer;
-  transition:border-color .2s,color .2s,background .2s;
+.craft-band{
+  position:relative;
+  width:100%;
+  background:#FFFFFF;
+  color:#000000;
+  overflow:hidden;
+  padding:clamp(44px, 6vw, 76px) 0 clamp(68px, 8vw, 112px);
+  /* Subtle vertical Swiss gallery grid */
+  background-image:repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc(16.666% - 1px),
+    rgba(0, 0, 0, 0.055) calc(16.666% - 1px),
+    rgba(0, 0, 0, 0.055) 16.666%
+  );
 }
-.skill-motion-toggle:hover{ border-color:var(--signal); color:var(--accent-text); background:color-mix(in srgb,var(--signal) 8%,transparent); }
-.skill-motion-toggle svg{ width:14px; height:14px; stroke:currentColor; fill:none; }
-.skill-motion-toggle .icon-play{ display:none; }
-.skill-motion-toggle[aria-pressed="true"] .icon-pause{ display:none; }
-.skill-motion-toggle[aria-pressed="true"] .icon-play{ display:block; }
-.skill-marquees{ display:flex; flex-direction:column; border-block:1px solid var(--hair); }
-.skill-lane{ display:grid; grid-template-columns:170px minmax(0,1fr); align-items:center; min-height:108px; }
-.skill-lane + .skill-lane{ border-top:1px solid var(--hair); }
-.skill-lane h4{ font-family:var(--mono); font-size:13.5px; font-weight:600; color:var(--eyebrow); letter-spacing:.075em; text-transform:uppercase; }
-.skill-marquee{
-  min-width:0; overflow-x:auto; overflow-y:hidden; cursor:grab; scrollbar-width:none;
-  overscroll-behavior-x:contain; touch-action:pan-y; contain:layout paint;
-  mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%);
+.filmstrip-stage{
+  position:relative;
+  width:100%;
+  height:clamp(220px, 34vw, 430px);
+  margin-bottom:clamp(28px, 4.5vw, 56px);
 }
-.skill-marquee::-webkit-scrollbar{ display:none; }
-.skill-marquee.is-dragging{ cursor:grabbing; user-select:none; }
-.skill-track{ display:flex; width:max-content; }
-.skill-list{ display:flex; align-items:center; gap:clamp(38px,4.5vw,70px); list-style:none; padding-right:clamp(38px,4.5vw,70px); }
-.skill-list li{
-  flex:none; font-family:var(--display); font-size:clamp(18px,1.8vw,24px);
-  font-weight:700; line-height:1.15; letter-spacing:-.025em; color:var(--ink);
-  white-space:nowrap;
+.filmstrip-canvas{
+  display:block;
+  width:100%;
+  height:100%;
 }
-@media(max-width:700px){
-  .skills-head{ align-items:center; }
-  .skill-motion-toggle{ min-height:36px; }
-  .skill-lane{ grid-template-columns:1fr; gap:12px; padding:18px 0 20px; }
-  .skill-marquee{ margin-inline:calc(var(--pad) * -1); }
-  .skill-list{ gap:34px; padding-right:34px; }
-  .skill-lane h4{ font-size:12.5px; }
-  .skill-list li{ font-size:19px; }
+.craft-inner{
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 var(--pad);
+  display:grid;
+  grid-template-columns:1.1fr minmax(280px, 0.9fr);
+  align-items:end;
+  gap:clamp(28px, 5vw, 72px);
 }
-@media(prefers-reduced-motion:reduce){ .skill-motion-toggle{ display:none; } }
+.craft-title{
+  display:flex;
+  flex-direction:column;
+  font-family:var(--ultra);
+  font-weight:400;
+  font-size:clamp(3.1rem, 7.6vw, 7rem);
+  line-height:0.91;
+  letter-spacing:-0.015em;
+  text-transform:uppercase;
+}
+.craft-title__black{ color:#000000; }
+.craft-title__teal{ color:var(--turq-teal); }
+
+/* Shared Archival Hairline Ledger (used in Craft + Honors) */
+.arch-ledger{
+  list-style:none;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+}
+.arch-ledger__item{
+  border-bottom:1px solid var(--arch-rule);
+}
+.arch-ledger__item:first-child{
+  border-top:1px solid var(--arch-rule);
+}
+.arch-ledger__row{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:baseline;
+  gap:14px;
+  padding:14px 0;
+  text-decoration:none;
+  color:inherit;
+}
+.arch-ledger__code{
+  font-family:var(--mono);
+  font-size:clamp(0.82rem, 1.15vw, 1.02rem);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:var(--arch-code);
+}
+.arch-ledger__text{
+  font-family:var(--ultra);
+  font-weight:400;
+  font-size:clamp(1.2rem, 2.2vw, 2.15rem);
+  letter-spacing:0.015em;
+  line-height:1.08;
+  text-transform:uppercase;
+  color:var(--arch-ink);
+}
+.craft-ledger{
+  --arch-rule: rgba(0, 0, 0, 0.22);
+  --arch-code: var(--turq-teal);
+  --arch-ink:  #000000;
+}
+.craft-ledger .arch-ledger__row{
+  padding:12px 0;
+}
+.craft-ledger .arch-ledger__text{
+  font-size:clamp(1.15rem, 1.95vw, 1.9rem);
+}
+
+@media(max-width:860px){
+  .craft-inner{
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+  .arch-ledger__row{
+    grid-template-columns:1fr;
+    padding:11px 0;
+  }
+}
 
 /* ============================================
-   7. JOURNEY — year-controlled education timeline
+   6. NEW HYBRID SECTION — ELECTRIC TURQUOISE `HONORS` MONUMENT
+   Full-bleed #00F0DF poster showcase with hover-swap proof photo & CV action
+   ============================================ */
+.honors-band{
+  position:relative;
+  width:100%;
+  background:var(--turq);
+  color:#000000;
+  padding:clamp(56px, 7.5vw, 100px) 0 clamp(68px, 8.5vw, 118px);
+  overflow:hidden;
+}
+.honors-inner{
+  max-width:1320px;
+  margin:0 auto;
+  padding:0 var(--pad);
+}
+.honors-title{
+  font-family:var(--ultra);
+  font-weight:400;
+  font-size:clamp(4.4rem, 16vw, 14.5rem);
+  line-height:0.84;
+  letter-spacing:0.02em;
+  text-transform:uppercase;
+  text-align:center;
+  color:#000000;
+  margin:0;
+}
+
+/* Crisp black Swiss divider with smooth gliding telemetry block */
+.honors-rule{
+  position:relative;
+  width:100%;
+  height:2.5px;
+  background:#000000;
+  margin:clamp(26px, 4vw, 48px) 0 clamp(32px, 4.8vw, 56px);
+  overflow:visible;
+}
+.honors-rule__scan{
+  position:absolute;
+  top:-3px;
+  left:0;
+  width:clamp(84px, 12vw, 160px);
+  height:8.5px;
+  background:#000000;
+  will-change:transform;
+  animation:honorsScan 7s linear infinite;
+}
+@keyframes honorsScan{
+  0%{ left:0%; transform:translateX(0); }
+  50%{ left:100%; transform:translateX(-100%); }
+  100%{ left:0%; transform:translateX(0); }
+}
+
+.honors-grid{
+  display:grid;
+  grid-template-columns:minmax(0, 0.44fr) minmax(0, 0.56fr);
+  align-items:center;
+  gap:clamp(28px, 4.8vw, 68px);
+}
+.honors-proof{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.honors-frame{
+  position:relative;
+  width:100%;
+  aspect-ratio:3 / 2;
+  overflow:hidden;
+  border:0;
+  background:#000000;
+}
+.honors-frame img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 45%;
+  transition:transform .55s cubic-bezier(.16,1,.3,1), opacity .24s ease;
+}
+.honors-frame:hover img{
+  transform:scale(1.04);
+}
+.honors-caption{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  font-family:var(--mono);
+  font-size:0.75rem;
+  font-weight:600;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:#000000;
+}
+#honorsIndex{
+  white-space:nowrap;
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+}
+
+.honors-ledger-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+}
+.honors-ledger{
+  --arch-rule: rgba(0, 0, 0, 0.34);
+  --arch-code: #000000;
+  --arch-ink:  #000000;
+}
+.honors-ledger .arch-ledger__row{
+  padding:clamp(16px, 2.2vw, 24px) 6px;
+  grid-template-columns:1fr 22px;
+  align-items:center;
+  transition:background-color .2s ease, padding-left .22s cubic-bezier(.16,1,.3,1);
+  cursor:pointer;
+}
+.honors-ledger .arch-ledger__code{
+  font-size:clamp(0.95rem, 1.4vw, 1.25rem);
+}
+.honors-ledger .arch-ledger__text{
+  font-size:clamp(1.35rem, 2.7vw, 2.55rem);
+}
+.honors-ledger .arch-ledger__arrow{
+  width:18px;
+  height:18px;
+  opacity:0.55;
+  transition:transform .22s ease, opacity .2s ease;
+}
+.honors-ledger .arch-ledger__row:hover,
+.honors-ledger .arch-ledger__row:focus-visible,
+.honors-ledger .arch-ledger__row.is-active{
+  background:rgba(0, 0, 0, 0.085);
+  padding-left:14px;
+}
+.honors-ledger .arch-ledger__row:hover .arch-ledger__arrow,
+.honors-ledger .arch-ledger__row.is-active .arch-ledger__arrow{
+  opacity:1;
+  transform:translate(2px, -2px);
+}
+.honors-ledger .arch-ledger__row:focus-visible{
+  outline:2px solid #000000;
+  outline-offset:-2px;
+}
+
+.honors-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:clamp(22px, 3vw, 32px);
+}
+.btn-honors{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-family:var(--mono);
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:12px 20px;
+  border:2px solid #000000;
+  background:#000000;
+  color:var(--turq);
+  transition:background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.btn-honors:hover{
+  background:#FFFFFF;
+  color:#000000;
+  transform:translateY(-1px);
+}
+.btn-honors:focus-visible{
+  outline:2px solid #000000;
+  outline-offset:3px;
+}
+.btn-honors--ghost{
+  background:transparent;
+  color:#000000;
+}
+.btn-honors--ghost:hover{
+  background:#000000;
+  color:var(--turq);
+}
+
+@media(max-width:860px){
+  .honors-grid{
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+  .honors-ledger .arch-ledger__row{
+    grid-template-columns:1fr 18px;
+    padding:14px 4px;
+  }
+  .honors-ledger .arch-ledger__text{
+    font-size:clamp(1.2rem, 5.4vw, 1.75rem);
+  }
+  .honors-actions{
+    width:100%;
+  }
+  .btn-honors{
+    flex:1 1 170px;
+    justify-content:center;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .honors-rule__scan{ animation:none; left:18%; }
+}
+
+/* ============================================
+   7. JOURNEY — year-controlled education timeline (preserved 1:1)
    ============================================ */
 .journey-board{ border-block:1px solid var(--hair); padding:34px 0 40px; }
 .journey-year-row{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
@@ -487,117 +682,10 @@ body::before{
   .journey-copy h3{ font-size:28px; }
 }
 
-/* ============================================
-   8. CONTACT — full-bleed gloss-black field
-   Layered highlights give the close a polished black finish without reducing
-   text contrast or turning the surface into a glass panel.
-   ============================================ */
-.contact{
-  border-top:1px solid var(--line-dark);
-  position:relative;
-  overflow:hidden;
-}
-.sec.contact{
-  --bg:#050608;
-  background:
-    linear-gradient(118deg, transparent 0 30%, rgba(255,255,255,.045) 43%, rgba(255,255,255,.012) 53%, transparent 67%),
-    radial-gradient(85% 72% at 50% -24%, rgba(255,255,255,.11), transparent 58%),
-    #050608;
-}
-.sec.contact{ max-width:none; margin:0; padding:104px 0; }
-section.contact::before{
-  content:'';
-  position:absolute; inset:0; z-index:0; pointer-events:none;
-  background:
-    radial-gradient(80% 85% at 105% 5%, color-mix(in srgb, var(--signal) 14%, transparent), transparent 62%),
-    linear-gradient(180deg, rgba(255,255,255,.035), transparent 18%, transparent 82%, rgba(0,0,0,.38));
-}
-footer.contact{ --bg:#050608; background:#050608; }
-.contact-inner{ position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:0 var(--pad); }
-.contact-panel{ display:flex; flex-direction:column; align-items:center; text-align:center; }
-.contact-top-link{
-  display:inline-flex; align-items:center; gap:10px;
-  margin-bottom:34px; padding:8px 14px;
-  border:1px solid var(--hair); border-radius:20px;
-  font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--fg-soft); text-decoration:none;
-  transition:color .2s, border-color .2s, background .2s;
-}
-.contact-top-link:hover{ color:var(--fg); border-color:var(--signal); background:color-mix(in srgb, var(--signal) 8%, transparent); }
-.contact-top-link svg{ width:15px; height:15px; stroke:currentColor; }
-
-.contact-title{
-  width:100%; margin:0 0 24px;
-  font-family:var(--display); font-weight:500; color:var(--fg);
-  font-size:clamp(42px,7vw,76px); letter-spacing:-.04em;
-  line-height:.98;
-}
-.contact-title > span:first-child{ display:block; }
-.contact-rotator{
-  position:relative; display:block; width:100%; height:1.08em;
-  overflow:hidden; color:var(--signal); font-weight:800;
-}
-.contact-word{
-  position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:center;
-  opacity:0; transform:translateY(110%); filter:blur(8px);
-  transition:
-    transform .48s cubic-bezier(.16,1,.3,1),
-    opacity .32s ease,
-    filter .4s ease;
-}
-.contact-word.is-active{ opacity:1; transform:translateY(0); filter:blur(0); }
-.contact-word.is-before{ opacity:0; transform:translateY(-110%); filter:blur(8px); }
-.contact-note{ color:var(--fg-soft); font-size:clamp(16px,2vw,19px); max-width:62ch; margin:0 auto; }
 .sr-only{
   position:absolute; width:1px; height:1px; padding:0; margin:-1px;
   overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
 }
-
-.cta-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:32px; }
-.cta-row a{
-  display:inline-flex; align-items:center; justify-content:center; gap:9px;
-  font-family:var(--body); font-size:14px; font-weight:600; line-height:1;
-  padding:13px 22px; border-radius:6px; border:1px solid transparent;
-  text-decoration:none; transition:background .2s, color .2s, border-color .2s;
-}
-.cta-row svg{ width:17px; height:17px; flex-shrink:0; }
-/* Primary button: --signal fill carrying --ink text = 6.55:1.
-   White on --signal would be only 2.89:1, so the label is dark, not light. */
-.btn-solid{ background:var(--signal); color:var(--ink); }
-.btn-solid:hover{ background:var(--signal-text); color:var(--card); }
-.btn-outline{ background:transparent; color:var(--fg); border-color:color-mix(in srgb, var(--fg) 45%, transparent); }
-.btn-outline:hover{ background:var(--fg); color:var(--ink); border-color:var(--fg); }
-
-.contact-list{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px 28px; margin-top:34px; }
-.contact-list a{
-  display:flex; align-items:center; gap:12px;
-  font-family:var(--mono); font-size:15px; color:var(--fg);
-  text-decoration:none; transition:color .2s, transform .2s;
-}
-.contact-list a:hover{ transform:translateY(-2px); color:var(--accent-text); }
-.contact-list svg{ width:17px; height:17px; flex-shrink:0; stroke:currentColor; transition:stroke .2s; }
-
-@media(max-width:640px){
-  .sec.contact{ padding:84px 0; }
-  .contact-top-link{ margin-bottom:28px; }
-  .contact-note{ font-size:16px; }
-  .cta-row{ width:100%; }
-  .cta-row a{ flex:1 1 180px; }
-  .contact-list{ flex-direction:column; align-items:center; }
-}
-
-@media(prefers-reduced-motion:reduce){
-  .contact-word{ transition:none; transform:none; filter:none; display:none; }
-  .contact-word.is-active{ display:flex; }
-}
-
-footer{
-  position:relative; z-index:1;
-  padding:26px var(--pad); border-top:1px solid var(--line-dark);
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
-}
-footer .caption{ color:var(--fg-soft); }
 
 /* fade up into view on scroll */
 .rise{ opacity:0; transform:translateY(16px); transition:opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
@@ -613,17 +701,551 @@ footer .caption{ color:var(--fg-soft); }
 <link rel="stylesheet" href="assets/css/site-nav.css">
 <link rel="stylesheet" href="assets/css/cascade-text.css">
 <link rel="stylesheet" href="assets/css/scroll-softness.css">
+<style id="studio-unified-theme">
+/* ==========================================================================
+   UNIFIED ZERO-GRADIENT STUDIO SYSTEM (Below Hero — Hero stays 1:1 original!)
+   4 Solid Colors: #000000 | #FFFFFF | #00F0DF | #007A71
+   3-Tier Type:    Anton (Display) | Barlow Condensed (Subheads) | IBM Plex Mono/Sans
+   ========================================================================== */
+body::before{ display:none !important; }
+html, body{ background:#000000; }
+
+/* --- UNIFIED DISPLAY SECTION HEADINGS (`Anton` UPPERCASE EVERYWHERE) --- */
+.section-wordmark{
+  font-family:var(--ultra) !important;
+  font-weight:400 !important;
+  text-transform:uppercase !important;
+  letter-spacing:0.015em !important;
+  line-height:0.94 !important;
+  font-size:clamp(2.8rem, 6.4vw, 5.6rem) !important;
+}
+
+/* --- ABOUT: Swiss Editorial Gaya 1 (Pure White `#FFFFFF` + Deep Studio Teal `#007A71`) --- */
+#about.section-light{
+  --bg:#FFFFFF;
+  --fg:#000000;
+  --fg-soft:#353D42;
+  --hair:rgba(0, 0, 0, 0.18);
+  --accent-text:#007A71;
+  background:#FFFFFF !important;
+  color:#000000 !important;
+  border-top:0;
+}
+#about .about-grid{
+  display:grid !important;
+  grid-template-columns:minmax(260px, 0.72fr) minmax(0, 1.28fr) !important;
+  gap:clamp(36px, 5.5vw, 80px) !important;
+  align-items:start !important;
+}
+#about .about-portrait{
+  position:static !important;
+  align-self:start !important;
+  margin:0 !important;
+  width:100% !important;
+  max-width:390px !important;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+#about .about-portrait img{
+  position:static !important;
+  inset:auto !important;
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:4 / 5 !important;
+  object-fit:cover !important;
+  object-position:50% 24% !important;
+  border-radius:0 !important;
+  border:0 !important;
+  background:#F5F5F5 !important;
+}
+.about-portrait__cap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(0, 0, 0, 0.16);
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:#000000;
+}
+.about-portrait__cap span:last-child{
+  color:#007A71;
+}
+#about .about-copy{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(26px, 3.6vw, 40px);
+}
+#about .about-copy > div + div{
+  margin-top:0 !important;
+}
+.about-lead{
+  font-family:var(--cond) !important;
+  font-weight:800 !important;
+  font-size:clamp(2.1rem, 3.45vw, 3.25rem) !important;
+  line-height:1.01 !important;
+  letter-spacing:-0.005em !important;
+  text-transform:uppercase !important;
+  color:#000000 !important;
+  max-width:24ch !important;
+  margin:0 0 16px !important;
+}
+.about-lead__teal{
+  color:#007A71 !important;
+}
+.about-sig{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-family:var(--mono) !important;
+  font-size:clamp(0.74rem, 0.95vw, 0.86rem) !important;
+  font-weight:600 !important;
+  letter-spacing:0.15em !important;
+  text-transform:uppercase !important;
+  color:#000000 !important;
+  margin:0 0 18px !important;
+}
+.about-sig::before{
+  content:'';
+  width:28px;
+  height:2px;
+  background:#007A71;
+  flex-shrink:0;
+}
+.about-intro{
+  font-family:var(--body) !important;
+  font-size:clamp(15.5px, 1.2vw, 17px) !important;
+  line-height:1.68 !important;
+  color:#353D42 !important;
+  max-width:56ch !important;
+  margin:0 !important;
+}
+.about-cols{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(24px, 3.5vw, 44px);
+  padding-top:clamp(24px, 3vw, 34px);
+  border-top:1px solid rgba(0, 0, 0, 0.18);
+}
+.about-col h3{
+  font-family:var(--ultra) !important;
+  font-weight:400 !important;
+  text-transform:uppercase !important;
+  letter-spacing:0.02em !important;
+  font-size:clamp(1.35rem, 2vw, 1.75rem) !important;
+  line-height:1.05 !important;
+  color:#000000 !important;
+  margin:0 0 12px !important;
+}
+.about-col--teal h3{
+  color:#007A71 !important;
+}
+.about-col p{
+  font-family:var(--body) !important;
+  font-size:15.5px !important;
+  line-height:1.68 !important;
+  color:#353D42 !important;
+  margin:0 !important;
+  max-width:34ch !important;
+}
+.about-specs{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+  padding-top:20px;
+  border-top:1px solid rgba(0, 0, 0, 0.18);
+  list-style:none;
+}
+.about-specs li{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.about-specs__k{
+  font-family:var(--mono);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:#007A71;
+}
+.about-specs__v{
+  font-family:var(--ultra);
+  font-weight:400;
+  font-size:clamp(1.2rem, 1.85vw, 1.6rem);
+  letter-spacing:0.02em;
+  line-height:1.05;
+  text-transform:uppercase;
+  color:#000000;
+}
+@media(max-width:860px){
+  #about .about-grid{
+    grid-template-columns:1fr !important;
+    gap:32px !important;
+  }
+  #about .about-portrait{
+    max-width:340px !important;
+    margin:0 auto !important;
+  }
+  .about-cols{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .about-specs{
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:10px;
+  }
+}
+
+/* --- PROJECTS: Pure Black `#000000` + WebGL2 ArcGallery Carousel --- */
+#projects.arc-projects{
+  position:relative;
+  width:100%;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  min-height:100svh;
+  background:#000000 !important;
+  color:#FFFFFF !important;
+  border-top:0 !important;
+  overflow:hidden;
+  box-shadow:none !important;
+  clip-path:none !important;
+}
+.arc-pane{
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:640px;
+  touch-action:pan-y;
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.arc-head{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  z-index:12;
+  max-width:1448px;
+  margin:0 auto;
+  padding:clamp(74px, 9svh, 110px) var(--pad) 0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  pointer-events:none;
+}
+.arc-head__copy{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+#projects .arc-head .section-wordmark{
+  margin:0 !important;
+  color:#FFFFFF !important;
+}
+#projects .arc-head .arc-accent{
+  color:#00F0DF !important;
+}
+.arc-hint{
+  font-family:var(--mono);
+  font-size:0.78rem;
+  font-weight:500;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:rgba(255, 255, 255, 0.58);
+}
+.arc-hint--touch{ display:none; }
+@media(pointer:coarse){
+  .arc-hint--fine{ display:none; }
+  .arc-hint--touch{ display:inline; }
+}
+.arc-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  pointer-events:auto;
+}
+.arc-btn{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:#000000;
+  color:#00F0DF;
+  border:1.5px solid rgba(0, 240, 223, 0.45);
+  cursor:pointer;
+  transition:background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.arc-btn:hover,
+.arc-btn:focus-visible{
+  background:#00F0DF;
+  color:#000000;
+  border-color:#00F0DF;
+}
+.arc-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+}
+.arc-cursor{
+  position:absolute;
+  top:0;
+  left:0;
+  z-index:15;
+  pointer-events:none;
+  will-change:transform;
+  transform:scale(0);
+}
+.arc-cursor__pill{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:68px;
+  height:68px;
+  border-radius:9999px;
+  background:#00F0DF;
+  color:#000000;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+}
+.arc-fallback{ display:none; }
+.arc-projects.is-fallback .arc-canvas{ display:none; }
+.arc-projects.is-fallback .arc-fallback{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+  gap:20px;
+  padding:220px var(--pad) 64px;
+  list-style:none;
+}
+.arc-projects.is-fallback .arc-fallback a{
+  display:block;
+  padding:20px;
+  border:1.5px solid rgba(0, 240, 223, 0.35);
+  text-decoration:none;
+  color:#FFFFFF;
+  font-family:var(--cond);
+  font-size:22px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+@media(max-width:640px){
+  .arc-pane{ min-height:580px; }
+  .arc-head{
+    flex-direction:column;
+    align-items:flex-start;
+    padding-top:78px;
+  }
+  .arc-controls{ display:none; }
+}
+
+/* --- JOURNEY: Solid Pure Black `#000000` + Solid Electric Turquoise Timeline --- */
+#education{
+  --bg:#000000;
+  --fg:#FFFFFF;
+  --fg-soft:#B5C4C3;
+  --hair:rgba(0, 240, 223, 0.24);
+  --accent-text:#00F0DF;
+  background:#000000 !important;
+  border-top:0 !important;
+  padding-top:88px !important;
+  padding-bottom:84px !important;
+}
+#education > #journey-heading{
+  font-family:var(--ultra) !important;
+  font-weight:400 !important;
+  font-size:clamp(2.8rem, 6.4vw, 5.6rem) !important;
+  letter-spacing:0.015em !important;
+  text-transform:uppercase !important;
+  color:#FFFFFF !important;
+}
+.journey-active-year{
+  font-family:var(--ultra) !important;
+  font-weight:400 !important;
+  font-size:clamp(3.2rem, 5.2vw, 5.2rem) !important;
+  line-height:0.95 !important;
+  letter-spacing:0.01em !important;
+  color:#00F0DF !important;
+}
+.journey-rail-period,
+.journey-event .journey-period{
+  font-family:var(--mono) !important;
+  font-size:12px !important;
+  letter-spacing:0.09em !important;
+  text-transform:uppercase !important;
+  color:#00F0DF !important;
+}
+.journey-rail p{
+  color:#B5C4C3 !important;
+}
+.journey-progress{
+  background:#00F0DF !important;
+}
+.journey-event::before{
+  border-radius:0 !important;
+  border-color:rgba(0, 240, 223, 0.35) !important;
+  background:#000000 !important;
+}
+.journey-event.is-reached::before{
+  background:#00F0DF !important;
+  border-color:#00F0DF !important;
+}
+.journey-event-logos img{
+  border-radius:0 !important;
+  border:1.5px solid rgba(0, 240, 223, 0.35) !important;
+}
+.journey-event h3{
+  font-family:var(--cond) !important;
+  font-weight:800 !important;
+  text-transform:uppercase !important;
+  letter-spacing:0.02em !important;
+  font-size:clamp(26px, 2.4vw, 34px) !important;
+  color:#FFFFFF !important;
+}
+.journey-event .journey-program{
+  color:#E6F2F1 !important;
+  font-weight:500 !important;
+}
+.journey-event .journey-description{
+  color:#B5C4C3 !important;
+}
+.journey-event .journey-result{
+  font-family:var(--mono) !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  letter-spacing:0.08em !important;
+  text-transform:uppercase !important;
+  color:#00F0DF !important;
+}
+
+/* --- FOOTER: Pure Black `#000000` (ZERO BEAM/GLOW GRADIENTS) + SOLID ELECTRIC TURQUOISE `IKHWANUDDIN` --- */
+.bwf{
+  --bwf-bg:#000000 !important;
+  --bwf-bg-rgb:0,0,0 !important;
+  --bwf-ink:#FFFFFF !important;
+  --bwf-ink-rgb:255,255,255 !important;
+  --bwf-muted:#B5C4C3 !important;
+  --bwf-acc:0,240,223 !important;
+  --bwf-lit:0,240,223 !important;
+  --bwf-sans:var(--ultra) !important;
+  --bwf-ww:400 !important;
+  background:#000000 !important;
+}
+/* Completely remove all sky/wash/beam/glow/foot fade gradients */
+.bwf-sky,
+.bwf-wash,
+.bwf-bands,
+.bwf-beam,
+.bwf-glow,
+.bwf-grain,
+.bwf-foot{
+  display:none !important;
+}
+.bwf-rule{
+  height:2px !important;
+  background:#00F0DF !important;
+}
+.bwf-label{
+  font-family:var(--mono) !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  letter-spacing:0.1em !important;
+  text-transform:uppercase !important;
+  color:#00F0DF !important;
+}
+.bwf-label::after{
+  background:rgba(0, 240, 223, 0.35) !important;
+}
+.bwf-soc{
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:1.5px solid rgba(0, 240, 223, 0.4) !important;
+  color:#FFFFFF !important;
+}
+.bwf-soc:hover,
+.bwf-soc:focus-visible{
+  background:#00F0DF !important;
+  border-color:#00F0DF !important;
+  box-shadow:none !important;
+  color:#000000 !important;
+}
+.bwf-tip{
+  border-radius:0 !important;
+  background:#00F0DF !important;
+  color:#000000 !important;
+  font-family:var(--mono) !important;
+  font-weight:600 !important;
+}
+.bwf-tip::after{
+  border-bottom-color:#00F0DF !important;
+}
+.bwf-credits,
+.bwf-credits p,
+.bwf-credits b{
+  font-family:var(--body) !important;
+  letter-spacing:0 !important;
+}
+.bwf-credits{
+  color:#B5C4C3 !important;
+}
+.bwf-credits b{
+  color:#FFFFFF !important;
+  font-weight:600 !important;
+}
+.bwf-link{
+  font-family:var(--mono) !important;
+  font-size:13px !important;
+  letter-spacing:0.06em !important;
+  text-transform:uppercase !important;
+  color:rgba(255, 255, 255, 0.84) !important;
+}
+.bwf-link:hover,
+.bwf-link:focus-visible{
+  color:#00F0DF !important;
+}
+.bwf-word{
+  height:auto !important;
+  padding:clamp(18px, 3vw, 36px) 0 clamp(26px, 4vw, 48px) !important;
+  margin-top:clamp(20px, 4cqw, 48px) !important;
+}
+.bwf-word-in{
+  font-family:var(--ultra) !important;
+  font-weight:400 !important;
+  text-transform:uppercase !important;
+  letter-spacing:0.015em !important;
+  line-height:0.9 !important;
+}
+/* Solid electric turquoise wordmark — ZERO gradient clip! */
+.bwf-l{
+  background:none !important;
+  background-image:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  color:#00F0DF !important;
+  filter:none !important;
+}
+.bwf-l:hover{
+  color:#FFFFFF !important;
+  filter:none !important;
+}
+</style>
 </head>
 
 <body>
-<!--
-THESIS: A dev portfolio proves the mechanism, not the mood — the giant red wordmark and a faceted (not fake-photo) figure carry the same "engineered signal" the person builds with; content stays real, imagery stays honest about being a placeholder.
-OWN-WORLD: Committed red field (solid, not gradient) against void-black; Archivo 800/900 display, IBM Plex Sans body, IBM Plex Mono reserved for data (stats, stack, dates); hairline structure; one full-bleed red section as the page's color crescendo.
-STORY: A visitor lands, reads "Ikhwanuddin" and the two-discipline byline in one glance, sees 3 real projects with real outcomes, then reaches contact info inside a red field that closes the page with intent.
-FIRST VIEWPORT: Oversized solid-red "PORTFOLIO" watermark spans the width behind a left-aligned name block; a low-poly silhouette placeholder stands bottom-aligned right-of-center in front of it; a vertical stat strip (03 / 3.62 / 01) closes the row.
-FORM: Pinned by the user's own reference image (inspo website.jpg) — user- and brief-pinned, so the direction roll was skipped per policy.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
--->
 
 <!-- ===== TOPBAR ===== -->
 <header class="topbar">
@@ -632,13 +1254,14 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   <nav class="navlinks site-nav" id="site-navigation" aria-label="Portfolio sections">
     <a href="#about" data-nav-link>About</a>
     <a href="#projects" data-nav-link>Projects</a>
-    <a href="#skills" data-nav-link>Skills</a>
+    <a href="#skills" data-nav-link>Craft</a>
+    <a href="#honors" data-nav-link>Honors</a>
     <a href="#education" data-nav-link>Journey</a>
     <a href="#contact" data-nav-link>Contact</a>
   </nav>
 </header>
 
-<!-- ===== HERO — 3D Spline, ported 1:1 from the 21st.dev component ===== -->
+<!-- ===== HERO — 3D Spline (preserved 1:1) ===== -->
 <section class="hero" id="top" data-spline="https://prod.spline.design/dJqTIQ-tE3ULUPMi/scene.splinecode">
   <div class="hero-3d" aria-hidden="true"></div>
   <div class="hero-veil" aria-hidden="true"></div>
@@ -653,165 +1276,219 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
+<!-- ===== ABOUT — SWISS EDITORIAL (`BEHIND THE BUILD.`) ===== -->
 <section class="sec rise section-light" id="about">
-  <h2 class="section-wordmark" id="about-heading" data-halftone><span class="halftone-text">Behind the build.</span><canvas aria-hidden="true"></canvas></h2>
+  <h2 class="section-wordmark" id="about-heading" data-halftone><span class="halftone-text">BEHIND THE BUILD.</span><canvas aria-hidden="true"></canvas></h2>
   <div class="about-grid">
     <figure class="about-portrait">
       <img src="assets/img/profile/ikhwanuddin-formal.png" width="941" height="1672"
            loading="lazy" decoding="async" alt="Ikhwanuddin wearing a black suit and white shirt against a light background">
+      <figcaption class="about-portrait__cap">
+        <span>MUHAMAD IKHWANUDDIN</span>
+        <span>JOHOR, MY</span>
+      </figcaption>
     </figure>
+
     <div class="about-copy">
       <div>
-        <p><strong>Muhamad Ikhwanuddin Bin Hai Rozzaman, born and raised in Johor, Malaysia.</strong><br>
-          I'm still early in my journey, with a lot to learn and experience.
-          For now, I'm taking every opportunity I can to improve, explore new
-          things, and grow along the way.</p>
+        <p class="about-lead">
+          BUILDING <span class="about-lead__teal">SOFTWARE, REAL&#8209;TIME SIMULATIONS &amp; IMMERSIVE XR.</span>
+        </p>
+        <p class="about-sig">MUHAMAD IKHWANUDDIN BIN HAI ROZZAMAN</p>
+        <p class="about-intro">
+          Born and raised in Johor, Malaysia. Still early in my journey — taking every opportunity to build hands-on systems, explore new tools, and sharpen my craft along the way.
+        </p>
       </div>
-      <div>
-        <h3>What I Build</h3>
-        <p>Software, simulations, and immersive experiences.</p>
-        <p>I enjoy exploring different technologies and building hands-on projects
-          to better understand how things work. Each project gives me a chance to
-          learn something new, improve my skills, and gain practical experience.</p>
+
+      <div class="about-cols">
+        <div class="about-col">
+          <h3>What I Build</h3>
+          <p>
+            Software, real-time simulations, and immersive XR experiences — using hands-on projects to understand how systems work and turn ideas into practical tools.
+          </p>
+        </div>
+        <div class="about-col about-col--teal">
+          <h3>What Drives Me</h3>
+          <p>
+            Strengthening my foundations in software engineering while experimenting, learning from mistakes, and improving one build at a time.
+          </p>
+        </div>
       </div>
-      <div class="about-focus">
-        <h3>What Drives Me</h3>
-        <p>I'm currently strengthening my foundations in software development while
-          continuing to learn about new technologies, tools, and ideas.</p>
-        <p>I know there's still a lot for me to learn, so I'm taking things one
-          step at a time like building, experimenting, learning from mistakes,
-          and improving as I go.</p>
+
+      <ul class="about-specs" aria-label="Profile highlights">
+        <li>
+          <span class="about-specs__k">Origin</span>
+          <span class="about-specs__v">Johor, MY</span>
+        </li>
+        <li>
+          <span class="about-specs__k">Focus</span>
+          <span class="about-specs__v">Software · XR</span>
+        </li>
+        <li>
+          <span class="about-specs__k">Status</span>
+          <span class="about-specs__v">Open to Work</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS — WEBGL2 ARC GALLERY (`IDEAS MADE REAL.`) ===== -->
+<section class="arc-projects" id="projects" aria-labelledby="projects-heading">
+  <div id="projectsArcGallery">
+    <div class="arc-pane" data-arc-pane>
+      <div class="arc-head">
+        <div class="arc-head__copy">
+          <h2 class="section-wordmark" id="projects-heading">IDEAS MADE <span class="arc-accent">REAL.</span></h2>
+        </div>
+      </div>
+
+      <canvas class="arc-canvas" data-arc-canvas aria-hidden="true"></canvas>
+
+      <div class="arc-cursor" data-cursor aria-hidden="true">
+        <span class="arc-cursor__pill">View</span>
+      </div>
+
+      <ul class="sr-only">
+        <li><a href="work/torquepro.html">TorquePro V2 — Full-stack workshop booking &amp; invoicing platform.</a></li>
+        <li><a href="work/singgah.html">Singgah — Local business discovery platform connecting nearby Malaysian shops.</a></li>
+        <li><a href="work/pencak.html">PENCAK VR — DICE 4.0 First Place living VR archive of Malay Silat heritage.</a></li>
+        <li><a href="work/vaultbreak.html">VaultBreak MR — Unreal Engine 5 mixed-reality heist on Meta Quest 3S.</a></li>
+        <li><a href="work/ipetro.html">iPETRO VR — Gold Award ASME PCC-1 8-bolt industrial flange training simulation.</a></li>
+        <li><a href="work/workshop-system.html">TorquePro v1 — C++ &amp; MySQL console workshop appointment system.</a></li>
+      </ul>
+
+      <ul class="arc-fallback">
+        <li><a href="work/torquepro.html">TorquePro V2</a></li>
+        <li><a href="work/singgah.html">Singgah</a></li>
+        <li><a href="work/pencak.html">PENCAK VR</a></li>
+        <li><a href="work/vaultbreak.html">VaultBreak MR</a></li>
+        <li><a href="work/ipetro.html">iPETRO VR</a></li>
+        <li><a href="work/workshop-system.html">TorquePro v1</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CRAFT / SKILLS — STARK WHITE 35MM FILMSTRIP (REPLACES MARQUEE) ===== -->
+<section class="craft-band" id="skills" aria-labelledby="craft-heading">
+  <div class="filmstrip-stage" aria-hidden="true">
+    <canvas class="filmstrip-canvas" id="filmstripCanvas"></canvas>
+  </div>
+
+  <div class="craft-inner">
+    <h2 class="craft-title" id="craft-heading">
+      <span class="craft-title__black">BUILT FOR</span>
+      <span class="craft-title__teal">REAL WORLDS.</span>
+    </h2>
+
+    <ol class="arch-ledger craft-ledger" aria-label="Core stack and capabilities">
+      <li class="arch-ledger__item">
+        <div class="arch-ledger__row">
+          <span class="arch-ledger__text">C# · C++ · JAVASCRIPT · SQL</span>
+        </div>
+      </li>
+      <li class="arch-ledger__item">
+        <div class="arch-ledger__row">
+          <span class="arch-ledger__text">REACT · MYSQL · FULL-STACK</span>
+        </div>
+      </li>
+      <li class="arch-ledger__item">
+        <div class="arch-ledger__row">
+          <span class="arch-ledger__text">UNITY · UNREAL ENGINE 5 · BLENDER</span>
+        </div>
+      </li>
+      <li class="arch-ledger__item">
+        <div class="arch-ledger__row">
+          <span class="arch-ledger__text">META QUEST · VR · MR · MOTION TRACKING</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== HONORS — FULL-BLEED ELECTRIC TURQUOISE MONUMENT ===== -->
+<section class="honors-band" id="honors" aria-labelledby="honors-heading">
+  <div class="honors-inner">
+    <h2 class="honors-title" id="honors-heading">HONORS</h2>
+
+    <div class="honors-rule" aria-hidden="true">
+      <div class="honors-rule__scan"></div>
+    </div>
+
+    <div class="honors-grid">
+      <figure class="honors-proof">
+        <div class="honors-frame">
+          <img
+            id="honorsPhoto"
+            src="assets/img/projects/pencak/dice-award.jpg"
+            width="1280"
+            height="853"
+            loading="lazy"
+            decoding="async"
+            alt="IMMERSA Studio team receiving First Place RM 7,000 cheque and SIGGRAPH Asia 2026 MDEC award onstage at DICE 4.0"
+          >
+        </div>
+        <figcaption class="honors-caption">
+          <span id="honorsCaption">DICE 4.0 · INTERACTIVE MEDIA (AR/VR)</span>
+          <span id="honorsIndex">01 / 03</span>
+        </figcaption>
+      </figure>
+
+      <div class="honors-ledger-wrap">
+        <ol class="arch-ledger honors-ledger" aria-label="Verified honors and awards">
+          <li class="arch-ledger__item">
+            <a
+              class="arch-ledger__row is-active"
+              href="work/pencak.html"
+              data-honor-img="assets/img/projects/pencak/dice-award.jpg"
+              data-honor-pos="50% 45%"
+              data-honor-caption="DICE 4.0 · INTERACTIVE MEDIA (AR/VR)"
+              data-honor-idx="01 / 03"
+            >
+              <span class="arch-ledger__text">DICE 4.0 · RM 7,000 1ST PLACE</span>
+              <svg class="arch-ledger__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </a>
+          </li>
+          <li class="arch-ledger__item">
+            <a
+              class="arch-ledger__row"
+              href="work/pencak.html"
+              data-honor-img="assets/img/projects/pencak/night-arena.png"
+              data-honor-pos="50% 50%"
+              data-honor-caption="PENCAK VR · SELECTED DELEGATE (MDEC)"
+              data-honor-idx="02 / 03"
+            >
+              <span class="arch-ledger__text">SIGGRAPH ASIA 2026 · MDEC</span>
+              <svg class="arch-ledger__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </a>
+          </li>
+          <li class="arch-ledger__item">
+            <a
+              class="arch-ledger__row"
+              href="work/ipetro.html"
+              data-honor-img="assets/img/projects/ipetro/gallery/ipetro-poster.webp"
+              data-honor-pos="50% 35%"
+              data-honor-caption="IPETRO VR · ASME PCC-1 FLANGE SIM"
+              data-honor-idx="03 / 03"
+            >
+              <span class="arch-ledger__text">IPETRO VR · GOLD AWARD</span>
+              <svg class="arch-ledger__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+              </svg>
+            </a>
+          </li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== PROJECTS ===== -->
-<section class="sec section-dark" id="projects" aria-labelledby="projects-heading">
-  <h2 class="section-wordmark cascade-text" id="projects-heading" data-cascade tabindex="0">Ideas made real.</h2>
-  <ul class="project-grid">
-    <li class="project-item">
-      <a class="project-card project-card-torquepro" href="work/torquepro.html">
-        <img class="pcard-torquepro-logo" src="assets/img/projects/torquepro/tp-logo-white.png"
-             width="1024" height="682" loading="lazy" decoding="async"
-             alt="TorquePro TP tachometer and wrench emblem on a white background">
-        <span class="project-status">Live · torquepro.software</span>
-        <div class="project-card-copy">
-          <p class="project-category">Full-Stack Web Platform</p>
-          <h3>TorquePro — Workshop Platform</h3>
-        </div>
-      </a>
-    </li>
-    <li class="project-item">
-      <a class="project-card" href="work/singgah.html">
-        <img class="pcard-singgah-icon" src="assets/img/projects/singgah/singgah-icon.svg"
-             width="64" height="64" loading="lazy" decoding="async"
-             alt="Singgah S icon from the live website">
-        <span class="project-status">Pre-launch</span>
-        <div class="project-card-copy">
-          <p class="project-category">Local Business Discovery</p>
-          <h3>Singgah</h3>
-        </div>
-      </a>
-    </li>
-    <li class="project-item">
-      <a class="project-card project-card-pencak" href="work/pencak.html">
-        <img src="assets/img/projects/pencak/pencak-wordmark.png"
-             width="2140" height="735" loading="lazy" decoding="async" alt="">
-        <span class="project-status">DICE 4.0 · First Place</span>
-        <div class="project-card-copy">
-          <p class="project-category">Virtual Reality</p>
-          <h3>PENCAK — A Living Archive of Silat</h3>
-        </div>
-      </a>
-    </li>
-    <li class="project-item">
-      <a class="project-card" href="work/vaultbreak.html">
-        <img src="assets/img/projects/vaultbreak/vaultbreak-logo.webp"
-             width="1000" height="1000" loading="lazy" decoding="async"
-             alt="VaultBreak MR logo with a red laser cutting across a circular vault symbol">
-        <span class="project-status">Completed</span>
-        <div class="project-card-copy">
-          <p class="project-category">Mixed Reality System</p>
-          <h3>VaultBreak MR</h3>
-        </div>
-      </a>
-    </li>
-    <li class="project-item">
-      <a class="project-card" href="work/ipetro.html">
-        <img class="pcard-poster-shot" src="assets/img/projects/ipetro/ipetro-thumbnail-card.webp"
-             width="800" height="1200" loading="lazy" decoding="async"
-             alt="iPETRO Zero Leak Challenge poster featuring flange repair and zombie survival gameplay">
-        <span class="project-status">Completed</span>
-        <div class="project-card-copy">
-          <p class="project-category">Industrial Training Simulation</p>
-          <h3>iPETRO — Zero Leak Challenge</h3>
-        </div>
-      </a>
-    </li>
-    <li class="project-item">
-      <a class="project-card" href="work/workshop-system.html">
-        <img class="pcard-console-shot" src="assets/img/projects/workshop-system/main-login.png"
-             width="1236" height="491" loading="lazy" decoding="async"
-             alt="TorquePro Car Workshop Appointment System main menu">
-        <span class="project-status">Completed · v1</span>
-        <div class="project-card-copy">
-          <p class="project-category">C++ &amp; MySQL Console System</p>
-          <h3>TorquePro v1 — Workshop Console</h3>
-        </div>
-      </a>
-    </li>
-  </ul>
-</section>
-
-<!-- ===== SKILLS ===== -->
-<section class="sec rise section-light" id="skills">
-  <h2 class="section-wordmark cascade-text" id="skills-heading" data-cascade tabindex="0">Tools of my trade.</h2>
-  <div class="sec-head skills-head">
-    <button class="skill-motion-toggle" type="button" aria-pressed="false" aria-label="Pause skill movement">
-      <svg class="icon-pause" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>
-      <svg class="icon-play" viewBox="0 0 24 24" stroke-width="2" stroke-linejoin="round"><path d="m8 5 11 7-11 7Z"/></svg>
-      <span>Pause</span>
-    </button>
-  </div>
-  <div class="skill-marquees" aria-label="Skills and tools">
-    <div class="skill-lane" data-speed="18" data-direction="left">
-      <h4>Programming</h4>
-      <div class="skill-marquee" tabindex="0" aria-label="Programming skills">
-        <div class="skill-track">
-          <ul class="skill-list">
-            <li>C#</li><li>C++</li><li>SQL</li><li>MySQL</li><li>JavaScript</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="skill-lane" data-speed="15" data-direction="right">
-      <h4>Game &amp; XR</h4>
-      <div class="skill-marquee" tabindex="0" aria-label="Game and XR skills">
-        <div class="skill-track">
-          <ul class="skill-list">
-            <li>Unity</li><li>Unreal Engine 5</li><li>Virtual Reality</li><li>Mixed Reality</li>
-            <li>Meta Quest Development</li><li>Sony Mocopi Tracking</li><li>XR Interaction</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="skill-lane" data-speed="17" data-direction="left">
-      <h4>Tools &amp; strengths</h4>
-      <div class="skill-marquee" tabindex="0" aria-label="Tools and professional strengths">
-        <div class="skill-track">
-          <ul class="skill-list">
-            <li>Visual Studio</li><li>VS Code</li><li>Git</li><li>Blender</li>
-            <li>Problem Solving</li><li>Team Collaboration</li><li>Communication</li><li>Fast Learner</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== JOURNEY ===== -->
+<!-- ===== JOURNEY (preserved 1:1) ===== -->
 <section class="sec section-dark" id="education">
   <h2 class="section-wordmark cascade-text" id="journey-heading" data-cascade tabindex="0">Every step counts.</h2>
 
@@ -848,7 +1525,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
   </div>
 </section>
 
-<!-- ===== FOOTER / CONTACT ===== -->
+<!-- ===== FOOTER / CONTACT (preserved 1:1) ===== -->
 <footer class="bwf" id="contact" aria-label="ikhwanuddin footer">
   <div class="bwf-rule" aria-hidden="true"></div>
   <div class="bwf-sky" aria-hidden="true">
@@ -879,7 +1556,8 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <ul class="bwf-links">
         <li class="bwf-fade"><a class="bwf-link" href="#about"><span class="bwf-link-t">About me</span></a></li>
         <li class="bwf-fade"><a class="bwf-link" href="#projects"><span class="bwf-link-t">Projects</span></a></li>
-        <li class="bwf-fade"><a class="bwf-link" href="#skills"><span class="bwf-link-t">Skills &amp; tools</span></a></li>
+        <li class="bwf-fade"><a class="bwf-link" href="#skills"><span class="bwf-link-t">Craft &amp; stack</span></a></li>
+        <li class="bwf-fade"><a class="bwf-link" href="#honors"><span class="bwf-link-t">Honors</span></a></li>
         <li class="bwf-fade"><a class="bwf-link" href="#education"><span class="bwf-link-t">Journey</span></a></li>
       </ul>
     </nav>
@@ -902,7 +1580,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// fade sections in as they enter the viewport
 const io = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
 }, {threshold:0.12});
@@ -946,8 +1623,222 @@ const journeyChapters = [
   }
 ];
 
+/* ===== 1. SCROLL-DRIVEN DIAGONAL 35MM FILMSTRIP (`#filmstripCanvas`) ===== */
+(() => {
+  const canvas = document.getElementById('filmstripCanvas');
+  const section = document.getElementById('skills');
+  if (!canvas || !section) return;
+  const g = canvas.getContext('2d');
+  if (!g) return;
+
+  const sources = [
+    { src:'assets/img/projects/ipetro/gallery/team-5693.webp', ax:0.5, ay:0.35 },
+    { src:'assets/img/projects/torquepro/editorial-bay-hero.jpg', ax:0.65, ay:0.5 },
+    { src:'assets/img/projects/pencak/museum.png', ax:0.5, ay:0.5 },
+    { src:'assets/img/projects/pencak/shadow-theatre.png', ax:0.55, ay:0.5 },
+    { src:'assets/img/projects/pencak/knowledge-challenge.png', ax:0.5, ay:0.5 },
+  ];
+
+  const loaded = [];
+  let readyCount = 0;
+  sources.forEach((item, idx) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => { loaded[idx] = { img, ax:item.ax, ay:item.ay }; readyCount++; scheduleDraw(); };
+    img.src = item.src;
+  });
+
+  function drawImageCover(ctx, img, dx, dy, dw, dh, ax = 0.5, ay = 0.5){
+    const ir = img.width / img.height;
+    const dr = dw / dh;
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (ir > dr) { sw = img.height * dr; sx = (img.width - sw) * ax; }
+    else { sh = img.width / dr; sy = (img.height - sh) * ay; }
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  }
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  let cssW = 0, cssH = 0, dpr = 1;
+  let visible = false;
+  let rafId = 0;
+  let smoothSlide = 0;
+  let targetSlide = 0;
+
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    cssW = Math.max(1, rect.width);
+    cssH = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    scheduleDraw();
+  }
+
+  function computeScrollSlide(){
+    const rect = section.getBoundingClientRect();
+    const total = window.innerHeight + rect.height;
+    const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / Math.max(1, total)));
+    return -180 + progress * 860;
+  }
+
+  function renderStrip(){
+    rafId = 0;
+    if (!cssW || !cssH) return;
+    targetSlide = reduceMotion ? 220 : computeScrollSlide();
+    const diff = targetSlide - smoothSlide;
+    smoothSlide = Math.abs(diff) < 0.35 ? targetSlide : smoothSlide + diff * 0.14;
+
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, cssW, cssH);
+
+    const frames = loaded.filter(Boolean);
+    if (!frames.length) return;
+
+    const scale = Math.max(0.52, Math.min(1.02, cssW / 1480));
+    const stripH = 340;
+    const railH = 52;
+    const gateH = stripH - railH * 2;
+    const gateW = 390;
+    const gateGap = 22;
+    const pitch = gateW + gateGap;
+    const count = frames.length + 5;
+    const totalW = pitch * count;
+
+    g.save();
+    g.translate(cssW * 0.5, cssH * 0.52);
+    g.scale(scale, scale);
+    g.rotate(-0.072);
+
+    const startX = -totalW * 0.42 - smoothSlide;
+    const topY = -stripH / 2;
+
+    // Soft offset gallery shadow
+    g.fillStyle = 'rgba(0, 0, 0, 0.14)';
+    g.fillRect(startX - 240, topY + 16, totalW + 640, stripH);
+
+    // Matte-black 35mm celluloid body
+    g.fillStyle = '#080B0D';
+    g.fillRect(startX - 240, topY, totalW + 640, stripH);
+
+    // Electric turquoise rails
+    g.fillStyle = '#00F0DF';
+    g.fillRect(startX - 240, topY, totalW + 640, 2.5);
+    g.fillRect(startX - 240, topY + stripH - 2.5, totalW + 640, 2.5);
+
+    // Rounded sprocket perforations
+    g.fillStyle = '#FFFFFF';
+    for (let x = startX - 200; x < startX + totalW + 360; x += 50) {
+      roundRect(g, x, topY + 11, 24, 16, 4);
+      g.fill();
+      roundRect(g, x, topY + stripH - 27, 24, 16, 4);
+      g.fill();
+    }
+
+    const edgeCodes = ['4A', '5', '5A', '6', '6A', '7', '7A', '8', '8A', '9'];
+    g.font = '600 13px "IBM Plex Mono", monospace';
+    g.textBaseline = 'middle';
+    g.textAlign = 'left';
+
+    for (let i = 0; i < count; i++) {
+      const f = frames[i % frames.length];
+      const gx = startX + i * pitch;
+      const gy = topY + railH;
+
+      g.save();
+      g.beginPath();
+      g.rect(gx, gy, gateW, gateH);
+      g.clip();
+      drawImageCover(g, f.img, gx, gy, gateW, gateH, f.ax, f.ay);
+      g.restore();
+
+      g.strokeStyle = 'rgba(0, 240, 223, 0.30)';
+      g.lineWidth = 1;
+      g.strokeRect(gx, gy, gateW, gateH);
+
+      g.fillStyle = '#00F0DF';
+      g.fillText(`IKHWAN 35MM  ·  ${edgeCodes[i % edgeCodes.length]}`, gx + 8, topY + 39);
+
+      g.fillStyle = '#D2E5E4';
+      g.fillText(edgeCodes[(i + 1) % edgeCodes.length], gx + 10, topY + stripH - 39);
+      g.fillStyle = 'rgba(210, 229, 228, 0.72)';
+      for (let b = 0; b < 20; b++) {
+        const bh = (i * 7 + b * 13) % 3 === 0 ? 11 : 6;
+        g.fillRect(gx + 48 + b * 7, topY + stripH - 44 + (11 - bh), 3, bh);
+      }
+    }
+
+    g.restore();
+
+    if (visible && !reduceMotion && Math.abs(targetSlide - smoothSlide) >= 0.35) {
+      rafId = requestAnimationFrame(renderStrip);
+    }
+  }
+
+  function scheduleDraw(){
+    if (!rafId) rafId = requestAnimationFrame(renderStrip);
+  }
+
+  const visObs = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) scheduleDraw();
+  }, { rootMargin:'200px 0px' });
+  visObs.observe(section);
+
+  new ResizeObserver(resize).observe(canvas);
+  addEventListener('scroll', () => { if (visible) scheduleDraw(); }, { passive:true });
+  document.fonts?.ready?.then(scheduleDraw);
+  resize();
+})();
+
+/* ===== 2. HONORS INTERACTIVE PROOF PHOTO SWAP ===== */
+(() => {
+  const photo = document.getElementById('honorsPhoto');
+  const capEl = document.getElementById('honorsCaption');
+  const idxEl = document.getElementById('honorsIndex');
+  const rows = [...document.querySelectorAll('.honors-ledger [data-honor-img]')];
+  if (!photo || !rows.length) return;
+
+  // Preload alternate honor images quietly for instant swap
+  rows.forEach(r => { const im = new Image(); im.src = r.dataset.honorImg; });
+
+  function activate(row){
+    rows.forEach(r => r.classList.toggle('is-active', r === row));
+    const nextSrc = row.dataset.honorImg;
+    if (nextSrc && photo.getAttribute('src') !== nextSrc) {
+      photo.style.opacity = '0.35';
+      requestAnimationFrame(() => {
+        photo.setAttribute('src', nextSrc);
+        photo.style.objectPosition = row.dataset.honorPos || '50% 50%';
+        photo.style.opacity = '1';
+      });
+    } else if (row.dataset.honorPos) {
+      photo.style.objectPosition = row.dataset.honorPos;
+    }
+    if (capEl && row.dataset.honorCaption) capEl.textContent = row.dataset.honorCaption;
+    if (idxEl && row.dataset.honorIdx) idxEl.textContent = row.dataset.honorIdx;
+  }
+
+  rows.forEach(row => {
+    row.addEventListener('mouseenter', () => activate(row));
+    row.addEventListener('focus', () => activate(row));
+  });
+})();
 </script>
 
+<script src="assets/js/arc-gallery-projects.js" defer></script>
 <script src="assets/js/section-halftone.js" defer></script>
 <script src="assets/js/cascade-text.js" defer></script>
 <script src="assets/js/beam-footer.js" defer></script>
@@ -955,7 +1846,7 @@ const journeyChapters = [
 <script src="assets/js/site-nav.js" defer></script>
 <script src="assets/js/scroll-softness.js" defer></script>
 
-<!-- 3D backdrop and the component's two scroll effects. -->
+<!-- 3D Spline backdrop (preserved 1:1) -->
 <script type="module">
 const hero  = document.querySelector('.hero[data-spline]');
 const url   = hero?.dataset.spline.trim();
@@ -976,7 +1867,6 @@ function cancelSplineSchedule(){
   else clearTimeout(splineIdleTask);
   splineIdleTask = null;
 }
-
 function destroySpline(){
   cancelSplineSchedule();
   mount?.classList.remove('on');
@@ -985,7 +1875,6 @@ function destroySpline(){
   splineViewer.remove();
   splineViewer = null;
 }
-
 async function createSpline(){
   splineIdleTask = null;
   if (!url || !mount || !heroVisible || !desktopSpline.matches || constrainedDevice || splineViewer) return;
@@ -1018,17 +1907,14 @@ async function createSpline(){
     hideChrome();
   } catch {
     splineViewer = null;
-    // The black hero and its copy remain usable if the CDN or GPU is unavailable.
   }
 }
-
 function scheduleSpline(){
   if (!heroVisible || !desktopSpline.matches || constrainedDevice || splineViewer || splineIdleTask !== null) return;
   splineIdleTask = 'requestIdleCallback' in window
     ? requestIdleCallback(createSpline,{timeout:1400})
     : setTimeout(createSpline,600);
 }
-
 if (hero && mount && url && !constrainedDevice) {
   const splineObserver = new IntersectionObserver(([entry])=>{
     heroVisible = entry.isIntersecting;
@@ -1039,12 +1925,9 @@ if (hero && mount && url && !constrainedDevice) {
   desktopSpline.addEventListener('change', event=>event.matches ? scheduleSpline() : destroySpline());
 }
 
-// The hero copy fades over the first 400px of scroll, rAF-throttled on a passive
-// listener. The screenshot parallax went with the screenshot band.
 const overlay = document.getElementById('heroOverlay');
 let queued = false;
 let previousOpacity = -1;
-
 function paint(){
   queued = false;
   const opacity = 1 - Math.min(window.scrollY / 400, 1);
