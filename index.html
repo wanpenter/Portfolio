@@ -27,7 +27,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================
@@ -1564,6 +1564,116 @@ html{ scroll-padding-top:0 !important; }
     border-top:1px solid var(--nav-border);
   }
 }
+
+/* ==========================================================================
+   HERO — INTERSTELLAR 2-ACT ASTEROID BELT PLANET (`FAR-RIGHT SLICE` + CINZEL)
+   Act 1: IKHWANUDDIN -> Scroll shatters into belt -> Act 2: SOFTWARE & XR
+   -> Scroll shatters into belt -> Glides smoothly into BEHIND THE BUILD.
+   ========================================================================== */
+#top.hero-track{
+  position:relative;
+  width:100%;
+  height:285vh;
+  background:#000000;
+  overflow:visible !important;
+}
+.planet-hero{
+  --beam-rgb:245, 243, 238;
+  position:sticky;
+  top:0;
+  isolation:isolate;
+  width:100%;
+  height:100svh;
+  min-height:600px;
+  overflow:hidden;
+  background:#000000;
+  color:#FFFFFF;
+  cursor:grab;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.planet-canvas{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+}
+.planet-fallback{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 85% 51%, rgba(242,240,234,.85), rgba(242,240,234,.25) 14%, transparent 15%),
+    radial-gradient(40% 10% at 80% 52%, rgba(242,240,234,.28), transparent 70%);
+}
+.interstellar-beam{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+  opacity:1;
+  transition:opacity .55s ease;
+  background:
+    radial-gradient(28% 6.5% at 69% 51%, rgba(var(--beam-rgb), 0.96) 0%, rgba(var(--beam-rgb), 0.78) 40%, rgba(var(--beam-rgb), 0.14) 72%, transparent 100%);
+}
+.planet-hero[data-act="2"] .interstellar-beam{
+  opacity:0;
+}
+.interstellar-blend-layer{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
+  mix-blend-mode:difference;
+}
+.interstellar-title{
+  position:absolute;
+  left:47%;
+  top:51%;
+  transform:translate(-50%, -50%);
+  display:block;
+  width:fit-content;
+  margin:0;
+  font-family:'Cinzel', Georgia, serif;
+  font-weight:500;
+  text-transform:uppercase;
+  color:#FFFFFF;
+  line-height:1;
+  --track:0.38em;
+  font-size:clamp(2rem, 4.7vw, 4.85rem);
+  letter-spacing:var(--track);
+  padding-left:var(--track);
+  white-space:nowrap;
+}
+.interstellar-title--role{
+  --track:0.34em;
+  font-size:clamp(1.85rem, 4.35vw, 4.5rem);
+}
+.interstellar-title.is-parked{
+  display:none;
+}
+@media(max-width:640px){
+  #top.hero-track{ height:245vh; }
+  .interstellar-title{
+    left:50%;
+    top:50%;
+    --track:0.20em;
+    font-size:clamp(1.38rem, 6.4vw, 2.05rem);
+  }
+  .interstellar-title--role{
+    --track:0.18em;
+    font-size:clamp(1.24rem, 5.7vw, 1.88rem);
+  }
+  .interstellar-beam{
+    background:radial-gradient(46% 4.2% at 74% 50%, rgba(var(--beam-rgb), 0.96) 0%, rgba(var(--beam-rgb), 0.76) 44%, transparent 100%);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #top.hero-track{ height:100svh; }
+  .planet-hero{ position:relative; }
+}
 </style>
 </head>
 
@@ -1588,17 +1698,16 @@ html{ scroll-padding-top:0 !important; }
   <a class="nav-cta" href="#contact">Get in Touch</a>
 </header>
 
-<!-- ===== HERO — 3D Spline (preserved 1:1) ===== -->
-<section class="hero" id="top" data-spline="https://prod.spline.design/dJqTIQ-tE3ULUPMi/scene.splinecode">
-  <div class="hero-3d" aria-hidden="true"></div>
-  <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-spline-cover" aria-hidden="true"></div>
+<!-- ===== HERO — INTERSTELLAR 2-ACT ASTEROID BELT PLANET ===== -->
+<section class="hero-track" id="top" aria-label="Ikhwanuddin — Software and XR">
+  <div class="planet-hero" id="heroStage" data-act="0">
+    <canvas class="planet-canvas" data-planet-canvas aria-hidden="true"></canvas>
+    <div class="planet-fallback" data-planet-fallback aria-hidden="true" hidden></div>
+    <div class="interstellar-beam" aria-hidden="true"></div>
 
-  <div class="hero-overlay" id="heroOverlay">
-    <div class="hero-content">
-      <span class="hero-name">Ikhwanuddin</span>
-      <span class="hero-tagline">I Build <span class="accent">Software</span> &amp; Real-Time Systems.</span>
-      <div class="hero-kicker">C# \ C++ \ SQL \ Unity \ Unreal Engine \ XR</div>
+    <div class="interstellar-blend-layer">
+      <h1 class="interstellar-title" id="heroAct1" data-shatter>Ikhwanuddin</h1>
+      <p class="interstellar-title interstellar-title--role is-parked" id="heroAct2" data-shatter>Software &amp; XR</p>
     </div>
   </div>
 </section>
@@ -2337,100 +2446,125 @@ const journeyChapters = [
 <script src="assets/js/site-nav.js" defer></script>
 <script src="assets/js/scroll-softness.js" defer></script>
 
-<!-- 3D Spline backdrop (preserved 1:1) -->
+<!-- Interstellar 2-Act Asteroid Belt Planet Hero -->
 <script type="module">
-const hero  = document.querySelector('.hero[data-spline]');
-const url   = hero?.dataset.spline.trim();
-const mount = hero?.querySelector('.hero-3d');
-let splineViewer = null;
-let splineModule = null;
-let splineIdleTask = null;
-let heroVisible = false;
-const desktopSpline = matchMedia('(min-width:900px)');
-const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-const constrainedDevice = reduceMotion || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || '') ||
-  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || matchMedia('(pointer:coarse)').matches;
+import { mountAsteroidBeltPlanet } from './assets/js/asteroid-belt-hero.js';
 
-function cancelSplineSchedule(){
-  if (splineIdleTask === null) return;
-  if ('cancelIdleCallback' in window) cancelIdleCallback(splineIdleTask);
-  else clearTimeout(splineIdleTask);
-  splineIdleTask = null;
-}
-function destroySpline(){
-  cancelSplineSchedule();
-  mount?.classList.remove('on');
-  if (!splineViewer) return;
-  splineViewer.removeAttribute('url');
-  splineViewer.remove();
-  splineViewer = null;
-}
-async function createSpline(){
-  splineIdleTask = null;
-  if (!url || !mount || !heroVisible || !desktopSpline.matches || constrainedDevice || splineViewer) return;
-  try {
-    splineModule ||= import('https://unpkg.com/@splinetool/viewer@2.0.9/build/spline-viewer.js');
-    await splineModule;
-    if (!heroVisible || !desktopSpline.matches || splineViewer) return;
+const trackEl = document.getElementById('top');
+const heroEl = document.getElementById('heroStage');
+const act1El = document.getElementById('heroAct1');
+const act2El = document.getElementById('heroAct2');
+if (trackEl && heroEl && act1El && act2El) {
+  const mobileMq = matchMedia('(max-width: 640px)');
+  const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
 
-    const viewer = document.createElement('spline-viewer');
-    splineViewer = viewer;
-    viewer.setAttribute('url', url);
-    viewer.setAttribute('loading-anim-type', 'none');
+  const MONO_PRESET = {
+    ink: '#f2f0ea',
+    background: '#000000',
+    stipple: 'dither',
+    stippleSize: 1,
+    levels: 4,
+    exposure: 1.06,
+  };
 
-    const hideChrome = () => {
-      const sr = viewer.shadowRoot;
-      if (!sr || sr.querySelector('style[data-hide-chrome]')) return;
-      const st = document.createElement('style');
-      st.dataset.hideChrome = '';
-      st.textContent = '#logo, #preloader { display:none !important; }';
-      sr.appendChild(st);
-    };
+  const currentFrame = () => mobileMq.matches
+    ? { center: [0.92, 0.50], size: 0.90, roll: -8, tilt: 12, lightAngle: 165, lightFront: 0.28, bleed: true }
+    : { center: [0.85, 0.51], size: 1.06, roll: -9, tilt: 12, lightAngle: 168, lightFront: 0.28, bleed: true };
 
-    viewer.addEventListener('load-complete', ()=>{
-      if (viewer !== splineViewer) return;
-      mount.classList.add('on');
-      hideChrome();
-    }, { once:true });
+  const planetApi = mountAsteroidBeltPlanet(heroEl, {
+    interactive: true,
+    shatter: true,
+    reform: 9000,
+    params: { ...MONO_PRESET, ...currentFrame() },
+  });
 
-    mount.appendChild(viewer);
-    hideChrome();
-  } catch {
-    splineViewer = null;
-  }
-}
-function scheduleSpline(){
-  if (!heroVisible || !desktopSpline.matches || constrainedDevice || splineViewer || splineIdleTask !== null) return;
-  splineIdleTask = 'requestIdleCallback' in window
-    ? requestIdleCallback(createSpline,{timeout:1400})
-    : setTimeout(createSpline,600);
-}
-if (hero && mount && url && !constrainedDevice) {
-  const splineObserver = new IntersectionObserver(([entry])=>{
-    heroVisible = entry.isIntersecting;
-    if (heroVisible) scheduleSpline();
-    else destroySpline();
-  },{rootMargin:'120px 0px',threshold:.05});
-  splineObserver.observe(hero);
-  desktopSpline.addEventListener('change', event=>event.matches ? scheduleSpline() : destroySpline());
-}
+  mobileMq.addEventListener('change', () => planetApi?.updateParams(currentFrame()));
 
-const overlay = document.getElementById('heroOverlay');
-let queued = false;
-let previousOpacity = -1;
-function paint(){
-  queued = false;
-  const opacity = 1 - Math.min(window.scrollY / 400, 1);
-  if (overlay && opacity !== previousOpacity) {
-    overlay.style.opacity = String(opacity);
-    previousOpacity = opacity;
-  }
+  let act = 0;
+  let revealTimer = 0;
+
+  const cancelReveal = () => {
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = 0; }
+  };
+
+  const showActElement = (el) => {
+    el.classList.remove('is-parked');
+    planetApi?.clearBroken(el);
+    el.style.visibility = '';
+    el.animate(
+      [
+        { opacity: 0, filter: 'blur(9px)', letterSpacing: '0.46em' },
+        { opacity: 1, filter: 'blur(0px)', letterSpacing: getComputedStyle(el).letterSpacing },
+      ],
+      { duration: 780, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+    );
+  };
+
+  const parkActElement = (el) => {
+    planetApi?.clearBroken(el);
+    el.style.visibility = '';
+    el.classList.add('is-parked');
+  };
+
+  const transitionToAct = (nextAct) => {
+    if (nextAct === act || !planetApi || reducedMq.matches) return;
+    const prev = act;
+    act = nextAct;
+    heroEl.dataset.act = String(act);
+    cancelReveal();
+
+    if (prev === 0 && nextAct === 1) {
+      planetApi.boostBelt(16);
+      const didShatter = planetApi.shatterElement(act1El, { persist: true, originX: 0.56, originY: 0.5, budget: 5200 });
+      if (!didShatter) act1El.style.visibility = 'hidden';
+      revealTimer = setTimeout(() => {
+        revealTimer = 0;
+        if (act !== 1) return;
+        parkActElement(act1El);
+        showActElement(act2El);
+      }, 340);
+    } else if (prev === 1 && nextAct === 2) {
+      planetApi.boostBelt(20);
+      const didShatter = planetApi.shatterElement(act2El, { persist: true, originX: 0.56, originY: 0.5, budget: 5200 });
+      if (!didShatter) act2El.style.visibility = 'hidden';
+    } else if (prev === 0 && nextAct === 2) {
+      planetApi.boostBelt(20);
+      planetApi.shatterElement(act1El, { persist: true, originX: 0.56, originY: 0.5, budget: 4800 });
+      parkActElement(act2El);
+    } else if (prev === 2 && nextAct === 1) {
+      parkActElement(act1El);
+      showActElement(act2El);
+    } else if (nextAct === 0) {
+      parkActElement(act2El);
+      showActElement(act1El);
+    }
+  };
+
+  let scrollRaf = 0;
+  const syncHeroScroll = () => {
+    scrollRaf = 0;
+    if (reducedMq.matches) return;
+    const rect = trackEl.getBoundingClientRect();
+    const maxTravel = Math.max(1, trackEl.offsetHeight - window.innerHeight);
+    const p = Math.max(0, Math.min(1, -rect.top / maxTravel));
+
+    if (act === 0) {
+      if (p >= 0.62) transitionToAct(2);
+      else if (p >= 0.16) transitionToAct(1);
+    } else if (act === 1) {
+      if (p >= 0.62) transitionToAct(2);
+      else if (p <= 0.08) transitionToAct(0);
+    } else if (act === 2) {
+      if (p <= 0.08) transitionToAct(0);
+      else if (p <= 0.50) transitionToAct(1);
+    }
+  };
+
+  addEventListener('scroll', () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(syncHeroScroll);
+  }, { passive: true });
+  syncHeroScroll();
 }
-addEventListener('scroll', ()=>{
-  if (!queued) { queued = true; requestAnimationFrame(paint); }
-}, { passive:true });
-paint();
 </script>
 
 <script>
