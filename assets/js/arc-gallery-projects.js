@@ -9,7 +9,7 @@
       bg: '#FFFFFF',
       pad: 0.24,
       title: 'TORQUEPRO V2',
-      caption: 'Full-stack workshop platform · Live at torquepro.software.',
+      caption: 'Online booking, service tracking, and billing for car workshops.',
       href: 'work/torquepro.html',
     },
     {
@@ -18,7 +18,7 @@
       bg: '#E9D7B7',
       pad: 0.30,
       title: 'SINGGAH',
-      caption: 'Local business discovery platform.',
+      caption: 'Find nearby Malaysian local shops, products, and customer reviews.',
       href: 'work/singgah.html',
     },
     {
@@ -27,7 +27,7 @@
       bg: '#0A0D0E',
       pad: 0.22,
       title: 'PENCAK VR',
-      caption: 'DICE 4.0 First Place · A Living Archive of Silat.',
+      caption: 'Award-winning VR experience preserving traditional Malay Silat.',
       href: 'work/pencak.html',
     },
     {
@@ -36,7 +36,7 @@
       bg: '#FFFFFF',
       pad: 0.24,
       title: 'VAULTBREAK MR',
-      caption: 'Unreal Engine 5 mixed-reality system · Meta Quest 3S.',
+      caption: 'A mixed-reality game that turns your real room into a laser heist.',
       href: 'work/vaultbreak.html',
     },
     {
@@ -45,7 +45,7 @@
       bg: '#090B0F',
       ay: 0.26,
       title: 'IPETRO VR',
-      caption: 'Gold Award industrial flange training simulation.',
+      caption: 'Virtual safety training for industrial oil and gas pipe work.',
       href: 'work/ipetro.html',
     },
     {
@@ -54,32 +54,40 @@
       bg: '#090B0F',
       pad: 0.20,
       title: 'TORQUEPRO V1',
-      caption: 'C++ & MySQL workshop appointment console system.',
+      caption: 'First-generation booking and receipt system for a car workshop.',
       href: 'work/workshop-system.html',
     },
   ];
 
+  const track = host.querySelector('[data-arc-track]');
   const pane = host.querySelector('[data-arc-pane]');
   const el = host.querySelector('canvas[data-arc-canvas]');
   const dot = host.querySelector('[data-cursor]');
-  const prevBtn = host.querySelector('[data-arc-prev]');
-  const nextBtn = host.querySelector('[data-arc-next]');
+  const stretchHead = host.querySelector('[data-portal-head]');
+  const stretchWords = stretchHead ? [...stretchHead.querySelectorAll('[data-portal-w]')] : [];
+  const stretchCue = host.querySelector('[data-portal-cue]');
   if (!pane || !el) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = el.getContext('webgl2', { premultipliedAlpha: true, antialias: true });
   if (!gl) {
-    host.classList.add('is-fallback');
+    host.closest('.arc-projects')?.classList.add('is-fallback');
     return;
   }
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smoothstep = (e0, e1, x) => {
+    const t = clamp((x - e0) / (e1 - e0), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
   const curve = 1;
   const split = 1;
   const parallax = 1;
   const ratio = 1.48;
   const accent = '#000000';
-  const ink = 'rgba(0, 0, 0, 0.78)';
+  const ink = 'rgba(0, 0, 0, 0.80)';
+  const n = ITEMS.length;
 
   const VERT = `#version 300 es
 in vec2 aPos;
@@ -146,11 +154,9 @@ void main() {
   );
 
   vec4 col = vec4(photo, 1.0) * inside + text * (1.0 - inside);
-  col.rgb *= 1.0 - vBack * 0.3;
+  col.rgb *= 1.0 - vBack * 0.28;
   o = col * shown;
 }`;
-
-  const n = ITEMS.length;
 
   const compile = (type, src) => {
     const s = gl.createShader(type);
@@ -242,7 +248,6 @@ void main() {
     const ih = img.naturalHeight || img.height || (isSvg ? 512 : 0);
     if (!img.complete || !iw || !ih) return;
 
-    // Compose onto a clean 1480x1000 (1.48:1) studio card canvas so logos stay 100% unclipped even during 1.38x WebGL parallax!
     const cw = 1480;
     const ch = 1000;
     const off = document.createElement('canvas');
@@ -342,13 +347,13 @@ void main() {
     const phone = W < 640;
     const upright = !phone && W < 1024 && H > W;
     const w = phone
-      ? Math.min(W * 0.76, 350)
+      ? Math.min(W * 0.78, 355)
       : upright
         ? Math.min(W * 0.64, 540)
-        : Math.min(W * 0.36, 580, (H * 0.72) / (0.056 * 1.45 + 1 / ratio + 0.032 * 4.8));
+        : Math.min(W * 0.37, 590, (H * 0.72) / (0.056 * 1.45 + 1 / ratio + 0.032 * 4.8));
     const name = Math.max(w * 0.056, 20);
     const cap = Math.max(w * 0.031, 13.5);
-    const wrap = phone ? w * 0.94 : w * 0.76;
+    const wrap = phone ? w * 0.94 : w * 0.78;
     const top = name * 1.35;
     const img = w / ratio;
     size = { w, h: top + img + cap * (1.15 + 1.38 * 3), img, top, name, cap, wrap };
@@ -362,22 +367,107 @@ void main() {
   const pos = { x: 0, v: 0 };
   const bend = { x: 0, v: 0 };
   const drag = { off: 0, vel: 0, down: false, x: 0, t: 0, v: 0, moved: 0, id: -1 };
-  let born = Infinity;
-  let revealed = false;
+  const touch = {
+    active: false,
+    id: -1,
+    startX: 0,
+    startY: 0,
+    x: 0,
+    t: 0,
+    v: 0,
+    hasVel: false,
+    totalMove: 0,
+    axis: null,
+  };
+  let lastTouchEnd = 0;
   const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, inside: false };
   let hovered = -1;
   const hits = [];
 
-  const frame = (now) => {
-    const dt = Math.min(0.05, (now - then) / 1000);
-    then = now;
+  let pinTarget = 0;
+  let pinCurrent = 0;
+  let lastSY = window.scrollY;
+  let rawVel = 0;
+  let smoothVel = 0;
+  let visible = false;
+  let running = false;
+  let galleryInteractive = false;
 
-    const stepPx = size.w + gap;
+  const sampleScroll = () => {
+    const sy = window.scrollY;
+    rawVel = clamp(sy - lastSY, -130, 130);
+    lastSY = sy;
+    const vh = window.innerHeight || 1;
+    const ref = track || pane;
+    const r = ref.getBoundingClientRect();
+    visible = r.bottom > -260 && r.top < vh + 260;
+    const span = Math.max(1, r.height - vh);
+    pinTarget = track ? clamp(-r.top / span, 0, 1) : 1;
+  };
+
+  const frame = (now) => {
+    const dt = Math.min(0.045, Math.max(0.004, (now - then) / 1000));
+    then = now;
+    const mobile = W < 640;
+
+    pinCurrent += (pinTarget - pinCurrent) * (1 - Math.exp(-dt * 11));
+    if (Math.abs(pinTarget - pinCurrent) < 0.0004) pinCurrent = pinTarget;
+    smoothVel += (rawVel - smoothVel) * (1 - Math.exp(-dt * 15));
+    rawVel *= Math.exp(-dt * 15);
+    if (Math.abs(rawVel) < 0.04) rawVel = 0;
+
+    // 0.00 -> 0.34: Centered HUGE `IDEAS MADE REAL.` Portal Breakthrough vertical stretch!
+    // 0.32 -> 1.00: Locked 6-Project WebGL2 ArcGallery sweeping cleanly across all 6 builds!
+    const introK = reduced ? 1 : clamp(pinCurrent / 0.34, 0, 1);
+    const galleryK = reduced ? 0 : clamp((pinCurrent - 0.32) / 0.68, 0, 1);
+    const velKick = reduced ? 0 : Math.min(0.6, Math.abs(smoothVel) * 0.008);
+
+    if (stretchCue) {
+      const cueFade = reduced ? 0 : 1 - smoothstep(0.04, 0.22, introK);
+      stretchCue.style.opacity = cueFade.toFixed(3);
+      stretchCue.style.transform = `translateX(-50%) translate3d(0, ${((1 - cueFade) * 18).toFixed(1)}px, 0)`;
+    }
+
+    let galOpacity = 1;
+    let galScale = 1;
+
+    if (stretchHead) {
+      if (reduced) {
+        stretchHead.style.opacity = '0.09';
+        stretchHead.style.transform = 'none';
+        stretchWords.forEach((wEl) => { wEl.style.transform = 'none'; });
+      } else {
+        const maxSY = mobile ? 3.4 : 4.8;
+        const p = smoothstep(0.05, 0.84, introK);
+        const curveP = Math.pow(p, 1.45);
+        const zoomOut = 1 + smoothstep(0.55, 1.0, introK) * 0.22;
+        // Solid black 1.0 -> soft monumental watermark 0.085 behind the 3D WebGL cards
+        const bgAlpha = 1 - smoothstep(0.56, 0.96, introK) * 0.915;
+        stretchHead.style.opacity = bgAlpha.toFixed(3);
+        stretchHead.style.transform = `scale(${zoomOut.toFixed(4)})`;
+
+        for (let i = 0; i < stretchWords.length; i++) {
+          const sy = 1 + curveP * (maxSY - 1) + velKick * p;
+          const sx = 1 / Math.pow(sy, 0.12);
+          stretchWords[i].style.transform = `scale3d(${sx.toFixed(4)}, ${sy.toFixed(4)}, 1)`;
+        }
+
+        const gIn = smoothstep(0.56, 0.96, introK);
+        galOpacity = gIn;
+        galScale = 0.84 + gIn * 0.16;
+      }
+    }
+
+    el.style.opacity = galOpacity.toFixed(3);
+    el.style.transform = `scale(${galScale.toFixed(4)})`;
+    galleryInteractive = galOpacity > 0.55;
+    el.style.pointerEvents = galleryInteractive ? 'auto' : 'none';
+
     if (!drag.down) {
       drag.off += drag.vel * dt;
-      drag.vel *= Math.exp(-dt * 2.2);
+      drag.vel *= Math.exp(-dt * 2.4);
     }
-    const goal = drag.off;
+    const goal = galleryK * (n - 1) + drag.off;
     if (!started) {
       pos.x = goal;
       started = true;
@@ -386,67 +476,68 @@ void main() {
     const sub = Math.ceil(dt / 0.008);
     for (let q = 0; q < sub; q++) {
       const h = dt / sub;
-      pos.v += (34 * (goal - pos.x) - 2 * Math.sqrt(34) * 0.95 * pos.v) * h;
+      pos.v += (38 * (goal - pos.x) - 2 * Math.sqrt(38) * 0.94 * pos.v) * h;
       pos.x += pos.v * h;
-      const target = reduced ? 0 : Math.min(1.4, Math.abs(pos.v) * 0.55) * curve;
-      bend.v += (28 * (target - bend.x) - 2 * Math.sqrt(28) * 0.8 * bend.v) * h;
+      const targetBend = reduced ? 0 : Math.min(1.45, Math.abs(pos.v) * 0.56) * curve;
+      bend.v += (28 * (targetBend - bend.x) - 2 * Math.sqrt(28) * 0.8 * bend.v) * h;
       bend.x += bend.v * h;
     }
-    const spl = reduced ? 0 : clamp(pos.v * 0.0022, -0.008, 0.008) * split;
+    const spl = reduced ? 0 : clamp(pos.v * 0.0022, -0.0085, 0.0085) * split;
 
     gl.viewport(0, 0, el.width, el.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.useProgram(prog);
-    gl.bindVertexArray(vao);
-    gl.uniform2f(U.view, W, H);
-    gl.uniform2f(U.size, size.w, size.h);
-    gl.uniform1f(U.bend, bend.x);
-    gl.uniform1f(U.dist, Math.max(900, W * 1.1));
-    gl.uniform1f(U.split, spl);
-    gl.uniform1i(U.text, 0);
-    gl.uniform1i(U.photo, 1);
-    gl.uniform4f(U.img, 0, size.top, size.w, size.img);
-    gl.uniform1f(U.radius, 0);
-
-    const cy = H * 0.085;
     hovered = -1;
     hits.length = 0;
     let cursorMoving = false;
-    const since = reduced ? 99 : (performance.now() - born) / 1000;
-    const base = Math.floor(pos.x);
-    const reach = Math.ceil((W / 2 + size.w) / Math.max(1, stepPx)) + 1;
 
-    for (let k = base - reach; k <= base + reach; k++) {
-      const i = ((k % n) + n) % n;
-      const x = (k - pos.x) * stepPx;
-      if (Math.abs(x) > W / 2 + size.w) continue;
-      const t = clamp((since - 0.08 - ((x + W / 2) / Math.max(1, W)) * 0.42) / 0.95);
-      const rv = 1 - Math.pow(1 - t, 3);
-      if (rv <= 0) continue;
+    if (galOpacity > 0.01) {
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(prog);
+      gl.bindVertexArray(vao);
+      gl.uniform2f(U.view, W, H);
+      gl.uniform2f(U.size, size.w, size.h);
+      gl.uniform1f(U.bend, bend.x);
+      gl.uniform1f(U.dist, Math.max(900, W * 1.1));
+      gl.uniform1f(U.split, spl);
+      gl.uniform1i(U.text, 0);
+      gl.uniform1i(U.photo, 1);
+      gl.uniform4f(U.img, 0, size.top, size.w, size.img);
+      gl.uniform1f(U.radius, 0);
+      gl.uniform1f(U.reveal, 1);
 
-      gl.uniform1f(U.reveal, rv);
-      gl.uniform1f(U.par, reduced ? 0 : clamp(x / (W * 0.5), -1.4, 1.4) * parallax);
-      gl.uniform1f(U.aspect, photoAspects[i]);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, photos[i]);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, textures[i]);
-      gl.uniform2f(U.center, x, cy);
-      hits.push({ x, i });
-      gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      const cy = H * 0.025;
+      const stepPx = size.w + gap;
+      const base = Math.floor(pos.x);
+      const reach = Math.ceil((W / 2 + size.w) / Math.max(1, stepPx)) + 1;
 
-      const top = cy - size.h / 2 + size.top;
-      if (
-        ptr.inside &&
-        !drag.down &&
-        Math.abs(ptr.tx - x) < size.w / 2 &&
-        ptr.ty > top &&
-        ptr.ty < top + size.img
-      ) {
-        hovered = i;
+      for (let k = base - reach; k <= base + reach; k++) {
+        const i = ((k % n) + n) % n;
+        const x = (k - pos.x) * stepPx;
+        if (Math.abs(x) > W / 2 + size.w) continue;
+
+        gl.uniform1f(U.par, reduced ? 0 : clamp(x / (W * 0.5), -1.4, 1.4) * parallax);
+        gl.uniform1f(U.aspect, photoAspects[i]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, photos[i]);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[i]);
+        gl.uniform2f(U.center, x, cy);
+        hits.push({ x, i });
+        gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+
+        const top = cy - size.h / 2 + size.top;
+        if (
+          ptr.inside &&
+          !drag.down &&
+          galleryInteractive &&
+          Math.abs(ptr.tx - x) < size.w / 2 &&
+          ptr.ty > top &&
+          ptr.ty < top + size.img
+        ) {
+          hovered = i;
+        }
       }
     }
 
@@ -461,10 +552,11 @@ void main() {
       ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
       dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
     }
-    el.style.cursor = hovered >= 0 && ITEMS[hovered].href ? 'pointer' : drag.down ? 'grabbing' : 'grab';
+    el.style.cursor = hovered >= 0 ? 'pointer' : drag.down ? 'grabbing' : 'grab';
 
     const moving =
-      (Number.isFinite(since) && since < 2.2) ||
+      Math.abs(pinTarget - pinCurrent) > 0.0004 ||
+      Math.abs(smoothVel) > 0.08 ||
       Math.abs(goal - pos.x) > 1e-4 ||
       Math.abs(pos.v) > 1e-3 ||
       bend.x > 1e-3 ||
@@ -472,39 +564,18 @@ void main() {
       drag.down ||
       Math.abs(drag.vel) > 1e-3 ||
       cursorMoving;
+
     if (visible && moving) raf = requestAnimationFrame(frame);
     else running = false;
   };
 
-  let running = false;
-  let visible = false;
   const wake = () => {
+    sampleScroll();
     if (running || !visible) return;
     running = true;
     then = performance.now();
     raf = requestAnimationFrame(frame);
   };
-
-  let assetsReady = false;
-  const tryStartReveal = () => {
-    if (!revealed && visible && assetsReady) {
-      revealed = true;
-      born = performance.now();
-      wake();
-    }
-  };
-
-  const io = new IntersectionObserver(
-    ([e]) => {
-      visible = e.isIntersecting;
-      if (visible) {
-        tryStartReveal();
-        wake();
-      }
-    },
-    { rootMargin: '120px' }
-  );
-  io.observe(pane);
 
   layout();
   pictures.forEach((img, i) => {
@@ -517,10 +588,6 @@ void main() {
   const markReady = () => {
     paintAll();
     ITEMS.forEach((_, i) => upload(i));
-    if (!assetsReady) {
-      assetsReady = true;
-      tryStartReveal();
-    }
     wake();
   };
 
@@ -528,11 +595,7 @@ void main() {
     document.fonts ? document.fonts.ready : Promise.resolve(),
     ...pictures.map((img) => (img.decode ? img.decode().catch(() => undefined) : Promise.resolve())),
   ]).then(markReady);
-
-  // Never keep mobile users staring at a blank strip if an image/SVG decode is slow
-  window.setTimeout(() => {
-    if (!assetsReady) markReady();
-  }, 450);
+  window.setTimeout(markReady, 450);
 
   let resizeTimer = 0;
   new ResizeObserver(() => {
@@ -543,40 +606,14 @@ void main() {
     }, 80);
   }).observe(pane);
 
-  // Dedicated mobile touch state (declared before scroll listener)
-  const touch = {
-    active: false,
-    id: -1,
-    startX: 0,
-    startY: 0,
-    x: 0,
-    t: 0,
-    v: 0,
-    hasVel: false,
-    totalMove: 0,
-    axis: null,
-  };
-  let lastTouchEnd = 0;
+  window.addEventListener('scroll', wake, { passive: true });
+  window.addEventListener('resize', wake, { passive: true });
 
-  // Subtle vertical page-scroll parallax impulse (WITHOUT trapping vertical page scroll!)
-  let lastPageY = window.scrollY;
-  window.addEventListener(
-    'scroll',
-    () => {
-      const dy = window.scrollY - lastPageY;
-      lastPageY = window.scrollY;
-      if (!visible || reduced || drag.down || touch.active || Math.abs(dy) > 360) return;
-      drag.off += dy * 0.0014;
-      wake();
-    },
-    { passive: true }
-  );
-
-  // Horizontal trackpad swipe OR Shift+Wheel moves the infinite arc without blocking normal vertical scroll
+  // Horizontal trackpad swipe OR Shift+Wheel moves the infinite arc freely
   pane.addEventListener(
     'wheel',
     (e) => {
-      if (reduced) return;
+      if (reduced || !galleryInteractive) return;
       const horizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
       if (!horizontalIntent) return;
       e.preventDefault();
@@ -589,24 +626,12 @@ void main() {
     { passive: false }
   );
 
-  // Prev / Next crisp optical step buttons
-  prevBtn?.addEventListener('click', () => {
-    drag.vel = 0;
-    drag.off -= 1;
-    wake();
-  });
-  nextBtn?.addEventListener('click', () => {
-    drag.vel = 0;
-    drag.off += 1;
-    wake();
-  });
-
-  // Hit-test across the entire card (title + visual + caption) so phone taps never miss
+  // Full-card hit-test (title + visual + caption) so phone taps never miss
   const hitTest = (clientX, clientY) => {
     const b = pane.getBoundingClientRect();
     const tx = clientX - b.left - b.width / 2;
     const ty = clientY - b.top - b.height / 2;
-    const cy = H * 0.085;
+    const cy = H * 0.025;
     const panelTop = cy - size.h / 2 - 8;
     const panelBottom = cy + size.h / 2 + 8;
     const hit = hits.find(
@@ -615,8 +640,7 @@ void main() {
     return hit ? hit.i : -1;
   };
 
-  // Dedicated mobile touch engine with smart axis-lock:
-  // horizontal/diagonal thumb swipes control the WebGL arc smoothly while vertical swipes scroll the page naturally.
+  // Dedicated mobile touch engine with smart axis-lock
   const findTouch = (list, id) => {
     for (let i = 0; i < list.length; i++) {
       if (list[i].identifier === id) return list[i];
@@ -627,7 +651,7 @@ void main() {
   pane.addEventListener(
     'touchstart',
     (e) => {
-      if (e.touches.length !== 1 || e.target.closest('button, a')) return;
+      if (!galleryInteractive || e.touches.length !== 1 || e.target.closest('button, a')) return;
       const pt = e.touches[0];
       touch.active = true;
       touch.id = pt.identifier;
@@ -706,7 +730,7 @@ void main() {
     touch.axis = null;
     wake();
 
-    if (wasTap) {
+    if (wasTap && galleryInteractive) {
       const at = hitTest(pt.clientX, pt.clientY);
       const href = at >= 0 ? ITEMS[at].href : undefined;
       if (href) window.location.assign(href);
@@ -715,7 +739,7 @@ void main() {
   pane.addEventListener('touchend', finishTouch, { passive: true });
   pane.addEventListener('touchcancel', finishTouch, { passive: true });
 
-  // Desktop mouse / trackpad / pen pointer controls
+  // Desktop mouse / trackpad pointer controls
   pane.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
     const b = pane.getBoundingClientRect();
@@ -753,7 +777,7 @@ void main() {
   });
 
   pane.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('button, a')) return;
+    if (e.pointerType === 'touch' || !galleryInteractive || e.button !== 0 || e.target.closest('button, a')) return;
     drag.down = true;
     drag.id = e.pointerId;
     drag.x = e.clientX;
@@ -775,9 +799,13 @@ void main() {
 
   pane.addEventListener('click', (e) => {
     if (performance.now() - lastTouchEnd < 500) return;
-    if (drag.moved > 6 || e.target.closest('button, a')) return;
+    if (!galleryInteractive || drag.moved > 6 || e.target.closest('button, a')) return;
     const at = hovered >= 0 ? hovered : hitTest(e.clientX, e.clientY);
     const href = at >= 0 ? ITEMS[at].href : undefined;
     if (href) window.location.assign(href);
   });
+
+  sampleScroll();
+  pinCurrent = pinTarget;
+  wake();
 })();

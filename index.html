@@ -1014,102 +1014,94 @@ html, body{ background:#000000; }
   .about-pips{ display:none; }
 }
 
-/* --- PROJECTS: Full-Bleed Electric Turquoise `#00F0DF` (Honors Twin) + WebGL2 ArcGallery --- */
+/* --- PROJECTS: Full-Bleed Electric Turquoise `#00F0DF` Portal Breakthrough + Pinned WebGL2 ArcGallery --- */
 #projects.arc-projects{
   position:relative;
   width:100%;
   max-width:none !important;
   margin:0 !important;
   padding:0 !important;
-  min-height:100svh;
   background:#00F0DF !important;
   color:#000000 !important;
   border-top:0 !important;
-  overflow:hidden;
+  overflow:visible !important;
   box-shadow:none !important;
   clip-path:none !important;
 }
-.arc-pane{
+.arc-track{
   position:relative;
+  height:460vh;
+}
+.arc-pane{
+  position:sticky;
+  top:0;
   width:100%;
   height:100svh;
-  min-height:640px;
+  min-height:620px;
   touch-action:pan-y pinch-zoom;
   overscroll-behavior-x:contain;
   -webkit-tap-highlight-color:transparent;
-  overflow:hidden;
+  overflow:clip;
   user-select:none;
   -webkit-user-select:none;
 }
-.arc-head{
+.arc-portal-stage{
   position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  z-index:12;
-  max-width:1448px;
-  margin:0 auto;
-  padding:clamp(74px, 9svh, 110px) var(--pad) 0;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:20px;
-  pointer-events:none;
-}
-.arc-head__copy{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-#projects .arc-head .section-wordmark{
-  margin:0 !important;
-  color:#000000 !important;
-}
-#projects .arc-head .arc-accent{
-  color:#000000 !important;
-}
-.arc-hint{
-  font-family:var(--mono);
-  font-size:0.78rem;
-  font-weight:500;
-  letter-spacing:0.14em;
-  text-transform:uppercase;
-  color:rgba(255, 255, 255, 0.58);
-}
-.arc-hint--touch{ display:none; }
-@media(pointer:coarse){
-  .arc-hint--fine{ display:none; }
-  .arc-hint--touch{ display:inline; }
-}
-.arc-controls{
+  inset:0;
+  z-index:3;
   display:flex;
   align-items:center;
-  gap:10px;
-  pointer-events:auto;
+  justify-content:center;
+  padding-inline:var(--pad);
+  pointer-events:none;
 }
-.arc-btn{
-  width:46px;
-  height:46px;
-  display:grid;
-  place-items:center;
-  background:#000000;
-  color:#00F0DF;
-  border:1.5px solid rgba(0, 240, 223, 0.45);
-  cursor:pointer;
-  transition:background-color .2s ease, color .2s ease, border-color .2s ease;
+#projects .arc-portal-heading{
+  margin:0 !important;
+  font-family:var(--ultra) !important;
+  font-weight:400 !important;
+  font-size:clamp(3.2rem, 11.2vw, 10.5rem) !important;
+  line-height:0.88 !important;
+  letter-spacing:0.01em !important;
+  text-transform:uppercase !important;
+  color:#000000 !important;
+  text-align:center;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  column-gap:0.22em;
+  row-gap:0.08em;
+  transform-origin:50% 50%;
+  will-change:transform, opacity;
 }
-.arc-btn:hover,
-.arc-btn:focus-visible{
-  background:#00F0DF;
-  color:#000000;
-  border-color:#00F0DF;
+#projects .arc-portal-word{
+  display:inline-block;
+  transform-origin:50% 50%;
+  will-change:transform;
+}
+.arc-portal-cue{
+  position:absolute;
+  bottom:clamp(24px, 4vh, 42px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:5;
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:rgba(0, 0, 0, 0.72);
+  white-space:nowrap;
+  pointer-events:none;
+  will-change:opacity, transform;
 }
 .arc-canvas{
   position:absolute;
   inset:0;
+  z-index:6;
   width:100%;
   height:100%;
   display:block;
+  will-change:opacity, transform;
 }
 .arc-cursor{
   position:absolute;
@@ -1156,13 +1148,19 @@ html, body{ background:#000000; }
   text-transform:uppercase;
 }
 @media(max-width:640px){
+  .arc-track{ height:390vh; }
   .arc-pane{ min-height:580px; }
-  .arc-head{
+  #projects .arc-portal-heading{
+    font-size:clamp(3rem, 15vw, 5.2rem) !important;
     flex-direction:column;
-    align-items:flex-start;
-    padding-top:78px;
+    align-items:center;
+    line-height:0.86 !important;
+    row-gap:0.06em;
   }
-  .arc-controls{ display:none; }
+}
+@media(prefers-reduced-motion:reduce){
+  .arc-track{ height:auto; }
+  .arc-pane{ position:relative; }
 }
 
 /* --- JOURNEY: Solid Pure Black `#000000` + Solid Electric Turquoise Timeline --- */
@@ -1473,39 +1471,44 @@ html, body{ background:#000000; }
   </div>
 </section>
 
-<!-- ===== PROJECTS — WEBGL2 ARC GALLERY (`IDEAS MADE REAL.`) ===== -->
+<!-- ===== PROJECTS — PORTAL BREAKTHROUGH + PINNED WEBGL2 ARC GALLERY (`IDEAS MADE REAL.`) ===== -->
 <section class="arc-projects" id="projects" aria-labelledby="projects-heading">
   <div id="projectsArcGallery">
-    <div class="arc-pane" data-arc-pane>
-      <div class="arc-head">
-        <div class="arc-head__copy">
-          <h2 class="section-wordmark" id="projects-heading">IDEAS MADE <span class="arc-accent">REAL.</span></h2>
+    <div class="arc-track" data-arc-track>
+      <div class="arc-pane" data-arc-pane>
+        <div class="arc-portal-stage">
+          <h2 class="arc-portal-heading" id="projects-heading" data-portal-head>
+            <span class="arc-portal-word" data-portal-w="0">IDEAS</span>
+            <span class="arc-portal-word" data-portal-w="1">MADE</span>
+            <span class="arc-portal-word" data-portal-w="2">REAL.</span>
+          </h2>
         </div>
+        <span class="arc-portal-cue" data-portal-cue>SELECTED WORK · 06 BUILDS ↓</span>
+
+        <canvas class="arc-canvas" data-arc-canvas aria-hidden="true"></canvas>
+
+        <div class="arc-cursor" data-cursor aria-hidden="true">
+          <span class="arc-cursor__pill">View</span>
+        </div>
+
+        <ul class="sr-only">
+          <li><a href="work/torquepro.html">TorquePro V2 — Online booking, service tracking, and billing for car workshops.</a></li>
+          <li><a href="work/singgah.html">Singgah — Find nearby Malaysian local shops, products, and customer reviews.</a></li>
+          <li><a href="work/pencak.html">PENCAK VR — Award-winning VR experience preserving traditional Malay Silat.</a></li>
+          <li><a href="work/vaultbreak.html">VaultBreak MR — A mixed-reality game that turns your real room into a laser heist.</a></li>
+          <li><a href="work/ipetro.html">iPETRO VR — Virtual safety training for industrial oil and gas pipe work.</a></li>
+          <li><a href="work/workshop-system.html">TorquePro v1 — First-generation booking and receipt system for a car workshop.</a></li>
+        </ul>
+
+        <ul class="arc-fallback">
+          <li><a href="work/torquepro.html">TorquePro V2</a></li>
+          <li><a href="work/singgah.html">Singgah</a></li>
+          <li><a href="work/pencak.html">PENCAK VR</a></li>
+          <li><a href="work/vaultbreak.html">VaultBreak MR</a></li>
+          <li><a href="work/ipetro.html">iPETRO VR</a></li>
+          <li><a href="work/workshop-system.html">TorquePro v1</a></li>
+        </ul>
       </div>
-
-      <canvas class="arc-canvas" data-arc-canvas aria-hidden="true"></canvas>
-
-      <div class="arc-cursor" data-cursor aria-hidden="true">
-        <span class="arc-cursor__pill">View</span>
-      </div>
-
-      <ul class="sr-only">
-        <li><a href="work/torquepro.html">TorquePro V2 — Full-stack workshop booking &amp; invoicing platform.</a></li>
-        <li><a href="work/singgah.html">Singgah — Local business discovery platform connecting nearby Malaysian shops.</a></li>
-        <li><a href="work/pencak.html">PENCAK VR — DICE 4.0 First Place living VR archive of Malay Silat heritage.</a></li>
-        <li><a href="work/vaultbreak.html">VaultBreak MR — Unreal Engine 5 mixed-reality heist on Meta Quest 3S.</a></li>
-        <li><a href="work/ipetro.html">iPETRO VR — Gold Award ASME PCC-1 8-bolt industrial flange training simulation.</a></li>
-        <li><a href="work/workshop-system.html">TorquePro v1 — C++ &amp; MySQL console workshop appointment system.</a></li>
-      </ul>
-
-      <ul class="arc-fallback">
-        <li><a href="work/torquepro.html">TorquePro V2</a></li>
-        <li><a href="work/singgah.html">Singgah</a></li>
-        <li><a href="work/pencak.html">PENCAK VR</a></li>
-        <li><a href="work/vaultbreak.html">VaultBreak MR</a></li>
-        <li><a href="work/ipetro.html">iPETRO VR</a></li>
-        <li><a href="work/workshop-system.html">TorquePro v1</a></li>
-      </ul>
     </div>
   </div>
 </section>
