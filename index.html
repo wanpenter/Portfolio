@@ -1475,6 +1475,7 @@ html, body{ background:#000000; }
               data-honor-pos="50% 45%"
               data-honor-caption="DICE 4.0 · INTERACTIVE MEDIA (AR/VR)"
               data-honor-idx="01 / 03"
+              data-honor-alt="IMMERSA Studio team receiving First Place RM 7,000 cheque and SIGGRAPH Asia 2026 MDEC award onstage at DICE 4.0"
             >
               <span class="arch-ledger__text">DICE 4.0 · RM 7,000 1ST PLACE</span>
               <svg class="arch-ledger__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -1486,10 +1487,11 @@ html, body{ background:#000000; }
             <a
               class="arch-ledger__row"
               href="work/pencak.html"
-              data-honor-img="assets/img/projects/pencak/night-arena.png"
+              data-honor-img="assets/img/honors/siggraph-2026.webp"
               data-honor-pos="50% 50%"
               data-honor-caption="PENCAK VR · SELECTED DELEGATE (MDEC)"
               data-honor-idx="02 / 03"
+              data-honor-alt="Ikhwanuddin at the SIGGRAPH Asia 2026 Kuala Lumpur backdrop"
             >
               <span class="arch-ledger__text">SIGGRAPH ASIA 2026 · MDEC</span>
               <svg class="arch-ledger__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -1501,10 +1503,11 @@ html, body{ background:#000000; }
             <a
               class="arch-ledger__row"
               href="work/ipetro.html"
-              data-honor-img="assets/img/projects/ipetro/gallery/ipetro-poster.webp"
-              data-honor-pos="50% 35%"
+              data-honor-img="assets/img/honors/ipetro-gold.webp"
+              data-honor-pos="50% 28%"
               data-honor-caption="IPETRO VR · ASME PCC-1 FLANGE SIM"
               data-honor-idx="03 / 03"
+              data-honor-alt="iPETRO VR team receiving the Gold Award at the FTMK Workshop II Innovation Competition"
             >
               <span class="arch-ledger__text">IPETRO VR · GOLD AWARD</span>
               <svg class="arch-ledger__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -1855,6 +1858,7 @@ const journeyChapters = [
       photo.style.opacity = '0.35';
       requestAnimationFrame(() => {
         photo.setAttribute('src', nextSrc);
+        if (row.dataset.honorAlt) photo.setAttribute('alt', row.dataset.honorAlt);
         photo.style.objectPosition = row.dataset.honorPos || '50% 50%';
         photo.style.opacity = '1';
       });
