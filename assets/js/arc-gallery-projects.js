@@ -78,8 +78,8 @@
   const split = 1;
   const parallax = 1;
   const ratio = 1.48;
-  const accent = '#00F0DF';
-  const ink = 'rgba(255,255,255,0.72)';
+  const accent = '#000000';
+  const ink = 'rgba(0, 0, 0, 0.78)';
 
   const VERT = `#version 300 es
 in vec2 aPos;
@@ -130,9 +130,7 @@ void main() {
   if (shown <= 0.0) discard;
   vec2 splitVec = vec2(uSplit, 0.0);
 
-  vec4 tc = texture(uText, vUv);
-  vec4 text = vec4(texture(uText, vUv + splitVec).r, tc.g, texture(uText, vUv - splitVec).b, tc.a);
-  text.a = max(text.a, max(text.r, text.b));
+  vec4 text = texture(uText, vUv);
 
   vec2 px = vUv * uSize;
   vec2 hs = uImg.zw * 0.5;
@@ -298,7 +296,7 @@ void main() {
     c.height = ch;
     const g = c.getContext('2d');
     const namePx = size.name * dpr;
-    g.font = `700 ${namePx}px "Barlow Condensed", "Archivo", sans-serif`;
+    g.font = `800 ${namePx}px "Barlow Condensed", "Archivo", sans-serif`;
     g.fillStyle = accent;
     g.textBaseline = 'top';
     g.fillText(it.title, 0, 0);
@@ -307,7 +305,7 @@ void main() {
     const ihPx = size.img * dpr;
     if (it.caption) {
       const fsz = size.cap * dpr;
-      g.font = `400 ${fsz}px "IBM Plex Sans", system-ui, sans-serif`;
+      g.font = `500 ${fsz}px "IBM Plex Sans", system-ui, sans-serif`;
       g.fillStyle = ink;
       let line = '';
       let y = topPx + ihPx + fsz * 1.15;
