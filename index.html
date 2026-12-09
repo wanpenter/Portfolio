@@ -27,7 +27,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
 /* ============================================
@@ -1566,7 +1566,7 @@ html{ scroll-padding-top:0 !important; }
 }
 
 /* ==========================================================================
-   HERO — INTERSTELLAR 2-ACT ASTEROID BELT PLANET (`FAR-RIGHT SLICE` + CINZEL)
+   HERO — MONUMENTAL `Anton` + TURQUOISE AURA BEAM (2-ACT ASTEROID PLANET)
    Act 1: IKHWANUDDIN -> Scroll shatters into belt -> Act 2: SOFTWARE & XR
    -> Scroll shatters into belt -> Glides smoothly into BEHIND THE BUILD.
    ========================================================================== */
@@ -1578,7 +1578,6 @@ html{ scroll-padding-top:0 !important; }
   overflow:visible !important;
 }
 .planet-hero{
-  --beam-rgb:245, 243, 238;
   position:sticky;
   top:0;
   isolation:isolate;
@@ -1616,7 +1615,7 @@ html{ scroll-padding-top:0 !important; }
   opacity:1;
   transition:opacity .55s ease;
   background:
-    radial-gradient(28% 6.5% at 69% 51%, rgba(var(--beam-rgb), 0.96) 0%, rgba(var(--beam-rgb), 0.78) 40%, rgba(var(--beam-rgb), 0.14) 72%, transparent 100%);
+    radial-gradient(30% 11.5% at 69% 51%, rgba(248, 246, 242, 0.98) 0%, rgba(242, 240, 234, 0.78) 44%, rgba(242, 240, 234, 0.14) 74%, transparent 100%);
 }
 .planet-hero[data-act="2"] .interstellar-beam{
   opacity:0;
@@ -1628,6 +1627,21 @@ html{ scroll-padding-top:0 !important; }
   pointer-events:none;
   mix-blend-mode:difference;
 }
+.turq-corona{
+  position:absolute;
+  inset:0;
+  z-index:11;
+  pointer-events:none;
+  mix-blend-mode:screen;
+  opacity:1;
+  transition:opacity .55s ease;
+  background:
+    radial-gradient(38% 18% at 70% 51%, rgba(0, 240, 223, 0.24) 0%, rgba(0, 240, 223, 0.16) 44%, rgba(0, 240, 223, 0.05) 70%, transparent 100%),
+    radial-gradient(24% 34% at 83% 47%, rgba(0, 240, 223, 0.22) 0%, rgba(0, 240, 223, 0.08) 54%, transparent 100%);
+}
+.planet-hero[data-act="2"] .turq-corona{
+  opacity:0.35;
+}
 .interstellar-title{
   position:absolute;
   left:47%;
@@ -1636,20 +1650,17 @@ html{ scroll-padding-top:0 !important; }
   display:block;
   width:fit-content;
   margin:0;
-  font-family:'Cinzel', Georgia, serif;
-  font-weight:500;
+  font-family:var(--ultra);
+  font-weight:400;
   text-transform:uppercase;
   color:#FFFFFF;
-  line-height:1;
-  --track:0.38em;
-  font-size:clamp(2rem, 4.7vw, 4.85rem);
-  letter-spacing:var(--track);
-  padding-left:var(--track);
+  line-height:0.86;
+  font-size:clamp(4.4rem, 11.2vw, 10.8rem);
+  letter-spacing:0.015em;
   white-space:nowrap;
 }
 .interstellar-title--role{
-  --track:0.34em;
-  font-size:clamp(1.85rem, 4.35vw, 4.5rem);
+  font-size:clamp(4.1rem, 10.4vw, 10rem);
 }
 .interstellar-title.is-parked{
   display:none;
@@ -1659,15 +1670,18 @@ html{ scroll-padding-top:0 !important; }
   .interstellar-title{
     left:50%;
     top:50%;
-    --track:0.20em;
-    font-size:clamp(1.38rem, 6.4vw, 2.05rem);
+    font-size:clamp(3rem, 14.5vw, 4.4rem);
   }
   .interstellar-title--role{
-    --track:0.18em;
-    font-size:clamp(1.24rem, 5.7vw, 1.88rem);
+    font-size:clamp(2.65rem, 12.8vw, 3.9rem);
   }
   .interstellar-beam{
-    background:radial-gradient(46% 4.2% at 74% 50%, rgba(var(--beam-rgb), 0.96) 0%, rgba(var(--beam-rgb), 0.76) 44%, transparent 100%);
+    background:radial-gradient(48% 6.5% at 74% 50%, rgba(248, 246, 242, 0.96) 0%, rgba(242, 240, 234, 0.76) 44%, transparent 100%);
+  }
+  .turq-corona{
+    background:
+      radial-gradient(62% 11% at 76% 50%, rgba(0, 240, 223, 0.28) 0%, rgba(0, 240, 223, 0.16) 46%, transparent 100%),
+      radial-gradient(46% 24% at 88% 48%, rgba(0, 240, 223, 0.24) 0%, transparent 100%);
   }
 }
 @media(prefers-reduced-motion:reduce){
@@ -1709,6 +1723,7 @@ html{ scroll-padding-top:0 !important; }
       <h1 class="interstellar-title" id="heroAct1" data-shatter>Ikhwanuddin</h1>
       <p class="interstellar-title interstellar-title--role is-parked" id="heroAct2" data-shatter>Software &amp; XR</p>
     </div>
+    <div class="turq-corona" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -2493,10 +2508,10 @@ if (trackEl && heroEl && act1El && act2El) {
     el.style.visibility = '';
     el.animate(
       [
-        { opacity: 0, filter: 'blur(9px)', letterSpacing: '0.46em' },
-        { opacity: 1, filter: 'blur(0px)', letterSpacing: getComputedStyle(el).letterSpacing },
+        { opacity: 0, filter: 'blur(9px)' },
+        { opacity: 1, filter: 'blur(0px)' },
       ],
-      { duration: 780, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+      { duration: 720, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
     );
   };
 
