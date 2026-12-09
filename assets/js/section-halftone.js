@@ -107,8 +107,11 @@
           const dx = dot.hx - ring.x;
           const dy = dot.hy - ring.y;
           const distance = Math.hypot(dx, dy);
-          const band = Math.max(0, 1 - Math.abs(distance - age * 0.9) / 26);
-          const force = band * 3.2 * (1 - age / 900) * delta;
+          const speed = width < 600 ? 0.56 : 0.9;
+          const bandWidth = ring.touch ? 36 : 26;
+          const band = Math.max(0, 1 - Math.abs(distance - age * speed) / bandWidth);
+          const peak = ring.touch ? 4.8 : 3.2;
+          const force = band * peak * (1 - age / 900) * delta;
           dot.vx += dx / (distance || 1) * force;
           dot.vy += dy / (distance || 1) * force;
         }
@@ -137,20 +140,30 @@
   // Leave touch gestures available for normal page scrolling.
   function localPoint(event) {
     const bounds = canvas.getBoundingClientRect();
-    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    const sx = bounds.width ? width / bounds.width : 1;
+    const sy = bounds.height ? height / bounds.height : 1;
+    return {
+      x: (event.clientX - bounds.left) * sx,
+      y: (event.clientY - bounds.top) * sy,
+    };
   }
   name.addEventListener('pointermove', event => {
-    if (motion.matches || event.pointerType === 'touch') return;
+    if (motion.matches) return;
     const point = localPoint(event);
-    pointer = point.y >= -80 && point.y <= height + 80 ? point : null;
+    const pad = event.pointerType === 'touch' ? 24 : 80;
+    pointer = point.y >= -pad && point.y <= height + pad ? point : null;
     wake();
   }, { passive: true });
   name.addEventListener('pointerleave', () => { pointer = null; wake(); });
+  name.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch') { pointer = null; wake(); }
+  }, { passive: true });
+  name.addEventListener('pointercancel', () => { pointer = null; wake(); });
   name.addEventListener('pointerdown', event => {
     if (motion.matches || event.target.closest('a, button')) return;
     const point = localPoint(event);
     if (point.y < -80 || point.y > height + 80) return;
-    ring = { ...point, time: performance.now() };
+    ring = { ...point, time: performance.now(), touch: event.pointerType === 'touch' };
     wake();
   }, { passive: true });
   motion.addEventListener('change', () => { pointer = null; layout(); });
