@@ -1612,52 +1612,51 @@ html{ scroll-padding-top:0 !important; }
   inset:0;
   z-index:6;
   pointer-events:none;
-  opacity:1;
+  opacity:0.34;
   transition:opacity .55s ease;
   background:
-    radial-gradient(30% 11.5% at 69% 51%, rgba(248, 246, 242, 0.98) 0%, rgba(242, 240, 234, 0.78) 44%, rgba(242, 240, 234, 0.14) 74%, transparent 100%);
+    radial-gradient(34% 12% at 68% 51%, rgba(248, 252, 254, 0.72) 0%, rgba(210, 245, 244, 0.36) 44%, rgba(0, 240, 223, 0.08) 74%, transparent 100%);
 }
 .planet-hero[data-act="2"] .interstellar-beam{
   opacity:0;
 }
-.interstellar-blend-layer{
-  position:absolute;
-  inset:0;
-  z-index:10;
-  pointer-events:none;
-  mix-blend-mode:difference;
-}
 .turq-corona{
   position:absolute;
   inset:0;
-  z-index:11;
+  z-index:7;
   pointer-events:none;
   mix-blend-mode:screen;
   opacity:1;
   transition:opacity .55s ease;
   background:
-    radial-gradient(38% 18% at 70% 51%, rgba(0, 240, 223, 0.24) 0%, rgba(0, 240, 223, 0.16) 44%, rgba(0, 240, 223, 0.05) 70%, transparent 100%),
-    radial-gradient(24% 34% at 83% 47%, rgba(0, 240, 223, 0.22) 0%, rgba(0, 240, 223, 0.08) 54%, transparent 100%);
+    radial-gradient(40% 19% at 69% 51%, rgba(0, 240, 223, 0.28) 0%, rgba(0, 240, 223, 0.16) 44%, rgba(0, 240, 223, 0.05) 72%, transparent 100%),
+    radial-gradient(25% 35% at 83% 47%, rgba(0, 240, 223, 0.24) 0%, rgba(0, 240, 223, 0.08) 54%, transparent 100%);
 }
 .planet-hero[data-act="2"] .turq-corona{
   opacity:0.35;
+}
+.interstellar-title-layer{
+  position:absolute;
+  inset:0;
+  z-index:10;
+  pointer-events:none;
 }
 .interstellar-title{
   position:absolute;
   left:47%;
   top:51%;
   transform:translate(-50%, -50%);
-  display:block;
+  display:inline-block;
   width:fit-content;
   margin:0;
   font-family:var(--ultra);
   font-weight:400;
   text-transform:uppercase;
-  color:#FFFFFF;
-  line-height:0.86;
+  line-height:0.94;
   font-size:clamp(4.4rem, 11.2vw, 10.8rem);
   letter-spacing:0.015em;
   white-space:nowrap;
+  padding:42px 44px;
 }
 .interstellar-title--role{
   font-size:clamp(4.1rem, 10.4vw, 10rem);
@@ -1665,28 +1664,85 @@ html{ scroll-padding-top:0 !important; }
 .interstellar-title.is-parked{
   display:none;
 }
+.glass-sr{
+  position:relative;
+  z-index:0;
+  display:block;
+  color:rgba(242, 248, 250, 0.82);
+}
+.interstellar-title.is-glass-ready .glass-sr{
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.glass-depth{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+@keyframes glassSheen{
+  0%   { background-position:155% 50%; }
+  100% { background-position:-55% 50%; }
+}
+.glass-blur{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:0 0;
+  mask-position:0 0;
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  background:linear-gradient(
+    115deg,
+    rgba(225, 244, 248, 0.12) 0%,
+    rgba(240, 252, 255, 0.22) 36%,
+    rgba(255, 255, 255, 0.50) 49%,
+    rgba(0, 240, 223, 0.20) 54%,
+    rgba(218, 240, 246, 0.12) 66%,
+    rgba(228, 246, 250, 0.14) 100%
+  );
+  background-size:260% 100%;
+  animation:glassSheen 6.2s ease-in-out infinite;
+  backdrop-filter:blur(7px) saturate(165%) brightness(1.06) contrast(1.22);
+  -webkit-backdrop-filter:blur(7px) saturate(165%) brightness(1.06) contrast(1.22);
+}
+.glass-face{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:3;
+}
 @media(max-width:640px){
   #top.hero-track{ height:245vh; }
   .interstellar-title{
     left:50%;
     top:50%;
-    font-size:clamp(3rem, 14.5vw, 4.4rem);
+    font-size:clamp(3rem, 14.2vw, 4.3rem);
+    padding:26px 24px;
   }
   .interstellar-title--role{
-    font-size:clamp(2.65rem, 12.8vw, 3.9rem);
+    font-size:clamp(2.65rem, 12.6vw, 3.8rem);
   }
   .interstellar-beam{
-    background:radial-gradient(48% 6.5% at 74% 50%, rgba(248, 246, 242, 0.96) 0%, rgba(242, 240, 234, 0.76) 44%, transparent 100%);
+    background:radial-gradient(50% 8% at 74% 50%, rgba(248, 252, 254, 0.72) 0%, rgba(210, 245, 244, 0.36) 44%, transparent 100%);
   }
   .turq-corona{
     background:
-      radial-gradient(62% 11% at 76% 50%, rgba(0, 240, 223, 0.28) 0%, rgba(0, 240, 223, 0.16) 46%, transparent 100%),
+      radial-gradient(64% 12% at 76% 50%, rgba(0, 240, 223, 0.30) 0%, rgba(0, 240, 223, 0.16) 46%, transparent 100%),
       radial-gradient(46% 24% at 88% 48%, rgba(0, 240, 223, 0.24) 0%, transparent 100%);
   }
 }
 @media(prefers-reduced-motion:reduce){
   #top.hero-track{ height:100svh; }
   .planet-hero{ position:relative; }
+  .glass-blur{ animation:none; }
 }
 </style>
 </head>
@@ -1712,18 +1768,28 @@ html{ scroll-padding-top:0 !important; }
   <a class="nav-cta" href="#contact">Get in Touch</a>
 </header>
 
-<!-- ===== HERO — INTERSTELLAR 2-ACT ASTEROID BELT PLANET ===== -->
+<!-- ===== HERO — INTERSTELLAR 2-ACT ASTEROID BELT PLANET + CLEAN FLOAT LIQUID GLASS ===== -->
 <section class="hero-track" id="top" aria-label="Ikhwanuddin — Software and XR">
   <div class="planet-hero" id="heroStage" data-act="0">
     <canvas class="planet-canvas" data-planet-canvas aria-hidden="true"></canvas>
     <div class="planet-fallback" data-planet-fallback aria-hidden="true" hidden></div>
     <div class="interstellar-beam" aria-hidden="true"></div>
-
-    <div class="interstellar-blend-layer">
-      <h1 class="interstellar-title" id="heroAct1" data-shatter>Ikhwanuddin</h1>
-      <p class="interstellar-title interstellar-title--role is-parked" id="heroAct2" data-shatter>Software &amp; XR</p>
-    </div>
     <div class="turq-corona" aria-hidden="true"></div>
+
+    <div class="interstellar-title-layer">
+      <h1 class="interstellar-title" id="heroAct1" data-shatter>
+        <canvas class="glass-depth" aria-hidden="true"></canvas>
+        <span class="glass-blur" aria-hidden="true"></span>
+        <canvas class="glass-face" aria-hidden="true"></canvas>
+        <span class="glass-sr">IKHWANUDDIN</span>
+      </h1>
+      <p class="interstellar-title interstellar-title--role is-parked" id="heroAct2" data-shatter>
+        <canvas class="glass-depth" aria-hidden="true"></canvas>
+        <span class="glass-blur" aria-hidden="true"></span>
+        <canvas class="glass-face" aria-hidden="true"></canvas>
+        <span class="glass-sr">SOFTWARE &amp; XR</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -2493,7 +2559,152 @@ if (trackEl && heroEl && act1El && act2El) {
     params: { ...MONO_PRESET, ...currentFrame() },
   });
 
-  mobileMq.addEventListener('change', () => planetApi?.updateParams(currentFrame()));
+  const renderGlassTitle = (titleEl) => {
+    if (!titleEl || titleEl.classList.contains('is-parked')) return;
+    const depthCanvas = titleEl.querySelector('.glass-depth');
+    const blurEl = titleEl.querySelector('.glass-blur');
+    const faceCanvas = titleEl.querySelector('.glass-face');
+    const srEl = titleEl.querySelector('.glass-sr');
+    if (!depthCanvas || !blurEl || !faceCanvas || !srEl) return;
+
+    const box = titleEl.getBoundingClientRect();
+    const W = Math.ceil(box.width);
+    const H = Math.ceil(box.height);
+    if (W < 8 || H < 8) return;
+
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cs = getComputedStyle(srEl);
+    const fontSize = parseFloat(cs.fontSize) || 120;
+    const fontStr = `${cs.fontWeight} ${fontSize}px ${cs.fontFamily}`;
+    const text = (srEl.textContent || '').trim().toUpperCase();
+    const ls = parseFloat(cs.letterSpacing) || 0;
+    const isSmall = W < 540;
+
+    /* 1. Exact alpha mask for live backdrop-filter blur inside Anton glyphs */
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = Math.round(W * dpr);
+    maskCanvas.height = Math.round(H * dpr);
+    const mctx = maskCanvas.getContext('2d');
+    if (!mctx) return;
+
+    mctx.scale(dpr, dpr);
+    mctx.font = fontStr;
+    if ('letterSpacing' in mctx) mctx.letterSpacing = `${ls}px`;
+    mctx.textAlign = 'center';
+    mctx.textBaseline = 'alphabetic';
+
+    const metrics = mctx.measureText(text);
+    const ascent = metrics.actualBoundingBoxAscent || fontSize * 0.74;
+    const descent = metrics.actualBoundingBoxDescent || fontSize * 0.04;
+    const cx = W / 2;
+    const baselineY = H / 2 + (ascent - descent) / 2;
+    const glyphTop = baselineY - ascent;
+    const glyphBottom = baselineY + descent;
+
+    mctx.fillStyle = '#ffffff';
+    mctx.fillText(text, cx, baselineY);
+    const maskUrl = maskCanvas.toDataURL('image/png');
+    blurEl.style.webkitMaskImage = `url(${maskUrl})`;
+    blurEl.style.maskImage = `url(${maskUrl})`;
+
+    /* 2. Deep 3D float shadow behind glass (punched out inside so interior stays crystal-clear) */
+    depthCanvas.width = Math.round(W * dpr);
+    depthCanvas.height = Math.round(H * dpr);
+    const dctx = depthCanvas.getContext('2d');
+    if (dctx) {
+      dctx.clearRect(0, 0, depthCanvas.width, depthCanvas.height);
+      dctx.scale(dpr, dpr);
+      dctx.font = fontStr;
+      if ('letterSpacing' in dctx) dctx.letterSpacing = `${ls}px`;
+      dctx.textAlign = 'center';
+      dctx.textBaseline = 'alphabetic';
+
+      dctx.save();
+      dctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
+      dctx.shadowColor = 'rgba(0, 0, 0, 0.96)';
+      dctx.shadowBlur = isSmall ? 18 : 30;
+      dctx.shadowOffsetX = isSmall ? 2 : 4;
+      dctx.shadowOffsetY = isSmall ? 9 : 16;
+      dctx.fillText(text, cx, baselineY);
+
+      dctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
+      dctx.shadowBlur = isSmall ? 7 : 12;
+      dctx.shadowOffsetX = 0;
+      dctx.shadowOffsetY = isSmall ? 3 : 6;
+      dctx.fillText(text, cx, baselineY);
+
+      dctx.globalCompositeOperation = 'destination-out';
+      dctx.shadowColor = 'transparent';
+      dctx.shadowBlur = 0;
+      dctx.shadowOffsetX = 0;
+      dctx.shadowOffsetY = 0;
+      dctx.fillStyle = '#000';
+      dctx.fillText(text, cx, baselineY);
+      dctx.restore();
+    }
+
+    /* 3. Frameless Clean Float translucent liquid glass body + soft diagonal glass sheen (zero outline) */
+    faceCanvas.width = Math.round(W * dpr);
+    faceCanvas.height = Math.round(H * dpr);
+    const ctx = faceCanvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, faceCanvas.width, faceCanvas.height);
+    ctx.scale(dpr, dpr);
+    ctx.font = fontStr;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = `${ls}px`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, cx, baselineY);
+    ctx.globalCompositeOperation = 'source-in';
+
+    const body = ctx.createLinearGradient(0, glyphTop, 0, glyphBottom);
+    body.addColorStop(0.0, 'rgba(255, 255, 255, 0.74)');
+    body.addColorStop(0.20, 'rgba(232, 246, 250, 0.38)');
+    body.addColorStop(0.50, 'rgba(180, 214, 224, 0.16)');
+    body.addColorStop(0.84, 'rgba(195, 232, 238, 0.24)');
+    body.addColorStop(1.0, 'rgba(130, 240, 236, 0.38)');
+    ctx.fillStyle = body;
+    ctx.fillRect(0, 0, W, H);
+
+    const gloss = ctx.createLinearGradient(W * 0.08, glyphTop, W * 0.70, glyphBottom);
+    gloss.addColorStop(0.0, 'rgba(255, 255, 255, 0.0)');
+    gloss.addColorStop(0.38, 'rgba(255, 255, 255, 0.0)');
+    gloss.addColorStop(0.48, 'rgba(255, 255, 255, 0.28)');
+    gloss.addColorStop(0.56, 'rgba(255, 255, 255, 0.0)');
+    gloss.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+    ctx.fillStyle = gloss;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    titleEl.classList.add('is-glass-ready');
+  };
+
+  const renderAllGlass = () => {
+    renderGlassTitle(act1El);
+    renderGlassTitle(act2El);
+  };
+
+  mobileMq.addEventListener('change', () => {
+    planetApi?.updateParams(currentFrame());
+    requestAnimationFrame(renderAllGlass);
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const glassRo = new ResizeObserver(() => renderAllGlass());
+    glassRo.observe(act1El);
+    glassRo.observe(act2El);
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      renderAllGlass();
+      setTimeout(renderAllGlass, 100);
+    });
+  }
+  renderAllGlass();
 
   let act = 0;
   let revealTimer = 0;
@@ -2506,6 +2717,7 @@ if (trackEl && heroEl && act1El && act2El) {
     el.classList.remove('is-parked');
     planetApi?.clearBroken(el);
     el.style.visibility = '';
+    requestAnimationFrame(() => renderGlassTitle(el));
     el.animate(
       [
         { opacity: 0, filter: 'blur(9px)' },
